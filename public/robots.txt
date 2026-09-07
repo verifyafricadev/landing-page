@@ -31,6 +31,12 @@ Allow: /features/ongoing-monitoring
 Allow: /case-studies
 Allow: /blog
 Allow: /blog/
+Allow: /blog/logo-isnt-due-diligence
+Allow: /blog/university-identity-risk-not-at-enrollment
+Allow: /blog/enterprise-buyers-aml-policy-product-demo
+Allow: /blog/kyc-pricing-trap-verification-bill-3x-budgeted
+Allow: /blog/founders-fear-hiring-ghosts-hr-blind-spot-africa
+Allow: /blog/beyond-primary-user-aml-screening-close-associates
 Allow: /blog/why-fintech-doesnt-need-enterprise-compliance-plan
 Allow: /blog/kenya-gra-igaming-vendor-compliance-2026
 Allow: /blog/grv-vs-ocr-government-registry-verification
@@ -66,4 +72,4 @@ Allow: /docs
 Allow: /contact
 Allow: /support
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://verifyafrica.io/sitemap.xml

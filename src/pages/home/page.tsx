@@ -126,7 +126,7 @@ const homeSchema = [
 		url: SITE_URL,
 		name: "VerifyAfrica: KYC, AML & KYB Compliance for Africa",
 		description:
-			"VerifyAfrica powers KYC, AML screening, KYB, and biometric identity verification across all 54 African countries. Built for fintechs, FX brokers, igaming, banks, and marketplaces. Start verifying in minutes.",
+			"VerifyAfrica powers KYC, AML screening, KYB, and address verification across all 54 African countries. Built for fintechs, FX brokers, igaming, banks, and marketplaces. Start verifying in minutes.",
 		inLanguage: "en",
 		isPartOf: { "@id": `${SITE_URL}/#website` },
 		about: { "@id": `${SITE_URL}/#organization` },
@@ -275,10 +275,10 @@ export default function HomePage() {
 				twitterDescription={HOME_SEO.twitterDescription}
 				keywords={[
 					"KYC Africa",
-					"AML screening Africa",
+					"AML Africa",
 					"identity verification Africa",
 					"KYB Africa",
-					"biometric verification",
+					"address verification",
 					"AML compliance software",
 					"fintech KYC API",
 					"sanctions screening Africa",

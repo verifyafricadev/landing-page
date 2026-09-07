@@ -61,7 +61,7 @@ export function resolveImageUrl(image?: string): string | undefined {
 export const HOME_SEO = {
 	title: "VerifyAfrica: KYC, AML & KYB Compliance for Africa",
 	description:
-		"VerifyAfrica powers KYC, AML screening, KYB, and biometric identity verification across 54 African countries. Built for fintechs, FX brokers, igaming, banks, and marketplaces. Start verifying in minutes.",
+		"VerifyAfrica powers KYC, AML screening, KYB, and address verification across 54 African countries. Built for fintechs, FX brokers, igaming, banks, and marketplaces. Start verifying in minutes.",
 	ogDescription:
 		"VerifyAfrica powers KYC, AML screening, KYB, and biometric identity verification across 54 African countries. Built for fintechs, FX brokers, igaming, banks, and marketplaces.",
 	twitterDescription:

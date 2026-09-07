@@ -4,6 +4,13 @@
  * (module-level singleton) rather than re-creating it on every article render.
  */
 export const articleBodyById: Record<string, string[]> = {
+  'translation-isnt-localization-kyc-africa': [
+    'Amara Chukwu almost signed a two-year contract on the strength of a language toggle. She is building a pan-African savings and payments app, launched in Port Harcourt, expanding into Nairobi and Accra. Comparing "global" KYC vendors that claimed continent-wide coverage, one product stood out in the demo. Flip a setting, and the onboarding flow rendered cleanly in English, Yoruba, Swahili, and Twi. The color palette shifted. The sample documents on screen looked locally chosen, not copy-pasted from a US template. Next to it sat a smaller, plainer vendor whose interface still only ran in English, but had direct integrations into Nigeria\'s NIMC, Kenya\'s IPRS, and Ghana\'s national ID registry. Beside the polished one, it looked like the less serious option. Her first instinct was not to test the actual verification pipeline. It was to assume that a product this fluent in local languages must be equally fluent in local identity. She had nearly signed before her engineering lead asked for one thing first: a real pilot, actual Nigerian, Kenyan, and Ghanaian ID documents, not the vendor\'s curated demo set, run through both systems side by side. The pilot did not fail on language. It failed on everything underneath it.',
+    'Not on its own. Localization happens in layers, and the language a user reads is the thinnest one. Underneath it sits the layer that actually decides whether a real person gets verified: which registry the product queries, which document types its recognition model was trained on, how it parses a name or an address that does not fit a first-middle-last, single-postal-code template. Translating "Submit" into Yoruba changes what a user sees. It says nothing about what happens when that user submits a Nigerian voter\'s card, or whether the model behind the screen has ever seen one before. A language toggle can be built in an afternoon. Localizing the identity logic underneath it — direct registry access, document coverage, naming and address rules — is a separate, slower project, done one country at a time. Only one of those two things determines whether the person on the other end of the flow actually gets verified.',
+    'Africa is not one market for identity infrastructure. It is dozens of separate national ID systems, no unified continental registry, no single document format that works everywhere. A product built for a single country only has to solve one identity system. A product marketed as "built for Africa" is implicitly claiming to have solved many at once, and a translated interface is the fastest, cheapest way to project that claim without having done the underlying work. The failures stay invisible from the outside, because a vendor reporting one blended, continent-wide pass rate can look strong even while quietly failing an entire country\'s document type. And the users most likely to be caught in that gap are exactly the ones the product claims to serve: the person whose name does not fit a Western template, whose ID card was never in the training data, who gets a "verification failed" message from a screen fluent in their own language.',
+    'A few questions separate real infrastructure from a well-translated front end: Which national registries does it query directly, per country? NIMC, IPRS, the Ghana Card system, not just which document types it lists as "supported" on a features page. What was its document-recognition model actually trained on? A voter\'s card and a driver\'s license do not share a layout. Recognizing one says nothing about whether it recognizes the other. Does it handle your market\'s actual naming and address conventions, or does it force a first/middle/last structure and a postal code field onto users who were never identified that way? What is the pass rate for legitimate users in your specific market, not the blended average across every country the vendor claims to cover?',
+    'She ran the pilot her engineering lead asked for. Real ID documents from real users in Port Harcourt, Nairobi, and Accra, run through both vendors, not the vendor\'s own sample set. The polished, fully-translated product handled international passports and newer digital IDs well. It also misread or outright rejected a meaningful share of older Nigerian voter\'s cards and Ghanaian ID formats, and repeatedly flagged legitimate compound Yoruba and Twi names as mismatches against a naming template it had never actually adjusted. The plainer vendor, still English-only at the time, passed those same documents cleanly, because it was querying NIMC, IPRS, and Ghana\'s registry directly instead of pattern-matching against a model. She signed with the plainer vendor, and asked them, separately, for a language roadmap. Translation turned out to be a far easier thing to add on top of working infrastructure than the other way around. She did not choose the less impressive product. She chose the one that actually recognized her users, and started treating a translated interface as what it always should have been: a courtesy layered on top of real infrastructure, not a substitute for it. A translated screen tells you what a product says. A registry query tells you what it actually does.',
+  ],
   'enterprise-buyers-aml-policy-product-demo': [
     'Tunde Ogunleye is Chief Risk Officer at a Tier-1 commercial bank in Lagos. He has reviewed nineteen fintech partnership pitches this year, and by now he knows exactly which sixty seconds of any meeting actually matter — and it is rarely the sixty seconds the founders spent the most time on.',
     'Last Tuesday, two ambitious founders sat across from him pitching a partnership for their new pan-African remittance platform. The demo was flawless. A stunning interface, a 45-second onboarding flow, an API responding in milliseconds. They were adding thousands of users a day. They closed their laptops, smiled, and waited for Tunde to move to integration timelines.',
@@ -213,9 +220,58 @@ export const articleBodyById: Record<string, string[]> = {
     'More importantly, you need the receipts. When an auditor sits in your boardroom and asks how you are preventing proxy laundering, a dashboard screenshot will not save you. You need an immutable, timestamped PDF report that proves you screened the entire network at the exact moment of onboarding.',
     'Financial crime is a team sport. Your compliance infrastructure needs to stop playing solo. The platforms that survive the next wave of regulatory enforcement will not be the ones with the most verification tools. They will be the ones with the deepest network visibility.',
   ],
+  'university-identity-risk-not-at-enrollment': [
+    'Ama Owusu has supervised final-year exam halls for nine years at a university in Accra. She knows what a nervous student looks like. She knows what a confident one looks like. After nine years, she\'s also learned to notice the ones who look like neither.',
+    'One Thursday morning, a young man sits a final-year accounting paper. Calm, composed, finished early. Ama wouldn\'t have thought twice, except she does the thing she always does at the end of every sitting: she checks the exam-hall photo against the student\'s enrollment photo.',
+    'The face is close. Close enough that most people wouldn\'t look twice. Not close enough for Ama.',
+    'She flags the enrollment number for a fresh identity check. The result comes back within moments: the face in seat fourteen doesn\'t match the biometric record captured at enrollment, four years ago.',
+    'The actual student, the one whose name would have been printed on a real degree in six weeks, was three streets away, minding the family shop. He\'d paid someone else\'s cousin the equivalent of two months\' rent to sit the paper for him.',
+    'Most institutions treat identity verification as a single gate: check the ID at admission, file it away, trust it for the next three or four years. That single point-in-time check becomes a static credential, and a static credential can be borrowed, rented, or stolen at any point after it\'s issued.',
+    'The enrollment photo doesn\'t expire. It also doesn\'t move, speak, or show up to anything after the day it was taken. Everything that happens afterward — exams, scholarship disbursements, graduation — runs on the assumption that the person from day one is still the person showing up. That assumption is exactly where a ghost student, a hired exam-sitter, or a scholarship impersonator gets in.',
+    'Contract cheating — paying a stand-in to sit an assessment — is a documented and growing problem, especially in large cohorts and distance-learning programs where an invigilator has never met most of the students in the room. A static ID photo, checked once at enrollment, gives that stand-in nothing to get past except a visual glance from someone juggling two hundred other papers.',
+    'At scholarship and bursary disbursement, the risk is equally stark. A scholarship meant for one specific, verified applicant is only as secure as the institution\'s ability to confirm that the person collecting the funds is that applicant. Identity theft doesn\'t need to be sophisticated when the only check in place was a document review months ago.',
+    'At graduation and credential issuance, a degree is a claim about a specific person\'s achievement. If nothing re-confirms that identity at the point of issuance, the institution is putting its name behind a claim it can no longer actually verify.',
+    'At cross-border enrollment, a student applying from another country brings a second layer entirely: not just "is this person who they claim to be," but "can the institution even check that claim quickly enough to keep the application moving." Slow, manual passport reviews push legitimate applicants to give up and enroll somewhere faster, while doing nothing to catch a determined impersonator willing to wait out the process.',
+    'The fix isn\'t more paperwork at enrollment. It\'s the ability to re-confirm identity, quickly, at any checkpoint that actually matters, using a biometric match against the same verified record from day one instead of a static photo nobody\'s looked at since.',
+    'This is the shape of what VerifyAfrica actually does for universities that want this gap closed. Biometric re-verification at checkpoints, not just at intake. The same identity confirmed at enrollment can be re-checked at an exam hall, a disbursement window, or a graduation desk, in seconds, against the original verified record.',
+    'Direct registry checks for cross-border applicants, instead of manual document review, so a legitimate international student isn\'t the one paying the price for a slow process built to catch a small number of bad actors.',
+    'A verifiable record of every check, so if a discrepancy like Ama\'s ever needs to be explained to an academic board or a regulator, the institution has more than a professor\'s instinct to point to.',
+    'The university opened a disciplinary case. The enrolled student was suspended pending review. The paid stand-in was reported to the police, since sitting an exam under a false identity is a criminal matter in most jurisdictions, not just an academic offense.',
+    'Ama still checks every face against every file, every sitting. Most days, nothing turns up. She\'d rather it stay that way. But she\'s also the reason it wasn\'t nothing, that one Thursday morning, when it needed to be something.',
+  ],
+  'logo-isnt-due-diligence': [
+    'Kwabena Asante had narrowed it down to two vendors. He\'d read every page on both websites. Vendor A had the wall every buyer notices first: a Tier-1 pan-African bank, a household-name mobile money operator, three logos stacked above the phrase "Trusted by Africa\'s leading financial institutions." Vendor B had two case studies and a smaller client list, none of them instantly recognizable. Kwabena, Head of Risk at a mid-sized Ghanaian fintech, did what most careful buyers do at this point: he leaned toward the vendor with the bigger names. If a Tier-1 bank trusted them, surely that risk had already been underwritten by someone with more resources and more to lose than he did.',
+    'Then he did the one thing that separates a real evaluation from a good feeling: he asked the vendor for an actual reference contact at that bank, not a quote pulled from a case study PDF, an actual person he could call.',
+    'The call took eleven minutes and changed his decision entirely. The bank did use Vendor A. For one narrow product line, launched two years earlier, covering a single low-risk customer segment that made up less than 4% of their total onboarding volume. Nobody on the call had ever heard of it being considered for anything broader. The relationship that the homepage logo implied — "this vendor is trusted at scale by a major bank" — and the relationship that actually existed — "this vendor runs a small pilot nobody\'s expanded" — were two different stories wearing the same logo.',
+    'Is a client logo actually a reliable signal for evaluating a compliance vendor? Not on its own. A logo confirms that a contract was signed at some point, by someone, for some scope of work. It says nothing about how large that engagement is, how long ago it started, whether it\'s grown or shrunk, or whether the client would sign that same contract again today. For most software categories, that gap is a minor caveat. For a compliance vendor specifically, it\'s the entire question, because the whole point of the purchase is trusting the vendor with the one thing that fails silently until a regulator finds it.',
+    'Why is this blind spot worse in compliance than almost anywhere else? A design tool or a project management app either gets used or it doesn\'t; adoption is visible, and a big client using it daily is a genuinely strong signal. A compliance vendor is different. A bank can sign a contract, run a limited pilot, quietly narrow the scope, or even wind the relationship down, and the logo stays on the vendor\'s website regardless, because nobody\'s updating a "trusted by" page in real time. The logo is a snapshot from whenever it was added. It was never a live status indicator, and most buyers evaluate it as if it were.',
+    'Worse, the incentive runs entirely one direction. A vendor has every reason to keep a strong logo up long after the underlying relationship has shrunk, and essentially no reason to take it down. The buyer looking at that logo has no way to tell the difference between "actively powering this bank\'s entire onboarding flow" and "ran a three-month pilot in 2023 that nobody renewed," because both produce the exact same logo on the exact same page.',
+    'None of this means case studies and client lists are worthless — it means they\'re a starting point, not a conclusion. A few questions turn a logo into real evidence. What\'s the actual scope? One product line, one country, one customer segment, or the full platform, at full volume? How long has the relationship run, and is it growing? A two-year relationship that\'s expanded three times says something completely different from a pilot that\'s stayed exactly the same size since launch. Can you talk to a real person there, not a quote in a PDF? A vendor confident in the relationship will connect you. Hesitation on this specific request is itself useful information. What does their actual documentation look like, not their marketing page? An AML policy, an audit trail sample, an incident-response process — ask for these directly rather than accepting a case study as a substitute for them. Would that client sign the same contract again today, at today\'s scope, knowing what they know now? This is the question a logo can never answer, and it\'s the only one that actually matters.',
+    'He didn\'t rule out Vendor A entirely. He asked them to be honest about the scope of that banking relationship instead of letting the homepage imply something broader, and he asked Vendor B for two reference calls of his own before deciding anything. One of Vendor B\'s smaller clients turned out to be running their entire onboarding flow across three countries, expanding every quarter, exactly the kind of relationship the logo wall never would have shown on its own. He went with Vendor B. Not because the smaller list was inherently better, but because it was the one he\'d actually verified instead of the one that simply looked more reassuring at a glance. A logo is a claim. Due diligence is checking whether the claim is still true.',
+  ],
+  'friction-isnt-security-risk-based-verification': [
+    'Ada Eze had the drop-off numbers open in one tab and the fraud report open in the other. She had been staring at both for twenty minutes before she noticed they were telling her the same story from opposite ends. Ada is Head of Product at a Lagos-based digital lender. Her onboarding flow had nine steps: BVN, NIN, a selfie, an ID upload, proof of address, employer details, a guarantor\'s information, a video call, and a 48-hour manual review before an account went live. It was thorough. It was also losing 61% of applicants by step five, and for over a year, nobody on the leadership team had questioned that number. The assumption in the room was always the same: onboarding a lending customer is supposed to be hard. That is what compliance costs. If people drop off, that is friction doing its job. Then a fraud analyst brought her a different number. She pulled the last twenty confirmed fraud cases from the past two quarters. Nineteen of them had completed all nine steps without a single issue.',
+    'Is more friction actually a reliable signal of security? Not on its own. A verification step confirms that a form was filled in and a document was uploaded. It says nothing about whether the person on the other end was who they claimed to be, whether the step actually screened for anything, or whether it was even the right kind of check for the risk in front of it. For most digital products, that gap is a minor inconvenience. For onboarding at a regulated fintech, it is the whole problem, because friction was never designed to catch fraud. Risk assessment catches fraud. Friction is just what risk assessment sometimes asks a user to do.',
+    'Ada\'s fraud rings were not struggling with her nine steps. They were prepared for them: complete document kits, patience, multiple attempts if the first one bounced. The people actually dropping off at step five were a market trader without a utility bill in her own name, a university student whose guarantor was travelling, an elderly customer intimidated by a video call. The flow was not filtering out risk. It was filtering out exactly the customers it was supposed to serve, while the people it was meant to stop walked straight through.',
+    'Why does this myth persist, and why is it so costly in African fintech specifically? Effort feels like rigor. A nine-step flow looks more careful than a ninety-second one, so it is easy to mistake the length of a process for the strength of it. Compliance teams have historically reinforced this by measuring themselves on whether they asked for everything, not on whether what they asked for actually caught anything.',
+    'That is also where the second myth quietly attaches itself: the idea that compliance and good user experience are natural opposites, that a smoother sign-up must mean a looser one. But regulators themselves do not ask for uniform friction. The risk-based approach that underpins most modern AML frameworks and Authorized Economic Operator certification says the opposite: scrutiny should scale with risk, not apply identically to every applicant regardless of what they look like. A flat, one-size-fits-all flow is not a stricter version of compliance. It is a simpler version that happens to be worse at both catching fraud and keeping customers.',
+    'And the cost of getting this wrong compounds in a specific way in African fintech markets. A customer who abandons a frustrating flow does not just disappear; she often turns to an informal lender or an unregulated channel instead, trading a slow but supervised process for a faster but far riskier one. The friction meant to protect her pushed her somewhere less safe.',
+    'What actually tells you something? A few questions turn "we have strict onboarding" into an actual answer. Where do users really drop off, and who are they? A frustrated legitimate customer and an abandoned fraud attempt look completely different in the data, if you separate them. Does your friction move with risk, or is it fixed for everyone? A flat sequence of steps applied to every applicant is not risk-based verification. It is a checklist. What do your last twenty confirmed fraud cases have in common? If most of them sailed through your "extra" steps, those steps were never the thing stopping them. What happens to the people you lose? Do they retry, go to a competitor with a smoother flow, or drift toward an unregulated option that carries more risk than the friction was ever meant to prevent? Is your step-up verification actually triggered by a risk signal — a mismatched data point, a reused device, a flagged number — or is it just the next box in a fixed sequence everyone fills regardless of how they scored?',
+    'Ada did not strip the checks out. She rebuilt around them. With a risk-based verification layer in place, low-risk applicants are now checked instantly against NIN and BVN records with a liveness check and finish onboarding in under ninety seconds. Applications with real risk signals — a device already tied to several other accounts, a name mismatch, a number on a watchlist — get routed into the deeper checks: the video call, the manual review, the full nine steps.',
+    'Completion rates went up. So did fraud caught, because the scrutiny was no longer spread thin across everyone; it was concentrated on the applications that actually warranted it. The trade-off her team had assumed was permanent — fast onboarding or real security — turned out not to be a trade-off at all. It was a design choice they had never questioned.',
+    'Friction is a cost, not a safeguard. Whether that cost buys you anything depends entirely on who ends up paying it.',
+  ],
 };
 
 export const articleTakeawaysById: Record<string, string[]> = {
+  'translation-isnt-localization-kyc-africa': [
+    'A translated interface is a courtesy, not localization — the real work happens in registry access, document coverage, and naming conventions that determine whether a real person actually gets verified.',
+    'Africa is not one market for identity infrastructure; it is dozens of separate national ID systems, and a translated interface is the cheapest way to claim continent-wide coverage without doing the underlying country-by-country work.',
+    'Blended pass rates hide country-level failures — a vendor can look strong continent-wide while silently rejecting legitimate users whose documents or names never appeared in the training data.',
+    'Direct registry integration — NIMC, IPRS, Ghana Card — is the real signal of localization, not a language toggle or localized color palette. A registry query tells you what a product actually does.',
+    'Translation is easy to add on top of working infrastructure; building sovereign registry connections underneath a translated interface is the hard part. Amara chose the plainer vendor because it recognized her users, then asked for a language roadmap separately.',
+    'Authorized Economic Operator (AEO) certification and cross-border trade compliance require verified local infrastructure, not just translated documentation. A translated customs declaration is worthless without direct registry verification to NIMC, IPRS, or Ghana Card systems, because regulators treat localized paperwork as a surface layer and demand proof of sovereign data integration underneath.',
+  ],
   'enterprise-buyers-aml-policy-product-demo': [
     'Enterprise buyers are not purchasing your software — they are purchasing risk mitigation with your software attached. A weak AML policy paired with a beautiful demo reads as a regulatory liability, not an opportunity.',
     'A real AML policy must name the specific regulatory framework in force (CBN, Bank of Ghana, FSCA), define UBO tracing methodology, outline ongoing monitoring, specify risk-based classification, name escalation roles, and detail record retention — not copy-paste EU directives.',
@@ -325,9 +381,52 @@ export const articleTakeawaysById: Record<string, string[]> = {
     'Regulatory penalties for failing to identify proxy relationships are identical to onboarding criminals directly — ignorance is not a legal defense in any African jurisdiction.',
     'Audit-ready compliance requires immutable, timestamped reports proving you screened the entire network at the exact moment of onboarding, not just the individual.',
   ],
+  'university-identity-risk-not-at-enrollment': [
+    'A single enrollment-day identity check becomes a static credential that can be borrowed, rented, or stolen at any checkpoint over the next three to four years.',
+    'Contract cheating and exam impersonation thrive in large cohorts and distance-learning programs precisely because invigilators have no reliable way to re-verify identity against the original biometric record.',
+    'Biometric re-verification at exam halls, disbursement windows, and graduation desks closes the gap without adding paperwork — it takes seconds and uses the same record captured at enrollment.',
+    'VerifyAfrica enables direct registry checks for cross-border applicants and generates immutable audit trails, giving institutions defensible proof for academic boards and regulators.',
+    'An institution\'s reputation is only as strong as its ability to certify that the person who enrolled is the same person who graduated — continuous identity verification protects that claim.',
+  ],
+  'logo-isnt-due-diligence': [
+    'A client logo confirms a contract was signed at some point, but says nothing about scope, duration, growth, or whether the client would sign again today. For compliance vendors, that gap is the entire question.',
+    'Compliance vendors are uniquely vulnerable to logo inflation because adoption is invisible — a bank can shrink a pilot while the logo stays on the website, and buyers have no way to tell the difference.',
+    'Real due diligence means asking for reference contacts, documentation (AML policies, audit trail samples), and scope specifics — not accepting case studies as substitutes for verification.',
+    'Kwabena chose Vendor B not because its client list was smaller, but because it was the one he\'d actually verified. A logo is a claim; due diligence is checking whether the claim is still true.',
+    'AEO certification and enterprise vendor due diligence increasingly treat verified client relationships as a proxy for supply-chain security and operational maturity — the logo alone is never enough.',
+  ],
+  'friction-isnt-security-risk-based-verification': [
+    'Flat friction filters out legitimate customers while organized fraud sails through, because fraudsters come prepared with complete document kits and patience while honest applicants abandon at step five.',
+    'Compliance and UX are not natural opposites; the risk-based approach that underpins modern AML frameworks and Authorized Economic Operator certification expects scrutiny to scale with risk, not apply uniformly to every applicant.',
+    'A nine-step flow applied to every applicant is a checklist, not risk-based verification. The right question is whether your extra steps actually stopped your last twenty confirmed fraud cases.',
+    'Risk-based verification replaces the false trade-off between speed and security with a design choice: low-risk users finish in under ninety seconds, while flagged profiles receive the full depth of checks they actually need.',
+    'In African fintech markets, excessive friction does not just cause drop-off — it pushes abandoned customers toward unregulated channels, increasing systemic risk rather than reducing it.',
+  ],
 };
 
 export const articleFAQsById: Record<string, { question: string; answer: string }[]> = {
+  'translation-isnt-localization-kyc-africa': [
+    {
+      question: "Is translating a KYC product's interface into local languages a bad idea?",
+      answer: 'No, it is a genuine improvement for users. It just is not localization by itself. It is the visible layer sitting on top of infrastructure that has to be built separately, per country, and a good interface is not evidence that work has happened underneath.',
+    },
+    {
+      question: 'What should I ask a "global" KYC vendor before trusting it is built for Africa?',
+      answer: 'Which national registries it integrates with directly, what its document-recognition models were actually trained on per country, whether it handles local naming and address conventions, and what its pass rate looks like for legitimate users in your specific market, not a blended continental average.',
+    },
+    {
+      question: 'Why does this matter more for identity verification than for other software entering a new market?',
+      answer: 'Most localization gaps show up as an awkward interface, easy to notice and easy to fix. In identity verification, the gap shows up as false rejections of real people, and it falls hardest on exactly the users whose documents or names do not match whatever the model was trained on somewhere else.',
+    },
+    {
+      question: 'Is not testing real local documents something vendors already do before selling into a market?',
+      answer: 'It should be, but a well-designed language toggle is often mistaken for proof that this work already happened. The skipped step, piloting against real local documents instead of a curated demo set, is usually the one that would have surfaced the gaps.',
+    },
+    {
+      question: 'How does Authorized Economic Operator (AEO) certification relate to KYC localization?',
+      answer: 'AEO certification and cross-border trade compliance require verified local infrastructure, not just translated documentation. Regulators treat localized paperwork as a surface layer and demand proof of sovereign data integration — direct registry verification to NIMC, IPRS, or Ghana Card systems — underneath. A translated customs declaration is worthless without the registry query to back it up.',
+    },
+  ],
   'enterprise-buyers-aml-policy-product-demo': [
     {
       question: 'Why do enterprise buyers care more about an AML policy document than a product demo?',
@@ -456,6 +555,68 @@ export const articleFAQsById: Record<string, { question: string; answer: string 
     {
       question: 'What is a Mixed Verification Link and how does it work for HR teams?',
       answer: 'A Mixed Verification Link is a secure, localized link generated by VerifyAfrica that is sent directly to a candidate. The candidate completes identity verification through the link, and the HR team receives a clear pass or fail result with full supporting context — including any PEP or RCA flags. No code integration is required, making it accessible for founders and small HR teams without technical resources.',
+    },
+  ],
+  'university-identity-risk-not-at-enrollment': [
+    {
+      question: 'What is a "ghost student," and how common is it really?',
+      answer: 'The term refers to identity fraud within an enrolled student\'s own record, most often someone else sitting an exam, collecting a scholarship, or otherwise standing in for the verified student. Contract cheating and exam impersonation are documented, ongoing problems for large institutions and distance-learning programs in particular, precisely because a single enrollment-day check has no way to catch a substitution that happens later.',
+    },
+    {
+      question: "Isn't checking a student ID at enrollment enough?",
+      answer: 'It confirms who applied. It says nothing about who shows up to an exam, a disbursement window, or a graduation ceremony months or years later. A photo or document checked once doesn\'t verify anyone after the day it was taken.',
+    },
+    {
+      question: 'How does biometric re-verification work at something like an exam hall, practically?',
+      answer: 'A live face match is checked against the biometric record captured at enrollment, the same way a bank might re-verify a customer at a high-value transaction. It takes seconds and doesn\'t require the exam-hall staff to have memorized every student\'s face.',
+    },
+    {
+      question: 'Does this slow down cross-border student applications?',
+      answer: 'The opposite is the goal. Direct registry checks against a verified national ID or voter card resolve in seconds rather than the days or weeks a manual passport review can take, which is what usually pushes legitimate applicants to give up and enroll elsewhere.',
+    },
+    {
+      question: 'Where does this fit for an institution that\'s already worried about vendor and data-sharing risk?',
+      answer: 'It\'s a separate, complementary problem. Vendor due diligence protects the institution from risk introduced by outside partners. Student identity re-verification protects the integrity of what the institution is actually certifying — that the person who enrolled is the same person who sat the exam, collected the aid, and received the degree.',
+    },
+  ],
+  'logo-isnt-due-diligence': [
+    {
+      question: 'Is it wrong for a compliance vendor to display client logos?',
+      answer: 'No, logos and case studies are a reasonable starting point for research. The mistake is treating them as verification rather than a lead worth following up on. A logo tells you a relationship exists somewhere; it doesn\'t tell you its scope, its age, or whether it\'s still active at the level implied.',
+    },
+    {
+      question: 'What should I ask a compliance vendor before trusting their client list?',
+      answer: 'The actual scope of the relationship (one product line versus the full platform), how long it\'s run and whether it\'s grown, whether you can speak to a real contact there rather than a quoted case study, and whether they\'ll share real documentation — an AML policy, an audit trail sample — rather than only marketing materials.',
+    },
+    {
+      question: 'Why does this matter more for compliance vendors than other software categories?',
+      answer: 'Most software\'s value is visible through usage. Compliance infrastructure\'s value is often invisible until something goes wrong — an audit, a regulatory review, a fraud incident — at which point it\'s too late to discover the vendor\'s client relationships were narrower than they appeared.',
+    },
+    {
+      question: 'Isn\'t asking for reference calls a normal, expected part of vendor evaluation anyway?',
+      answer: 'It should be, but it\'s frequently skipped in favor of trusting a polished case study page, especially when a recognizable name is already doing the reassuring work for the buyer. The skipped step is usually the one that would have surfaced the real risk.',
+    },
+  ],
+  'friction-isnt-security-risk-based-verification': [
+    {
+      question: 'Does adding more verification steps make onboarding more secure?',
+      answer: 'Not by itself. Extra steps only add security if they are actually checking for something a fraudster is likely to fail. Steps that everyone, fraudulent or not, can complete with enough patience add delay, not protection.',
+    },
+    {
+      question: 'Are compliance and good user experience always in tension?',
+      answer: 'No. That tension shows up when compliance is treated as a flat set of hurdles applied to every user equally. Risk-based verification, checking harder only where the risk is actually higher, is both what regulators expect and what keeps onboarding fast for the vast majority of legitimate customers.',
+    },
+    {
+      question: 'Why can blanket friction end up helping fraud more than it stops it?',
+      answer: 'Organized fraud typically comes prepared for whatever standard process is in front of it. The people most likely to abandon a long, repetitive flow are often genuine customers without the time, documents, or patience to push through it, not the fraudsters.',
+    },
+    {
+      question: 'Isn\'t risk-based verification harder to build than just adding more steps?',
+      answer: 'It takes more work upfront — real-time database checks, device and behavioral signals, clear escalation rules — but it replaces a guess with a measurement. Once it is in place, most users move through faster, and the scrutiny that remains is aimed at the applications that actually need it.',
+    },
+    {
+      question: 'How does risk-based verification align with AEO and FATF compliance frameworks?',
+      answer: 'The Authorized Economic Operator (AEO) framework and FATF\'s risk-based approach both require that scrutiny scales with actual risk rather than applying uniform friction to every transaction or applicant. A flat onboarding flow contradicts both frameworks because it treats a low-risk retail customer and a high-risk corporate entity with the same intensity. Risk-based verification, where low-risk applicants move through instantly and only flagged profiles receive enhanced due diligence, is exactly what regulators and customs authorities expect under modern AML and AEO certification standards.',
     },
   ],
 };

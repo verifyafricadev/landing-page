@@ -3,6 +3,10 @@
 // 2026-07-13: Article added — why-fintech-doesnt-need-enterprise-compliance-plan
 // 2026-07-27: Article added — founders-fear-hiring-ghosts-hr-blind-spot-africa
 // 2026-08-10: Article added — enterprise-buyers-aml-policy-product-demo
+// 2026-08-17: Article added — university-identity-risk-not-at-enrollment
+// 2026-09-07: Article added — translation-isnt-localization-kyc-africa
+// 2026-08-31: Article added — friction-isnt-security-risk-based-verification
+// 2026-08-24: Article added — logo-isnt-due-diligence
 export const blogCategories = [
   'All Articles',
   'Regulatory Updates',
@@ -19,6 +23,114 @@ export const blogCategories = [
 // Serving correctly-sized images avoids downloading 2–4× more bytes than needed.
 
 export const blogArticles = [
+  {
+    id: 'translation-isnt-localization-kyc-africa',
+    title: "The Translation Isn't the Localization",
+    excerpt:
+      "A translated interface is not the same as localized identity verification. Amara Chukwu nearly signed with a vendor fluent in Yoruba, Swahili, and Twi — only to discover it could not read a Nigerian voter's card. What actually determines whether a KYC product works for African users.",
+    category: 'Best Practices',
+    author: 'Adaeze Okonkwo',
+    authorRole: 'Head of Compliance',
+    date: 'Sep 7, 2026',
+    readTime: '9 min read',
+    image:
+      'https://readdy.ai/api/search-image?query=Abstract%20layered%20digital%20interface%20concept%20showing%20a%20polished%20translated%20screen%20floating%20above%20deep%20infrastructure%20roots%20connected%20to%20African%20government%20registry%20databases%2C%20dark%20teal%20emerald%20gradient%2C%20split%20between%20surface%20language%20layer%20and%20hidden%20verification%20engine%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20minimalist%20style%2C%20no%20text%20no%20words&width=800&height=450&seq=translation-localization-card-01&orientation=landscape',
+    heroImage:
+      'https://readdy.ai/api/search-image?query=Panoramic%20abstract%20layered%20digital%20landscape%20with%20a%20translucent%20language%20interface%20screen%20hovering%20over%20deep%20subterranean%20data%20pipelines%20connecting%20to%20African%20identity%20registries%2C%20glowing%20network%20nodes%20for%20NIMC%20IPRS%20Ghana%20Card%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&width=896&height=384&seq=translation-localization-hero-01&orientation=landscape',
+    relatedLinks: [
+      {
+        id: 'grv-vs-ocr-government-registry-verification',
+        label: 'Related read',
+        text: 'Government Registry Verification (GRV) vs OCR: The Ultimate Competitive Moat',
+        note: 'The real difference between surface-level document scanning and deep sovereign registry queries that actually determine whether a KYC product works in African markets.',
+      },
+      {
+        id: 'scaling-africa-1-trillion-digital-economy-trust-tax',
+        label: 'Related read',
+        text: "Scaling Africa's $1 Trillion Digital Economy",
+        note: 'Why pan-African fintech needs infrastructure built for 54 separate identity systems, not a single translated interface claiming continent-wide coverage.',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'friction-isnt-security-risk-based-verification',
+    title: "The Friction Isn't the Security",
+    excerpt:
+      "More onboarding steps don't stop fraud, they stop honest customers. Why risk-based verification beats flat friction, and why compliance and UX aren't actually at odds.",
+    category: 'Best Practices',
+    author: 'Adaeze Okonkwo',
+    authorRole: 'Head of Compliance',
+    date: 'Aug 31, 2026',
+    readTime: '9 min read',
+    image:
+      'https://readdy.ai/api/search-image?query=Abstract%20fintech%20onboarding%20flow%20splitting%20into%20two%20divergent%20paths%2C%20one%20fast%20streamlined%20digital%20verification%20lane%20and%20one%20deeper%20manual%20review%20lane%20with%20document%20checks%20and%20video%20calls%2C%20dark%20teal%20emerald%20gradient%20background%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20minimalist%20style%2C%20no%20text%20no%20words&width=800&height=450&seq=friction-security-card-01&orientation=landscape',
+    heroImage:
+      'https://readdy.ai/api/search-image?query=Panoramic%20abstract%20fintech%20onboarding%20friction%20concept%20with%20a%20flowing%20river%20splitting%20into%20a%20fast%20risk-based%20verification%20path%20with%20glowing%20digital%20nodes%20and%20a%20slower%20manual%20review%20path%20with%20shielded%20checkpoints%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&width=896&height=384&seq=friction-security-hero-01&orientation=landscape',
+    relatedLinks: [
+      {
+        id: 'building-risk-based-approach-customer-due-diligence',
+        label: 'Related read',
+        text: 'Risk-Based Customer Due Diligence Framework',
+        note: 'A step-by-step framework for implementing risk-based CDD processes that satisfy regulators while keeping onboarding friction low for legitimate customers.',
+      },
+      {
+        id: 'kyc-pricing-trap-verification-bill-3x-budgeted',
+        label: 'Related read',
+        text: 'The KYC Pricing Trap: Why Your Verification Bill Is 3x What You Budgeted',
+        note: 'Flat friction often produces high retry rates. Learn how infrastructure built for African conditions reduces cost-per-onboarded-user by eliminating unnecessary steps.',
+      },
+    ],
+    featured: false,
+  },
+  {
+    id: 'logo-isnt-due-diligence',
+    title: "The Logo Isn't the Due Diligence",
+    excerpt:
+      "Kwabena Asante chose between two compliance vendors: one with a wall of Tier-1 bank logos, one with a modest client list. An eleven-minute reference call revealed the logo wall was mostly a pilot nobody had expanded. Here's why a client logo is a claim, not verification — and how to actually evaluate a compliance vendor before your regulator does it for you.",
+    category: 'Best Practices',
+    author: 'Adaeze Okonkwo',
+    authorRole: 'Head of Compliance',
+    date: 'Aug 24, 2026',
+    readTime: '9 min read',
+    image:
+      'https://readdy.ai/api/search-image?query=Abstract%20corporate%20vendor%20evaluation%20scene%20with%20stacked%20client%20logos%20and%20magnifying%20glass%20examining%20compliance%20documentation%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20photography%2C%20clean%20minimalist%20style%2C%20no%20text%20no%20words&width=800&height=450&seq=logo-due-diligence-card-01&orientation=landscape',
+    heroImage:
+      'https://readdy.ai/api/search-image?query=Panoramic%20abstract%20corporate%20due%20diligence%20landscape%20with%20vendor%20logos%20floating%20above%20real%20audit%20documents%20and%20compliance%20shields%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&width=896&height=384&seq=logo-due-diligence-hero-01&orientation=landscape',
+    relatedLinks: [
+      {
+        id: 'enterprise-buyers-aml-policy-product-demo',
+        label: 'Related read',
+        text: 'Why Enterprise Buyers Care More About Your AML Policy Than Your Product Demo',
+        note: 'Vendor logos get you the meeting. An audit-ready AML policy gets you the contract. Learn what enterprise buyers actually evaluate during compliance due diligence.',
+      },
+    ],
+    featured: false,
+  },
+  {
+    id: 'university-identity-risk-not-at-enrollment',
+    title: "Why a University's Biggest Identity Risk Isn't at Enrollment",
+    excerpt:
+      "Most universities verify identity once at enrollment and never again. Ama Owusu caught a ghost student in seat fourteen because she re-checked a face four years later. Here's why static enrollment photos are academic fraud's biggest ally — and how biometric re-verification at exam halls, disbursements, and graduation closes the gap without adding bureaucracy.",
+    category: 'Case Studies',
+    author: 'Adaeze Okonkwo',
+    authorRole: 'Head of Compliance',
+    date: 'Aug 17, 2026',
+    readTime: '10 min read',
+    image:
+      'https://readdy.ai/api/search-image?query=African%20university%20exam%20hall%20with%20students%20at%20desks%20and%20subtle%20biometric%20facial%20recognition%20scan%20overlay%2C%20warm%20ambient%20lighting%20through%20large%20windows%2C%20dark%20teal%20emerald%20color%20palette%2C%20clean%20corporate%20editorial%20photography%20style%2C%20professional%20modern%20campus%20atmosphere%2C%20no%20text%20no%20words&width=800&height=450&seq=university-identity-fraud-card-01&orientation=landscape',
+    heroImage:
+      'https://readdy.ai/api/search-image?query=Panoramic%20African%20university%20campus%20with%20modern%20biometric%20identity%20verification%20interface%20floating%20above%20exam%20hall%2C%20students%20and%20academic%20architecture%20in%20background%2C%20dark%20teal%20emerald%20gradient%20lighting%2C%20clean%20professional%20corporate%20illustration%2C%20no%20text%20no%20words&width=896&height=384&seq=university-identity-fraud-hero-01&orientation=landscape',
+    relatedLinks: [
+      {
+        id: 'biometric-verification-guide-africa',
+        label: 'Related read',
+        text: 'Biometric Verification in Africa: 2025 Guide',
+        note: 'Explore how facial recognition, fingerprint matching, and liveness detection are transforming identity verification across African universities and institutions.',
+      },
+    ],
+    featured: false,
+  },
   {
     id: 'enterprise-buyers-aml-policy-product-demo',
     title: 'Why Enterprise Buyers Care More About Your AML Policy Than Your Product Demo',
@@ -41,7 +153,7 @@ export const blogArticles = [
         note: 'Enterprise buyers evaluate total cost of compliance, not just sticker price. Learn how the KYC Retry Multiplier silently drains budgets and what audit-ready infrastructure actually costs.',
       },
     ],
-    featured: true,
+    featured: false,
   },
   {
     id: 'kyc-pricing-trap-verification-bill-3x-budgeted',
