@@ -18,7 +18,7 @@ export default function AboutHero() {
 				/>
 			</Fragment>
 
-			<div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 py-32 max-w-5xl mx-auto">
+			<div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-40 pb-32 max-w-5xl mx-auto">
 				<Fragment>
 					<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-secondary/15 bg-secondary/5 backdrop-blur-sm text-secondary text-sm font-medium mb-8">
 						<ShieldCheckIcon />

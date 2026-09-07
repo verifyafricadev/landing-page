@@ -94,6 +94,23 @@ export const ABOUT_SEO = {
 	canonical: "/about",
 } as const;
 
+export const ROUNDTABLE_SEO = {
+	title: "Verify Once, Trust Everywhere – October Roundtable | VerifyAfrica",
+	description:
+		"Join VerifyAfrica's free virtual roundtable on October 17, 2026. A live conversation on closing Nigeria's KYC and compliance bottleneck, with a short product demo at the close.",
+	ogDescription:
+		"A live roundtable on closing Nigeria's compliance gap. Free, virtual, October 17, 2026 at 1:00 PM WAT. Reserve your seat.",
+	twitterDescription:
+		"Free virtual roundtable: Verify Once, Trust Everywhere. October 17, 2026 at 1:00 PM WAT. Reserve your seat.",
+	image: OG_IMAGE_ABOUT,
+	imageWidth: DEFAULT_OG_IMAGE_WIDTH,
+	imageHeight: DEFAULT_OG_IMAGE_HEIGHT,
+	imageAlt: "VerifyAfrica October Roundtable – Verify Once, Trust Everywhere",
+	keywords:
+		"VerifyAfrica roundtable, Nigeria KYC, compliance bottleneck, identity verification Nigeria, fintech compliance event",
+	canonical: "/roundtable",
+} as const;
+
 export const CONTACT_SEO = {
 	title: "Contact Us – Request a Demo or Get Support | VerifyAfrica",
 	description:

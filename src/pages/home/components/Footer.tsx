@@ -128,6 +128,14 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
+									to="/roundtable"
+									className="text-xs sm:text-sm hover:font-semibold duration-200 ease-in-out cursor-pointer"
+								>
+									October Roundtable
+								</Link>
+							</li>
+							<li>
+								<Link
 									to="/features"
 									className="text-xs sm:text-sm hover:font-semibold duration-200 ease-in-out cursor-pointer"
 								>

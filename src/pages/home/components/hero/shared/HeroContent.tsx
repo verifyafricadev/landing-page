@@ -32,7 +32,7 @@ export default function HeroContent({
 
 	return (
 		<div
-			className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-12 pt-24 text-white sm:px-6 sm:pb-12 sm:pt-24 md:pt-20 lg:px-12 ${alignClass} ${className}`}
+			className={`relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-12 pt-36 text-white sm:px-6 sm:pb-12 sm:pt-36 md:pt-32 lg:px-12 ${alignClass} ${className}`}
 		>
 			<div
 				className={`inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 sm:px-5 py-1 sm:py-2 mb-4 sm:mb-6 md:mb-8 transition-all duration-700 hover:bg-white/20 cursor-default ${

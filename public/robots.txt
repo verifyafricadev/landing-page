@@ -18,6 +18,7 @@ Disallow: /data-disposal-policy
 
 Allow: /
 Allow: /about
+Allow: /roundtable
 Allow: /features
 Allow: /features/
 Allow: /features/identity-verification

@@ -13,6 +13,8 @@ interface NavbarProps {
 	variant?: "transparent" | "solid";
 }
 
+const HASH_SCROLL_OFFSET = -128;
+
 const navItems = [
 	{ href: "/features", label: "Features", isLink: true },
 	{ href: "https://docs.verifyafrica.io", label: "API Docs" },
@@ -52,7 +54,7 @@ export default function HomeNavbar({
 					smoothScrollTo(location.hash, {
 						duration: 1200,
 						easing: "easeInOutQuart",
-						offset: -80,
+						offset: HASH_SCROLL_OFFSET,
 					});
 				} else if (attempts < maxAttempts) {
 					attempts++;
@@ -86,7 +88,7 @@ export default function HomeNavbar({
 			smoothScrollTo(href, {
 				duration: 1200,
 				easing: "easeInOutQuart",
-				offset: -80,
+				offset: HASH_SCROLL_OFFSET,
 			});
 		} else {
 			navigate("/" + href);
@@ -108,7 +110,7 @@ export default function HomeNavbar({
 				smoothScrollTo(href, {
 					duration: 1200,
 					easing: "easeInOutQuart",
-					offset: -80,
+					offset: HASH_SCROLL_OFFSET,
 				});
 			}, 320);
 		} else {
@@ -119,12 +121,28 @@ export default function HomeNavbar({
 	return (
 		<>
 			<nav
-				className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+				className={`fixed top-0 left-0 right-0 z-50 transition-[opacity,transform,background-color,box-shadow] duration-500 ${
 					showSolidBg
 						? `bg-white backdrop-blur-md ${showNavShadow ? "shadow-lg shadow-black/5" : "shadow-none"}`
 						: "bg-transparent shadow-none"
 				} ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}
 			>
+				<div className="bg-teal-600 text-white">
+					<div className="max-w-7xl mx-auto h-10 px-4 sm:px-6 lg:px-12 flex items-center justify-center">
+						<p className="text-xs sm:text-sm font-medium text-center text-pretty">
+							<span className="hidden sm:inline">
+								October 17 at 1pm WAT: Verify Once, Trust Everywhere.{" "}
+							</span>
+							<span className="sm:hidden">Oct 17, 1pm WAT roundtable. </span>
+							<Link
+								to="/roundtable#register"
+								className="underline underline-offset-2 decoration-white/80 hover:decoration-white font-semibold inline-flex items-center min-h-10"
+							>
+								Register
+							</Link>
+						</p>
+					</div>
+				</div>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 					<div className="relative flex items-center justify-between h-16 sm:h-20  overflow-hidden lg:overflow-visible">
 						{/* Logo */}
@@ -306,7 +324,7 @@ export default function HomeNavbar({
 
 			{/* Mobile drawer */}
 			<div
-				className={`fixed top-16 sm:top-20 left-0 right-0 bottom-0 bg-white z-40 lg:hidden overflow-y-auto transition-transform duration-300 ease-out ${
+				className={`fixed top-[6.5rem] sm:top-[7.5rem] left-0 right-0 bottom-0 bg-white z-40 lg:hidden overflow-y-auto transition-transform duration-300 ease-out ${
 					isMobileMenuOpen
 						? "translate-y-0 visible"
 						: "-translate-y-full invisible pointer-events-none"

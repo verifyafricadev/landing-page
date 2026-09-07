@@ -1,7 +1,4 @@
-import {
-	CaretDownIcon,
-	CheckIcon,
-} from "@phosphor-icons/react";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 interface DocsContentProps {
@@ -107,7 +104,7 @@ const LINK_RESPONSE = {
 		verification_type: "id_document",
 		status: "completed",
 		created_at: "2025-01-15T10:30:00Z",
-		verification_url: "https://verify.verifyafrica.com/verification/abc123",
+		verification_url: "https://verify.verifyafrica.io/verification/abc123",
 	},
 };
 const DIRECT_RESPONSE = {

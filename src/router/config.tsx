@@ -4,6 +4,7 @@ import { RouteObject, Navigate } from 'react-router-dom';
 // Lazy‑load page components
 const HomePage = lazy(() => import('../pages/home/page'));
 const AboutPage = lazy(() => import('../pages/about/page'));
+const RoundtablePage = lazy(() => import('../pages/roundtable/page'));
 const BlogPage = lazy(() => import('../pages/blog/page'));
 const ContactPage = lazy(() => import('../pages/contact/page'));
 const SupportPage = lazy(() => import('../pages/support/page'));
@@ -44,6 +45,14 @@ const routes: RouteObject[] = [
     element: (
       <Suspense fallback={null}>
         <AboutPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/roundtable',
+    element: (
+      <Suspense fallback={null}>
+        <RoundtablePage />
       </Suspense>
     ),
   },

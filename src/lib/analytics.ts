@@ -16,6 +16,7 @@ export type AnalyticsEvent =
   | { event: 'demo_cta_clicked';        props: { source: string; location: string } }
   | { event: 'demo_modal_opened';       props: { source: string } }
   | { event: 'demo_form_submitted';     props: { company_size: string; industry: string; has_phone: boolean } }
+  | { event: 'roundtable_form_submitted'; props: { job_title: string; organization: string } }
   // Contact
   | { event: 'contact_form_submitted';  props: { subject: string } }
   // Case studies
