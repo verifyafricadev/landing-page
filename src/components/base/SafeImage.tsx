@@ -34,7 +34,9 @@ export default function SafeImage({
     // Async image APIs sometimes return HTTP 200 with a blank 1×1 transparent placeholder
     // while generation is queued. Detect this and force a regeneration retry.
     if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
-      if (!retrySrc && src && src.includes('readdy.ai')) {
+      // Only retry once, and only if the original URL hasn't already tried nocache
+      const srcHasNocache = src?.includes('nocache=true') ?? false;
+      if (!retrySrc && src && src.includes('readdy.ai') && !srcHasNocache) {
         const separator = src.includes('?') ? '&' : '?';
         setRetrySrc(`${src}${separator}nocache=true`);
         return;

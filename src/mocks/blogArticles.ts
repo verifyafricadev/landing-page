@@ -34,9 +34,9 @@ export const blogArticles = [
     date: 'Sep 7, 2026',
     readTime: '9 min read',
     image:
-      'https://readdy.ai/api/search-image?query=Abstract%20layered%20digital%20interface%20concept%20showing%20a%20polished%20translated%20screen%20floating%20above%20deep%20infrastructure%20roots%20connected%20to%20African%20government%20registry%20databases%2C%20dark%20teal%20emerald%20gradient%2C%20split%20between%20surface%20language%20layer%20and%20hidden%20verification%20engine%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20minimalist%20style%2C%20no%20text%20no%20words&width=800&height=450&seq=translation-localization-card-01&orientation=landscape',
+      'https://readdy.ai/api/search-image?query=Abstract%20digital%20language%20translation%20layer%20dissolving%20into%20connected%20data%20network%20nodes%20across%20a%20dark%20African%20map%20with%20emerald%20and%20teal%20gradient%20tones%2C%20clean%20corporate%20editorial%20illustration%20style%2C%20minimalist%2C%20no%20text&width=800&height=450&seq=translation-localization-card-fresh1&orientation=landscape',
     heroImage:
-      'https://readdy.ai/api/search-image?query=Panoramic%20abstract%20layered%20digital%20landscape%20with%20a%20translucent%20language%20interface%20screen%20hovering%20over%20deep%20subterranean%20data%20pipelines%20connecting%20to%20African%20identity%20registries%2C%20glowing%20network%20nodes%20for%20NIMC%20IPRS%20Ghana%20Card%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&width=896&height=384&seq=translation-localization-hero-01&orientation=landscape',
+      'https://readdy.ai/api/search-image?query=Panoramic%20abstract%20digital%20landscape%20with%20layered%20translucent%20interface%20screens%20floating%20above%20glowing%20data%20network%20nodes%20across%20a%20dark%20African%20map%2C%20emerald%20and%20teal%20gradient%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&width=896&height=384&seq=translation-localization-hero-fresh1&orientation=landscape',
     relatedLinks: [
       {
         id: 'grv-vs-ocr-government-registry-verification',
