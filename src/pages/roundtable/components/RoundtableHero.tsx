@@ -39,8 +39,8 @@ export default function RoundtableHero() {
 					</p>
 
 					<p className="text-base sm:text-lg text-secondary/70 max-w-2xl leading-relaxed mb-12 text-pretty">
-						Join VerifyAfrica CEO Justice Nwankwo, Kora&apos;s Adedolapo
-						Agbakosi, privacy and tech expert Oyin Olusesi, and compliance
+						Join VerifyAfrica CEO Justice Nwankwo, Kora&apos;s Sydney
+						Okparaeke, privacy and tech expert Oyin Olusesi, and compliance
 						leader Elijah Etoh for a live conversation about where verification
 						actually breaks down, and what it would take to fix it. We&apos;ll
 						close with a short look at how VerifyAfrica is already helping close
