@@ -277,7 +277,7 @@ export default function Pricing() {
 							className="text-teal-600 font-semibold hover:text-teal-700 transition-colors relative group"
 						>
 							<span>Contact our sales team</span>
-							<HoverUnderline className="-bottom-0.75 bg-teal-600" />
+							<HoverUnderline className="bg-teal-600" />
 						</Link>
 					</p>
 				</div>

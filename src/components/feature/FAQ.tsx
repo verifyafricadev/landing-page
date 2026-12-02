@@ -85,7 +85,7 @@ export default function FAQ({
 								className="text-teal-600 font-semibold hover:text-teal-700 transition-colors relative group"
 							>
 								<span>Contact us</span>
-								<HoverUnderline className="-bottom-0.75 bg-teal-600" />
+								<HoverUnderline className="bg-teal-600" />
 							</Link>
 						</p>
 					)}
