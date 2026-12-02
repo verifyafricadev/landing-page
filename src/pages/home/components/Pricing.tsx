@@ -255,7 +255,7 @@ export default function Pricing() {
 											openDemo(plan.name);
 										}}
 									>
-										Get Started
+										Talk to Sales
 									</Button>
 								</CardFooter>
 							</Card>
