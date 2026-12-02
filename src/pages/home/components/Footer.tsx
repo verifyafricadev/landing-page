@@ -7,6 +7,7 @@ import {
 	XLogoIcon,
 	type Icon,
 } from "@phosphor-icons/react";
+import { isRoundtableOver } from "@/constants/roundtable";
 
 const socialLinks: {
 	href: string;
@@ -126,14 +127,16 @@ export default function Footer() {
 									About
 								</Link>
 							</li>
-							<li>
-								<Link
-									to="/roundtable"
-									className="text-xs sm:text-sm hover:font-semibold duration-200 ease-in-out cursor-pointer"
-								>
-									October Roundtable
-								</Link>
-							</li>
+							{!isRoundtableOver() && (
+								<li>
+									<Link
+										to="/roundtable"
+										className="text-xs sm:text-sm hover:font-semibold duration-200 ease-in-out cursor-pointer"
+									>
+										October Roundtable
+									</Link>
+								</li>
+							)}
 							<li>
 								<Link
 									to="/features"
