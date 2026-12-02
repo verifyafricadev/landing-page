@@ -4,7 +4,12 @@ import { featureDetails } from "@/mocks/featureDetails";
 import { useDemoModal } from "@/hooks/useDemoModal";
 import Navbar from "@/pages/home/components/Navbar";
 import SEOHead from "@/components/feature/SEOHead";
-import { DEFAULT_OG_IMAGE } from "@/constants/seo";
+import {
+	buildPageTitle,
+	clampDescription,
+	DEFAULT_OG_IMAGE,
+	FEATURE_PAGE_SEO,
+} from "@/constants/seo";
 import {
 	createBreadcrumbList,
 	createFaqSchema,
@@ -18,6 +23,13 @@ import FeatureUseCases from "./components/FeatureUseCases";
 import FAQ from "@/components/feature/FAQ";
 import FinalCTA from "@/pages/home/components/FinalCTA";
 import FeatureOtherFeatures from "./components/FeatureOtherFeatures";
+import FeatureRelatedReading from "./components/FeatureRelatedReading";
+import FeatureAnswerBlocks from "./components/FeatureAnswerBlocks";
+import {
+	featureAnswers,
+	featureRelatedArticles,
+	featureRelatedResources,
+} from "@/mocks/featureAnswers";
 
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
 
@@ -37,12 +49,23 @@ export default function FeaturePage() {
 	}
 
 	const featurePath = `/features/${feature.slug}`;
+	const pageSeo = FEATURE_PAGE_SEO[feature.slug] ?? {
+		title: buildPageTitle(feature.title),
+		description: clampDescription(feature.description),
+	};
+
+	const answerBlocks = featureAnswers[feature.slug] ?? [];
+	const relatedArticleSlugs =
+		featureRelatedArticles[feature.slug] ?? feature.relatedArticles ?? [];
+	const relatedResourceIds = featureRelatedResources[feature.slug] ?? [];
 
 	const schema = [
 		createWebPageSchema({
 			path: featurePath,
 			name: `${feature.title} – VerifyAfrica`,
 			description: feature.description,
+			speakableCssSelectors:
+				answerBlocks.length > 0 ? [".feature-answer"] : undefined,
 		}),
 		createBreadcrumbList(featurePath, [
 			{ name: "Home", path: "/" },
@@ -60,9 +83,9 @@ export default function FeaturePage() {
 	return (
 		<div className="min-h-screen bg-white">
 			<SEOHead
-				title={`${feature.title} – VerifyAfrica | KYC & Compliance for Africa`}
-				description={feature.description}
-				ogDescription={feature.description}
+				title={pageSeo.title}
+				description={pageSeo.description}
+				ogDescription={pageSeo.description}
 				keywords={`${feature.title.toLowerCase()}, KYC Africa, compliance Africa, VerifyAfrica`}
 				canonical={featurePath}
 				image={feature.heroImage ?? DEFAULT_OG_IMAGE.image}
@@ -81,7 +104,14 @@ export default function FeaturePage() {
 			<FeatureStats feature={feature} />
 			<FeatureHowItWorks feature={feature} />
 			<FeatureCapabilities feature={feature} />
+			{answerBlocks.length > 0 && <FeatureAnswerBlocks blocks={answerBlocks} />}
 			<FeatureUseCases feature={feature} />
+			{(relatedArticleSlugs.length > 0 || relatedResourceIds.length > 0) && (
+				<FeatureRelatedReading
+					slugs={relatedArticleSlugs}
+					resourceIds={relatedResourceIds}
+				/>
+			)}
 			<FAQ faqs={feature.faqs} />
 			<FeatureOtherFeatures currentSlug={feature.slug} />
 			<FinalCTA onRequestDemo={openDemo} />

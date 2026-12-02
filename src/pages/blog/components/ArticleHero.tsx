@@ -1,9 +1,11 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import {
 	CalendarIcon,
 	ClockIcon,
 } from "@phosphor-icons/react";
 import SafeImage from "@/components/base/SafeImage";
+import { findAuthor } from "@/lib/authors";
 
 interface ArticleHeroProps {
 	category: string;
@@ -39,6 +41,8 @@ const ArticleHero = memo(function ArticleHero({
 				.join("")
 		: "??";
 
+	const authorProfile = findAuthor(author);
+
 	// Prefer the dedicated hero image (correct dimensions); fall back to card image
 	const displayImage = heroImage || image;
 
@@ -63,15 +67,37 @@ const ArticleHero = memo(function ArticleHero({
 				{/* Author + meta */}
 				<div className="flex items-center justify-between pb-8 border-b border-gray-100">
 					<div className="flex items-center gap-3">
-						<div className="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
-							<span className="text-sm font-bold text-teal-700">
-								{authorInitials}
-							</span>
-						</div>
-						<div>
-							<p className="text-sm font-semibold text-gray-800">{author}</p>
-							<p className="text-xs text-gray-400">{authorRole}</p>
-						</div>
+						{authorProfile ? (
+							<Link
+								to={`/authors/${authorProfile.slug}`}
+								className="group flex items-center gap-3 cursor-pointer"
+								aria-label={`${author} author profile`}
+							>
+								<div className="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
+									<span className="text-sm font-bold text-teal-700">
+										{authorInitials}
+									</span>
+								</div>
+								<div>
+									<p className="text-sm font-semibold text-gray-800 group-hover:text-teal-700 transition-colors">
+										{author}
+									</p>
+									<p className="text-xs text-gray-400">{authorRole}</p>
+								</div>
+							</Link>
+						) : (
+							<>
+								<div className="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
+									<span className="text-sm font-bold text-teal-700">
+										{authorInitials}
+									</span>
+								</div>
+								<div>
+									<p className="text-sm font-semibold text-gray-800">{author}</p>
+									<p className="text-xs text-gray-400">{authorRole}</p>
+								</div>
+							</>
+						)}
 					</div>
 					<div className="flex items-center gap-4 text-xs text-gray-400">
 						<span className="flex items-center gap-1">

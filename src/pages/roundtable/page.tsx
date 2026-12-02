@@ -11,6 +11,7 @@ import {
 	SCHEMA_IDS,
 } from "@/lib/schema";
 
+const RecapBanner = lazy(() => import("./components/RecapBanner"));
 const WhyAttend = lazy(() => import("./components/WhyAttend"));
 const RoundtableForm = lazy(() => import("./components/RoundtableForm"));
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
@@ -76,6 +77,9 @@ export default function RoundtablePage() {
 				variant="solid"
 			/>
 			<RoundtableHero />
+			<Suspense fallback={<div className="h-96 bg-white" />}>
+				<RecapBanner />
+			</Suspense>
 			<Suspense fallback={<div className="h-96 bg-white" />}>
 				<WhyAttend />
 			</Suspense>

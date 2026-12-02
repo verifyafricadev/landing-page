@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { useScrollAnimation } from "../../../hooks/useScrollAnimation";
 import { Link } from "react-router-dom";
-import { CheckIcon, CrownIcon, TrendUpIcon } from "@phosphor-icons/react";
+import { CheckIcon, CrownIcon, SparkleIcon, TrendUpIcon } from "@phosphor-icons/react";
 import { track } from "@/lib/analytics";
 import { useDemoModal } from "@/hooks/useDemoModal";
 import { HoverUnderline } from "@/components/ui/hover-underline";
@@ -19,7 +20,12 @@ const plans = [
 		id: "growth",
 		name: "Growth Tier",
 		description: "For scaling businesses expanding into African markets",
-		platformFee: "$950",
+		platformFee: "Let's talk",
+		pricePeriod: "",
+		priceLabel: "Custom pricing",
+		priceBadge: "Popular",
+		badgeTooltip: "Most teams start here",
+		note: "Includes a free volume estimate",
 
 		features: [
 			"All verification types included",
@@ -37,7 +43,12 @@ const plans = [
 		id: "enterprise",
 		name: "Enterprise Tier",
 		description: "For regulated, high-volume operators",
-		platformFee: "$1,750",
+		platformFee: "Let's talk",
+		pricePeriod: "",
+		priceLabel: "Custom enterprise pricing",
+		priceBadge: "Custom",
+		badgeTooltip: null,
+		note: "Custom pricing per bundle",
 
 		features: [
 			"Everything in Growth",
@@ -53,6 +64,58 @@ const plans = [
 		icon: CrownIcon,
 	},
 ] as const;
+
+function PriceBadge({
+	label,
+	highlight,
+	tooltip,
+}: {
+	label: string;
+	highlight: boolean;
+	tooltip: string | null;
+}) {
+	const [showTooltip, setShowTooltip] = useState(false);
+
+	const badge = (
+		<span
+			className={`inline-flex align-middle items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
+				highlight
+					? "border border-teal-500/20 text-teal-700 animate-badge-shimmer"
+					: "bg-secondary text-white"
+			}`}
+		>
+			{label}
+		</span>
+	);
+
+	if (!tooltip) {
+		return <span className="ml-2 inline-flex align-middle">{badge}</span>;
+	}
+
+	return (
+		<span
+			className="relative ml-2 inline-flex align-middle cursor-help"
+			tabIndex={0}
+			onMouseEnter={() => setShowTooltip(true)}
+			onMouseLeave={() => setShowTooltip(false)}
+			onFocus={() => setShowTooltip(true)}
+			onBlur={() => setShowTooltip(false)}
+		>
+			{badge}
+			<span
+				role="tooltip"
+				className={`pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-[180px] -translate-x-1/2 rounded-md bg-foreground-950 px-2.5 py-1.5 text-center text-[11px] font-medium leading-snug text-background-50 shadow-md transition-all duration-200 ${
+					showTooltip
+						? "visible translate-y-0 opacity-100"
+						: "invisible translate-y-1 opacity-0"
+				}`}
+			>
+				{tooltip}
+				<span className="absolute left-1/2 top-full h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-foreground-950" />
+			</span>
+		</span>
+	);
+}
 
 export default function Pricing() {
 	const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
@@ -80,6 +143,13 @@ export default function Pricing() {
 					</h2>
 					<p className="text-sm sm:text-base lg:text-xl text-gray-600 max-w-3xl mx-auto px-2">
 						Flexible pricing and custom configurations available
+					</p>
+					<p className="mt-3 sm:mt-4 text-xs sm:text-sm text-gray-500 font-medium max-w-3xl mx-auto px-2">
+						Both tiers are custom-quoted ·{" "}
+						<span className="text-secondary font-semibold">Growth</span> fits scaling
+						teams of up to 5 ·{" "}
+						<span className="text-teal-600 font-semibold">Enterprise</span> fits
+						regulated, high-volume operators with unlimited seats
 					</p>
 				</div>
 
@@ -138,15 +208,25 @@ export default function Pricing() {
 										<span className="text-4xl font-bold text-secondary ">
 											{plan.platformFee}
 										</span>
-										<span className="text-muted-foreground font-medium">
-											/month
-										</span>
+										{plan.priceBadge && (
+											<PriceBadge
+												label={plan.priceBadge}
+												highlight={plan.highlight}
+												tooltip={plan.badgeTooltip}
+											/>
+										)}
+										{plan.pricePeriod && (
+											<span className="text-muted-foreground font-medium">
+												{plan.pricePeriod}
+											</span>
+										)}
 										<p className="text-muted-foreground text-sm mt-1 font-medium">
-											Platform fee
+											{plan.priceLabel}
 										</p>
 									</div>
-									<p className="text-teal-700 text-xs font-semibold mt-3">
-										Custom pricing per bundle
+									<p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-teal-700">
+										<SparkleIcon className="size-3.5 shrink-0" />
+										{plan.note}
 									</p>
 								</CardHeader>
 								<CardContent className="flex-1 p-6 pt-0">
@@ -172,7 +252,7 @@ export default function Pricing() {
 										}`}
 										onClick={() => {
 											track("pricing_plan_clicked", { plan: plan.name });
-											openDemo();
+											openDemo(plan.name);
 										}}
 									>
 										Get Started

@@ -12,6 +12,7 @@ import {
 // Lazy-load everything below the fold — none of these are needed for FCP
 const OurStory = lazy(() => import("./components/OurStory"));
 const CoreValues = lazy(() => import("./components/CoreValues"));
+const Team = lazy(() => import("./components/Team"));
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
 
 const aboutSchema = [
@@ -56,6 +57,9 @@ export default function AboutPage() {
 			</Suspense>
 			<Suspense fallback={<div className="h-64 bg-gray-50" />}>
 				<CoreValues />
+			</Suspense>
+			<Suspense fallback={<div className="h-96 bg-white" />}>
+				<Team />
 			</Suspense>
 			<Suspense fallback={null}>
 				<Footer />

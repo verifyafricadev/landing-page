@@ -55,6 +55,8 @@ export interface FeatureDetail {
   capabilities: { icon: Icon; title: string; description: string }[];
   useCases: { industry: string; description: string }[];
   faqs: { question: string; answer: string }[];
+  /** Blog article ids surfaced as further reading on this feature page. */
+  relatedArticles?: string[];
 }
 
 export const featureDetails: FeatureDetail[] = [
@@ -125,7 +127,7 @@ export const featureDetails: FeatureDetail[] = [
     title: 'Business Verification (KYB)',
     tagline: 'Know every business you work with — from registration to UBO.',
     description:
-      'VerifyAfrica\'s KYB engine verifies companies across Africa using registry integrations, corporate structure analysis, and director/UBO checks. Onboard business clients confidently and stay compliant with FATF and local regulations.',
+      'VerifyAfrica\'s business verification and KYB engine verifies companies across Africa using registry integrations, corporate structure analysis, and director/UBO checks. Onboard business clients confidently and stay compliant with FATF and local regulations.',
     heroImage:
       'https://readdy.ai/api/search-image?query=corporate%20business%20verification%20concept%20with%20building%20silhouette%20and%20network%20graph%20connections%20on%20clean%20teal%20white%20background%20abstract%20modern%20African%20business%20compliance%20illustration%20geometric%20minimal&width=1200&height=600&seq=feat-kyb-hero&orientation=landscape',
     stats: [
@@ -182,7 +184,7 @@ export const featureDetails: FeatureDetail[] = [
     title: 'AML & Sanctions Screening',
     tagline: 'Screen every customer against every list — in real time.',
     description:
-      'Real-time AML screening against 1,500+ global sanctions lists, PEP databases, and adverse media sources. Catch high-risk individuals and entities at onboarding and throughout the customer lifecycle with continuous monitoring.',
+      'Real-time AML sanctions screening against 1,500+ global sanctions lists, PEP databases, and adverse media sources. Catch high-risk individuals and entities at onboarding and throughout the customer lifecycle with continuous monitoring.',
     heroImage:
       'https://readdy.ai/api/search-image?query=AML%20anti%20money%20laundering%20screening%20concept%20with%20radar%20scan%20and%20alert%20icons%20on%20dark%20teal%20background%20abstract%20modern%20compliance%20technology%20illustration%20clean%20geometric%20shapes%20minimal&width=1200&height=600&seq=feat-aml-hero&orientation=landscape',
     stats: [
@@ -232,6 +234,7 @@ export const featureDetails: FeatureDetail[] = [
       { question: 'Can I screen in bulk?', answer: 'Yes. Our bulk screening API allows you to screen thousands of records simultaneously, ideal for periodic portfolio reviews.' },
       { question: 'What is continuous monitoring?', answer: 'Continuous monitoring re-screens your existing customer base against updated lists automatically, alerting you when a previously clean customer appears on a new list.' },
     ],
+    relatedArticles: ['the-director-who-was-flagged'],
   },
   {
     slug: 'fraud-detection',
@@ -293,7 +296,7 @@ export const featureDetails: FeatureDetail[] = [
   {
     slug: 'biometrics-liveness',
     icon: FingerprintIcon,
-    title: 'Biometrics & Liveness',
+    title: 'Biometric Verification & Liveness Detection',
     tagline: 'Prove the person is real — not a photo, mask, or deepfake.',
     description:
       'VerifyAfrica\'s biometric verification and liveness detection engine ensures the person presenting a document is genuinely present and alive. Defeat spoofing attacks including printed photos, video replays, 3D masks, and AI-generated deepfakes.',
@@ -410,7 +413,7 @@ export const featureDetails: FeatureDetail[] = [
     title: 'Transaction Risk Scoring & Decisioning',
     tagline: 'Score every transaction. Automate every decision.',
     description:
-      'VerifyAfrica\'s configurable risk scoring engine evaluates every transaction in real time, combining identity signals, behavioural data, and transaction patterns to generate accurate risk scores and automated decisions.',
+      'VerifyAfrica\'s transaction risk scoring engine evaluates every transaction in real time, combining identity signals, behavioural data, and transaction patterns to generate accurate risk scores and automated decisions.',
     heroImage:
       'https://readdy.ai/api/search-image?query=transaction%20risk%20scoring%20financial%20data%20analytics%20concept%20with%20bar%20charts%20and%20risk%20gauge%20on%20dark%20teal%20background%20abstract%20modern%20fintech%20illustration%20clean%20geometric%20shapes%20minimal&width=1200&height=600&seq=feat-txn-hero&orientation=landscape',
     stats: [

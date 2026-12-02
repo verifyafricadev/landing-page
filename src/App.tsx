@@ -27,8 +27,8 @@ function ScrollToTop() {
 }
 
 function DemoModal() {
-  const { isOpen, closeDemo } = useDemoModal();
-  return <DemoRequestForm isOpen={isOpen} onClose={closeDemo} />;
+  const { isOpen, tier, closeDemo } = useDemoModal();
+  return <DemoRequestForm isOpen={isOpen} tier={tier} onClose={closeDemo} />;
 }
 
 function App() {

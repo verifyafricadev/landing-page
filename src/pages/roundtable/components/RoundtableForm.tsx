@@ -17,36 +17,6 @@ const inputBase =
 	"w-full px-4 py-3 text-sm bg-white border rounded-md outline-none transition-[border-color,box-shadow] duration-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 placeholder:text-gray-400";
 const labelBase = "block text-sm font-medium text-gray-700 mb-1.5";
 
-const PUBLIC_EMAIL_DOMAIN_ERROR_MESSAGE =
-	"Please use your work email address.";
-
-const BLOCKED_REGISTER_EMAIL_DOMAINS = new Set([
-	"aol.com",
-	"fastmail.com",
-	"gmail.com",
-	"gmx.com",
-	"googlemail.com",
-	"hey.com",
-	"hotmail.com",
-	"icloud.com",
-	"live.com",
-	"mail.com",
-	"me.com",
-	"msn.com",
-	"outlook.com",
-	"pm.me",
-	"proton.me",
-	"protonmail.com",
-	"yahoo.com",
-	"ymail.com",
-	"zoho.com",
-]);
-
-const isBlockedRegisterEmailDomain = (value: string): boolean => {
-	const domain = value.trim().split(/@(.+)/)[1]?.trim().toLowerCase();
-	return domain ? BLOCKED_REGISTER_EMAIL_DOMAINS.has(domain) : false;
-};
-
 export default function RoundtableForm() {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
@@ -61,9 +31,7 @@ export default function RoundtableForm() {
 		if (!data.get("last_name")) newErrors.last_name = "Last name is required";
 		const emailVal = data.get("email") as string;
 		if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-			newErrors.email = "Valid work email is required";
-		} else if (isBlockedRegisterEmailDomain(emailVal)) {
-			newErrors.email = PUBLIC_EMAIL_DOMAIN_ERROR_MESSAGE;
+			newErrors.email = "A valid email address is required";
 		}
 		if (!data.get("phone"))
 			newErrors.phone = "Phone number is required for event reminders";
@@ -245,13 +213,13 @@ export default function RoundtableForm() {
 										htmlFor="rt_email"
 										className={labelBase}
 									>
-										Work Email *
+										Email *
 									</label>
 									<input
 										type="email"
 										id="rt_email"
 										name="email"
-										placeholder="ada@company.com"
+										placeholder="ada@example.com"
 										className={`${inputBase} ${errors.email ? "border-red-400 focus:ring-red-200 focus:border-red-400" : "border-gray-200"}`}
 									/>
 									{errors.email && (

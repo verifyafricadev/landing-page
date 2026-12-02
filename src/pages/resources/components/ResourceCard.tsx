@@ -43,6 +43,12 @@ export interface Resource {
 	title: string;
 	description: string;
 	teaserContent: string[];
+	/** Self-contained Q&A blocks rendered as H2 + answer on the detail page. */
+	answerBlocks?: { question: string; answer: string }[];
+	/** Highlighted as the lead guide on the resources hub. */
+	featured?: boolean;
+	/** Fully readable on-page — no email gate. */
+	openAccess?: boolean;
 	gatedContent?: string[];
 	pdfUrl?: string;
 	icon: Icon;
@@ -51,6 +57,8 @@ export interface Resource {
 	pages: string;
 	isNew?: boolean;
 	dateAdded?: string;
+	/** Date the guide body was last substantively updated (ISO). */
+	dateUpdated?: string;
 }
 
 interface ResourceCardProps {
@@ -148,6 +156,7 @@ export default function ResourceCard({
 	};
 
 	const isPdfResource = !!resource.pdfUrl;
+	const isOpenAccess = !!resource.openAccess;
 
 	return (
 		<>
@@ -167,7 +176,12 @@ export default function ResourceCard({
 								className="text-xl text-teal-600"
 							/>
 						</div>
-						<div className="flex items-center gap-2">
+						<div className="flex flex-wrap items-center justify-end gap-2">
+							{resource.featured && (
+								<span className="px-3 py-1 bg-teal-600 text-white text-xs font-semibold rounded-full">
+									Featured
+								</span>
+							)}
 							{resource.isNew && (
 								<span className="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full flex items-center gap-1">
 									<FlameIcon className="size-3.5" />
@@ -365,7 +379,15 @@ export default function ResourceCard({
 						</div>
 					</div>
 
-					{isUnlocked ? (
+					{isOpenAccess ? (
+						<Button
+							onClick={() => navigate(`/resources/${resource.id}`)}
+							className="w-full h-auto py-3 bg-teal-600 text-white hover:bg-teal-700 cursor-pointer"
+						>
+							<ArrowRightIcon className="size-4" />
+							Read the Guide
+						</Button>
+					) : isUnlocked ? (
 						isPdfResource ? (
 							<Button
 								onClick={handleDownload}

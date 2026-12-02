@@ -1,4 +1,5 @@
 import { lazy, Suspense, ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import Hero from "./components/Hero";
 import TrustStrip from "./components/TrustStrip";
 import Navbar from "./components/Navbar";
@@ -9,6 +10,7 @@ import {
 	BRAND_LOGO_WIDTH,
 	DEFAULT_OG_IMAGE,
 	HOME_SEO,
+	PRICING_ROUTE_SEO,
 	SITE_URL,
 } from "@/constants/seo";
 import { useDemoModal } from "../../hooks/useDemoModal";
@@ -21,6 +23,7 @@ const HowItWorks = lazy(() => import("./components/HowItWorks"));
 const UseCases = lazy(() => import("./components/UseCases"));
 const Pricing = lazy(() => import("./components/Pricing"));
 const Security = lazy(() => import("./components/Security"));
+const BlogInsights = lazy(() => import("./components/BlogInsights"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const FinalCTA = lazy(() => import("./components/FinalCTA"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -265,13 +268,24 @@ function LazySection({
 
 export default function HomePage() {
 	const { openDemo } = useDemoModal();
+	const { pathname } = useLocation();
+
+	// /pricing renders the homepage, so give that alias its own title and
+	// description instead of repeating the homepage metadata on a second URL.
+	const isPricingRoute = pathname.replace(/\/+$/, "") === "/pricing";
+	const pageTitle = isPricingRoute ? PRICING_ROUTE_SEO.title : HOME_SEO.title;
+	const pageDescription = isPricingRoute
+		? PRICING_ROUTE_SEO.description
+		: HOME_SEO.description;
 
 	return (
 		<div className="min-h-screen bg-white">
 			<SEOHead
-				title={HOME_SEO.title}
-				description={HOME_SEO.description}
-				ogDescription={HOME_SEO.ogDescription}
+				title={pageTitle}
+				description={pageDescription}
+				ogDescription={
+					isPricingRoute ? PRICING_ROUTE_SEO.description : HOME_SEO.ogDescription
+				}
 				twitterDescription={HOME_SEO.twitterDescription}
 				keywords={[
 					"KYC Africa",
@@ -327,6 +341,11 @@ export default function HomePage() {
 			<Suspense fallback={<SectionSkeleton />}>
 				<LazySection height={400}>
 					<Security />
+				</LazySection>
+			</Suspense>
+			<Suspense fallback={<SectionSkeleton />}>
+				<LazySection height={720}>
+					<BlogInsights />
 				</LazySection>
 			</Suspense>
 			<Suspense fallback={<SectionSkeleton />}>

@@ -19,6 +19,7 @@ const FeaturePage = lazy(() => import('../pages/features/page'));
 const FeaturesIndexPage = lazy(() => import('../pages/features/index/page'));
 const ResourcesPage = lazy(() => import('../pages/resources/page'));
 const ResourceDetailPage = lazy(() => import('../pages/resources/detail/page'));
+const AuthorPage = lazy(() => import('../pages/authors/page'));
 
 // 404 handler for asset paths — prevents React from rendering app shell for build chunks
 function Asset404() {
@@ -85,6 +86,14 @@ const routes: RouteObject[] = [
     element: (
       <Suspense fallback={null}>
         <ResourceDetailPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/authors/:slug',
+    element: (
+      <Suspense fallback={null}>
+        <AuthorPage />
       </Suspense>
     ),
   },

@@ -1,349 +1,533 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://verifyafrica.io/</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/about</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://verifyafrica.io/authors/adaeze-okonkwo</loc>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/authors/kwame-mensah</loc>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/authors/fatima-al-hassan</loc>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/authors/thabo-ndlovu</loc>
+  </url>
   <url>
     <loc>https://verifyafrica.io/roundtable</loc>
-    <lastmod>2026-09-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/features</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/features/identity-verification</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/business-verification-kyb</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/aml-sanctions-screening</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/fraud-detection</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/biometrics-liveness</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/address-verification-geolocation</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/transaction-risk-scoring</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/features/ongoing-monitoring</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/case-studies</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/blog</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
   </url>
-
+  <url>
+    <loc>https://verifyafrica.io/blog/november-compliance-lesson-show-the-record</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?width=896&#38;height=384&#38;seq=november-record-hero-01&#38;orientation=landscape&#38;query=Panoramic%20abstract%20editorial%20illustration%20of%20four%20African%20markets%20lighting%20up%20one%20by%20one%20as%20glowing%20regulatory%20beacons%20across%20a%20dark%20continent%2C%20a%20single%20long%20amber%20thread%20running%20from%20each%20beacon%20into%20one%20luminous%20evidence%20record%20panel%20at%20the%20centre%2C%20symbolising%20four%20different%20rules%20asking%20for%20the%20same%20record%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text</image:loc>
+      <image:title>November's Compliance Lesson for Africa: Show the Record</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?width=800&#38;height=450&#38;seq=november-record-card-01&#38;orientation=landscape&#38;query=Minimalist%20editorial%20illustration%20of%20a%20compliance%20officer%27s%20desk%20at%20a%20quarter%20past%20three%20on%20a%20Friday%2C%20a%20partner%20bank%20email%20open%20beside%20three%20small%20numbered%20question%20cards%2C%20one%20customer%20file%20half%20pulled%20open%20with%20a%20missing%20evidence%20page%2C%20a%20quiet%20amber%20desk%20lamp%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20no%20text</image:loc>
+      <image:title>November's Compliance Lesson for Africa: Show the Record</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/the-year-end-review-is-coming</loc>
+    <lastmod>2026-11-23</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20a%20quiet%20compliance%20office%20at%20dusk%20in%20January%2C%20a%20single%20desk%20lamp%20lighting%20an%20open%20customer%20record%20folder%20while%20a%20sealed%20partner%20bank%20letter%20rests%20beside%20a%20wall%20calendar%20on%20a%20Friday%20afternoon%2C%20symbolising%20a%20records%20request%20arriving%20long%20after%20the%20files%20were%20last%20opened%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=year-end-review-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>The Year-End Review Is Coming. Are You Ready?</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20thick%20stack%20of%20customer%20onboarding%20files%20on%20a%20desk%2C%20one%20file%20pulled%20open%20to%20reveal%20an%20expired%20identity%20card%20and%20a%20director%20certificate%20whose%20name%20has%20faded%2C%20a%20small%20amber%20warning%20beacon%20above%20it%2C%20symbolising%20records%20that%20were%20correct%20once%20and%20were%20never%20reopened%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=year-end-review-card-01&#38;orientation=landscape</image:loc>
+      <image:title>The Year-End Review Is Coming. Are You Ready?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/business-verification-resets-at-every-border</loc>
+    <lastmod>2026-11-16</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20one%20verified%20company%20credential%20crossing%20a%20border%20line%20between%20two%20luminous%20government%20registry%20vaults%2C%20its%20proof%20left%20glowing%20inside%20the%20first%20vault%20while%20the%20second%20asks%20for%20the%20same%20documents%20again%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=cross-border-verification-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>Proven in Nigeria, a Stranger in Kenya: Why Business Verification Resets at Every Border</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20two%20identical%20corporate%20folders%20on%20a%20border%20desk%2C%20the%20first%20sealed%20with%20a%20warm%20amber%20registry%20stamp%2C%20the%20second%20reopened%20under%20a%20cold%20querying%20lamp%2C%20symbolising%20business%20verification%20resetting%20at%20every%20national%20border%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=cross-border-verification-card-01&#38;orientation=landscape</image:loc>
+      <image:title>Proven in Nigeria, a Stranger in Kenya: Why Business Verification Resets at Every Border</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/the-director-who-was-flagged</loc>
+    <lastmod>2026-11-09</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20an%20analyst%20desk%20at%20dawn%20with%20a%20screening%20screen%20showing%20one%20warm%20amber%20flag%20and%20three%20separate%20review%20paths%20branching%20away%20from%20it%2C%20a%20photo%20ID%20and%20a%20folded%20corporate%20document%20beside%20the%20monitor%2C%20symbolising%20a%20flag%20that%20is%20a%20question%20rather%20than%20an%20answer%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=director-flagged-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>The Director Who Was Flagged</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20single%20glowing%20flag%20rising%20on%20a%20screening%20screen%20above%20three%20distinct%20stacked%20files%2C%20one%20sealed%20in%20amber%2C%20one%20in%20red%2C%20one%20in%20cool%20grey%2C%20symbolising%20three%20different%20screening%20flags%20mistaken%20for%20one%20answer%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=director-flagged-card-01&#38;orientation=landscape</image:loc>
+      <image:title>The Director Who Was Flagged</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/who-are-you-really-hiring-identity-checks-in-hr</loc>
+    <lastmod>2026-11-02</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20a%20new%20employee%20silhouette%20stepping%20through%20a%20bright%20office%20gateway%20into%20a%20secure%20vault%20of%20systems%20and%20money%2C%20while%20a%20second%20faint%20unverified%20shadow%20lingers%20unseen%20at%20the%20threshold%2C%20symbolising%20trust%20granted%20to%20a%20new%20hire%20from%20day%20one%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=hr-identity-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>Who Are You Really Hiring? Why Identity Checks Belong in HR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20closed%20employee%20file%20folder%20resting%20on%20a%20desk%20with%20a%20question%20mark%20shaped%20gap%20carved%20into%20its%20cast%20shadow%2C%20symbolising%20a%20perfect%20looking%20HR%20file%20that%20still%20hides%20the%20wrong%20person%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=hr-identity-card-01&#38;orientation=landscape</image:loc>
+      <image:title>Who Are You Really Hiring? Why Identity Checks Belong in HR</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/live-registry-checks-reduce-onboarding-drop-off</loc>
+    <lastmod>2026-10-26</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20contrasting%20two%20verification%20routes%2C%20a%20long%20queue%20of%20document%20uploads%20winding%20toward%20a%20slow%20review%20desk%20on%20one%20side%20and%20a%20single%20clean%20bright%20line%20reaching%20a%20glowing%20government%20registry%20vault%20in%20one%20step%20on%20the%20other%2C%20symbolising%20live%20registry%20checks%20removing%20the%20upload%20and%20review%20queue%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=live-registry-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>How Compliance Can Cut Onboarding Drop-Off With Live Registry Checks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20an%20ID%20document%20waiting%20inside%20a%20dim%20review%20queue%20tray%20while%20a%20phone%20screen%20beside%20it%20goes%20dark%2C%20symbolising%20a%20customer%20who%20gave%20up%20waiting%20on%20manual%20KYC%20review%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=live-registry-card-01&#38;orientation=landscape</image:loc>
+      <image:title>How Compliance Can Cut Onboarding Drop-Off With Live Registry Checks</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/closing-nigerias-compliance-bottleneck-roundtable-recap</loc>
+    <lastmod>2026-10-18</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20a%20virtual%20roundtable%20with%20four%20glowing%20voice%20nodes%20arranged%20around%20a%20luminous%20circular%20table%2C%20a%20thin%20broken%20path%20running%20from%20a%20small%20person%20silhouette%20through%20an%20ID%20document%20shape%20to%20a%20solid%20government%20registry%20vault%2C%20symbolising%20where%20KYC%20onboarding%20breaks%20down%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=compliance-bottleneck-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>Closing Nigeria's Compliance Bottleneck: KYC Panel Recap</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20three%20separate%20stations%20in%20a%20row%2C%20a%20small%20person%20silhouette%2C%20an%20ID%20document%20shape%20and%20a%20registry%20terminal%2C%20with%20one%20thin%20amber%20break%20in%20the%20connecting%20line%20between%20them%2C%20symbolising%20the%20handoffs%20where%20KYC%20onboarding%20fails%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=compliance-bottleneck-card-01&#38;orientation=landscape</image:loc>
+      <image:title>Closing Nigeria's Compliance Bottleneck: KYC Panel Recap</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/what-happens-inside-an-identity-verification-check</loc>
+    <lastmod>2026-10-12</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20an%20identity%20verification%20journey%20as%20six%20glowing%20sequential%20gateway%20rings%20connected%20along%20a%20single%20bright%20data%20line%20across%20a%20dark%20teal%20emerald%20field%2C%20a%20small%20ID%20card%20shape%20at%20the%20start%20and%20a%20sealed%20checkmark%20badge%20at%20the%20end%2C%20warm%20amber%20beacons%20at%20each%20stage%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=verify-six-steps-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>What Happens After You Press Verify</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20sealed%20black%20box%20with%20one%20thin%20glowing%20seam%20revealing%20a%20hidden%20interior%20of%20six%20small%20mechanical%20verification%20stages%20behind%20a%20plain%20door%2C%20symbolising%20the%20invisible%20middle%20steps%20of%20a%20pass%20or%20fail%20result%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=verify-blackbox-card-01&#38;orientation=landscape</image:loc>
+      <image:title>What Happens After You Press Verify</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/the-budget-isnt-the-defense</loc>
+    <lastmod>2026-10-05</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20contrasting%20two%20ideas%20of%20fraud%20defence%2C%20a%20vast%20fortified%20detection%20apparatus%20of%20magnifying%20lenses%20and%20alert%20beacons%20reviewing%20events%20only%20after%20they%20pass%20beside%20one%20bright%20verification%20gate%20sealing%20the%20point%20of%20entry%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=budget-defense-hero-02&#38;orientation=landscape&#38;nocache=true</image:loc>
+      <image:title>The Budget Isn't the Defense</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20towering%20stack%20of%20glowing%20coins%20and%20a%20heavy%20reinforced%20vault%20wall%20on%20one%20side%20standing%20beside%20a%20small%20guarded%20doorway%20at%20ground%20level%20where%20a%20single%20bright%20verification%20beam%20keeps%20watch%2C%20symbolising%20that%20budget%20hardens%20detection%20behind%20the%20door%20while%20the%20real%20gap%20is%20the%20door%20itself%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=budget-defense-card-02&#38;orientation=landscape&#38;nocache=true</image:loc>
+      <image:title>The Budget Isn't the Defense</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/compliance-was-never-about-your-size</loc>
+    <lastmod>2026-09-28</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20a%20small%20fintech%20startup%20as%20a%20single%20precise%20glowing%20node%20sitting%20in%20perfect%20proportion%20beside%20a%20large%20regulatory%20balance%20scale%2C%20symbolising%20compliance%20sized%20to%20licensed%20activity%20rather%20than%20company%20size%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=compliance-size-hero-02&#38;orientation=landscape&#38;nocache=true</image:loc>
+      <image:title>Compliance Was Never About Your Size</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Minimalist%20editorial%20illustration%20of%20a%20single%20small%20glowing%20fintech%20node%20precisely%20sized%20and%20anchored%20into%20a%20vast%20balanced%20compliance%20framework%2C%20one%20clean%20calibrated%20measure%20matching%20a%20proportionate%20weight%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=compliance-size-card-02&#38;orientation=landscape&#38;nocache=true</image:loc>
+      <image:title>Compliance Was Never About Your Size</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/regulators-mandate-registry-integration-vs-ai-matching</loc>
+    <lastmod>2026-09-21</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20sanctions%20screening%2C%20two%20routes%20through%20a%20dark%20data%20network:%20one%20hazy%20fuzzy%20matching%20web%20of%20scattered%20broken%20text%20fragments%20drifting%20apart%2C%20and%20one%20clean%20deterministic%20line%20reaching%20a%20glowing%20sovereign%20registry%20vault%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20accents%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=registry-vs-fuzzy-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>Should Regulators Mandate Registry Integration, or Is Best-Effort AI Matching Good Enough?</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20editorial%20illustration%20of%20a%20direct%20deterministic%20data%20line%20piercing%20through%20a%20fog%20of%20scattered%20uncertain%20name%20fragments%20into%20a%20solid%20glowing%20government%20registry%20database%2C%20contrasting%20blurred%20fuzzy%20connections%20against%20a%20single%20sharp%20verified%20link%2C%20dark%20teal%20emerald%20gradient%20with%20warm%20amber%20highlights%2C%20clean%20corporate%20fintech%20editorial%20style%2C%20elegant%20minimalist%20composition%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=registry-vs-fuzzy-card-01&#38;orientation=landscape</image:loc>
+      <image:title>Should Regulators Mandate Registry Integration, or Is Best-Effort AI Matching Good Enough?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://verifyafrica.io/blog/liveness-detection-skin-tone-bias</loc>
+    <lastmod>2026-09-14</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20editorial%20illustration%20of%20an%20identity%20verification%20scanning%20ring%20over%20a%20smooth%20abstract%20silhouette%2C%20warm%20amber%20and%20brown%20gradient%20tones%20contrasting%20a%20cool%20teal%20emerald%20data%20network%2C%20dark%20background%20with%20subtle%20connecting%20nodes%2C%20clean%20corporate%20editorial%20style%2C%20elegant%20composition&#38;width=896&#38;height=384&#38;seq=liveness-bias-hero-sep26&#38;orientation=landscape</image:loc>
+      <image:title>The Checkmark Isn't Colorblind</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=A%20minimalist%20abstract%20editorial%20illustration%20of%20identity%20verification%2C%20a%20glowing%20green%20checkmark%20ring%20encircling%20a%20smooth%20abstract%20silhouette%2C%20warm%20amber%20and%20terracotta%20tones%20flowing%20into%20deep%20teal%20and%20emerald%20gradient%2C%20subtle%20glowing%20data%20nodes%2C%20clean%20modern%20corporate%20fintech%20illustration%20style%2C%20elegant%20and%20dignified&#38;width=800&#38;height=450&#38;seq=liveness-bias-card-sep26&#38;orientation=landscape</image:loc>
+      <image:title>The Checkmark Isn't Colorblind</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://verifyafrica.io/blog/translation-isnt-localization-kyc-africa</loc>
     <lastmod>2026-09-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20digital%20landscape%20with%20layered%20translucent%20interface%20screens%20floating%20above%20glowing%20data%20network%20nodes%20across%20a%20dark%20African%20map%2C%20emerald%20and%20teal%20gradient%2C%20clean%20corporate%20editorial%20style%2C%20no%20text&#38;width=896&#38;height=384&#38;seq=translation-localization-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The Translation Isn't the Localization</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20digital%20language%20translation%20layer%20dissolving%20into%20connected%20data%20network%20nodes%20across%20a%20dark%20African%20map%20with%20emerald%20and%20teal%20gradient%20tones%2C%20clean%20corporate%20editorial%20illustration%20style%2C%20minimalist%2C%20no%20text&#38;width=800&#38;height=450&#38;seq=translation-localization-card-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The Translation Isn't the Localization</image:title>
+    </image:image>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/blog/friction-isnt-security-risk-based-verification</loc>
     <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20fintech%20onboarding%20friction%20concept%20with%20a%20flowing%20river%20splitting%20into%20a%20fast%20risk-based%20verification%20path%20with%20glowing%20digital%20nodes%20and%20a%20slower%20manual%20review%20path%20with%20shielded%20checkpoints%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&#38;width=896&#38;height=384&#38;seq=friction-security-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>The Friction Isn't the Security</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20fintech%20onboarding%20flow%20splitting%20into%20two%20divergent%20paths%2C%20one%20fast%20streamlined%20digital%20verification%20lane%20and%20one%20deeper%20manual%20review%20lane%20with%20document%20checks%20and%20video%20calls%2C%20dark%20teal%20emerald%20gradient%20background%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20minimalist%20style%2C%20no%20text%20no%20words&#38;width=800&#38;height=450&#38;seq=friction-security-card-01&#38;orientation=landscape</image:loc>
+      <image:title>The Friction Isn't the Security</image:title>
+    </image:image>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/blog/logo-isnt-due-diligence</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-08-24</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20corporate%20due%20diligence%20landscape%20with%20vendor%20logos%20floating%20above%20real%20audit%20documents%20and%20compliance%20shields%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20illustration%2C%20clean%20modern%20style%2C%20no%20text%20no%20words&#38;width=896&#38;height=384&#38;seq=logo-due-diligence-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>The Logo Isn't the Due Diligence</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20corporate%20vendor%20evaluation%20scene%20with%20stacked%20client%20logos%20and%20magnifying%20glass%20examining%20compliance%20documentation%2C%20dark%20teal%20emerald%20gradient%2C%20professional%20corporate%20editorial%20photography%2C%20clean%20minimalist%20style%2C%20no%20text%20no%20words&#38;width=800&#38;height=450&#38;seq=logo-due-diligence-card-01&#38;orientation=landscape</image:loc>
+      <image:title>The Logo Isn't the Due Diligence</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/university-identity-risk-not-at-enrollment</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-08-17</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20African%20university%20campus%20with%20modern%20biometric%20identity%20verification%20interface%20floating%20above%20exam%20hall%2C%20students%20and%20academic%20architecture%20in%20background%2C%20dark%20teal%20emerald%20gradient%20lighting%2C%20clean%20professional%20corporate%20illustration%2C%20no%20text%20no%20words&#38;width=896&#38;height=384&#38;seq=university-identity-fraud-hero-01&#38;orientation=landscape</image:loc>
+      <image:title>Why a University's Biggest Identity Risk Isn't at Enrollment</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=African%20university%20exam%20hall%20with%20students%20at%20desks%20and%20subtle%20biometric%20facial%20recognition%20scan%20overlay%2C%20warm%20ambient%20lighting%20through%20large%20windows%2C%20dark%20teal%20emerald%20color%20palette%2C%20clean%20corporate%20editorial%20photography%20style%2C%20professional%20modern%20campus%20atmosphere%2C%20no%20text%20no%20words&#38;width=800&#38;height=450&#38;seq=university-identity-fraud-card-01&#38;orientation=landscape</image:loc>
+      <image:title>Why a University's Biggest Identity Risk Isn't at Enrollment</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/enterprise-buyers-aml-policy-product-demo</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-08-10</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20enterprise%20due%20diligence%20policy%20document%20versus%20product%20demo%20screen%20split%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=aml-policy-demo-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Enterprise Buyers Care More About Your AML Policy Than Your Product Demo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20corporate%20boardroom%20compliance%20audit%20document%20shield%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=aml-policy-demo-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Enterprise Buyers Care More About Your AML Policy Than Your Product Demo</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/kyc-pricing-trap-verification-bill-3x-budgeted</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-08-03</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20fintech%20cost%20waterfall%20glowing%20circuit%20paths%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=kyc-pricing-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The KYC Pricing Trap: Why Your Verification Bill Is 3x What You Budgeted</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20fintech%20pricing%20concept%20invoice%20and%20calculator%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=kyc-pricing-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The KYC Pricing Trap: Why Your Verification Bill Is 3x What You Budgeted</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/founders-fear-hiring-ghosts-hr-blind-spot-africa</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-07-27</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20executive%20screening%20identity%20portal%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=ghost-hire-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Founders Fear Hiring 'Ghosts' — And How to Fix Your HR Blind Spot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20HR%20verification%20professional%20silhouette%20hidden%20network%20shadow%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=ghost-hire-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Founders Fear Hiring 'Ghosts' — And How to Fix Your HR Blind Spot</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/beyond-primary-user-aml-screening-close-associates</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-07-20</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20AML%20risk%20network%20relationship%20nodes%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=aml-associates-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Beyond the Primary User: Why AML Screening Must Check Close Associates</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20identity%20network%20family%20connections%20screening%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=aml-associates-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Beyond the Primary User: Why AML Screening Must Check Close Associates</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/why-fintech-doesnt-need-enterprise-compliance-plan</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-07-13</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20lean%20fintech%20vs%20enterprise%20bundle%20crumbling%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=fintech-modular-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Fintechs Waste Money on Enterprise Compliance (And What to Buy Instead)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20fintech%20rocket%20modular%20API%20blocks%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=fintech-modular-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Why Fintechs Waste Money on Enterprise Compliance (And What to Buy Instead)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/kenya-gra-igaming-vendor-compliance-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-07-06</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20regulatory%20oversight%20data%20pipeline%20scanning%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=kenya-gra-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The Regulators Are Checking the Pipes: Why Kenya's New iGaming Rules Target Your Vendors, Not Just You</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20regulatory%20shield%20inspecting%20vendor%20network%20pipes%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=kenya-gra-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>The Regulators Are Checking the Pipes: Why Kenya's New iGaming Rules Target Your Vendors, Not Just You</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/grv-vs-ocr-government-registry-verification</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-06-29</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20GRV%20vs%20OCR%20comparison%20sovereign%20database%20shield%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=grv-ocr-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Government Registry Verification (GRV) vs OCR: The Ultimate Competitive Moat</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20government%20registry%20verification%20secure%20API%20pipeline%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=grv-ocr-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Government Registry Verification (GRV) vs OCR: The Ultimate Competitive Moat</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/unmasking-ubo-live-registry-verification-vs-scraped-databases</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-06-15</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20live%20registry%20verification%20beneficial%20ownership%20tree%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=ubo-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Unmasking the UBO: Why Live Registry Verification (CAC, CIPC) Beats Scraped Databases</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20corporate%20ownership%20layers%20magnifying%20glass%20peeling%20suit%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=ubo-unmasking-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Unmasking the UBO: Why Live Registry Verification (CAC, CIPC) Beats Scraped Databases</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/scaling-africa-1-trillion-digital-economy-trust-tax</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-06-10</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20African%20fintech%20infrastructure%20glowing%20network%20nodes%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=trust-tax-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Scaling Africa's $1 Trillion Digital Economy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20African%20digital%20economy%20network%20nodes%20on%20continent%20map%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=trust-tax-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Scaling Africa's $1 Trillion Digital Economy</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/igaming-compliance-east-africa</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-03-28</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20East%20Africa%20iGaming%20regulatory%20compliance%20shield%20license%20document%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=igaming-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>iGaming Compliance in East Africa 2025</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20East%20African%20compliance%20shield%20identity%20verification%20dark%20teal%20gradient%20geometric%20clean%20corporate%20illustration%20minimal%20no%20text&#38;width=800&#38;height=450&#38;seq=igaming-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>iGaming Compliance in East Africa 2025</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/understanding-kyc-regulations-west-africa-2025</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-01-15</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20regulatory%20compliance%20West%20Africa%20geometric%20network%20teal%20emerald%20dark%20green%20gradient%20clean%20professional%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=kyc-west-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>KYC Regulations in West Africa: 2025 Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20digital%20compliance%20document%20geometric%20patterns%20teal%20dark%20green%20clean%20minimalist%20professional%20corporate%20style%20no%20text&#38;width=800&#38;height=450&#38;seq=kyc-west-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>KYC Regulations in West Africa: 2025 Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/aml-screening-best-practices-african-fintechs</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-01-10</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20AML%20security%20shield%20network%20graph%20nodes%20dark%20teal%20emerald%20gradient%20clean%20professional%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=aml-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>AML Screening Best Practices for Africa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20financial%20security%20shield%20digital%20network%20teal%20accent%20clean%20white%20background%20modern%20corporate%20illustration%20no%20text&#38;width=800&#38;height=450&#38;seq=aml-card-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>AML Screening Best Practices for Africa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/case-study-paystack-identity-verification</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2025-01-05</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20payment%20fraud%20reduction%20shield%20identity%20verification%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=paystack-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>How AI Verification Cut Payment Fraud by 73%</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20data%20analytics%20dashboard%20fraud%20reduction%20metrics%20teal%20emerald%20clean%20modern%20business%20intelligence%20no%20text&#38;width=800&#38;height=450&#38;seq=paystack-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>How AI Verification Cut Payment Fraud by 73%</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/south-africa-fica-amendments-2025</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2024-12-28</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20South%20Africa%20financial%20regulation%20compliance%20seal%20geometric%20teal%20dark%20green%20gold%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=fica-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>South Africa FICA 2025: Compliance Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20legal%20compliance%20document%20official%20seal%20geometric%20patterns%20dark%20teal%20gold%20professional%20regulatory%20clean%20modern%20no%20text&#38;width=800&#38;height=450&#38;seq=fica-card-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>South Africa FICA 2025: Compliance Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/biometric-verification-guide-africa</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2024-12-20</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20biometric%20verification%20African%20identity%20facial%20scan%20fingerprint%20dark%20teal%20cyan%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=biometric-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Biometric Verification in Africa: 2025 Guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20biometric%20facial%20recognition%20digital%20scan%20geometric%20face%20outline%20teal%20cyan%20futuristic%20clean%20modern%20tech%20no%20text&#38;width=800&#38;height=450&#38;seq=biometric-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Biometric Verification in Africa: 2025 Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/building-risk-based-approach-customer-due-diligence</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2024-12-10</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20customer%20due%20diligence%20risk%20matrix%20framework%20teal%20emerald%20dark%20gradient%20clean%20professional%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=cdd-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Risk-Based Customer Due Diligence Framework</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20risk%20assessment%20matrix%20layered%20geometric%20shapes%20teal%20emerald%20professional%20corporate%20clean%20minimalist%20no%20text&#38;width=800&#38;height=450&#38;seq=cdd-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>Risk-Based Customer Due Diligence Framework</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/case-study-fx-broker-compliance-automation</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2024-12-05</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20forex%20compliance%20automation%20workflow%20African%20markets%20nodes%20pipeline%20dark%20teal%20emerald%20gradient%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=fx-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>FX Broker Automates 90% of Compliance Checks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20automation%20workflow%20connected%20nodes%20process%20arrows%20teal%20dark%20green%20clean%20modern%20corporate%20efficiency%20no%20text&#38;width=800&#38;height=450&#38;seq=fx-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>FX Broker Automates 90% of Compliance Checks</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://verifyafrica.io/blog/gdpr-vs-ndpr-comparison-guide</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2024-11-28</lastmod>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Panoramic%20abstract%20GDPR%20NDPR%20dual%20data%20protection%20split%20design%20teal%20gold%20Europe%20Africa%20clean%20corporate%20illustration%20no%20text&#38;width=896&#38;height=384&#38;seq=gdpr-hero-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>GDPR vs NDPR: Compliance for Africa &amp; EU</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://readdy.ai/api/search-image?query=Abstract%20data%20protection%20privacy%20lock%20shield%20split%20design%20teal%20warm%20gold%20clean%20professional%20corporate%20no%20text&#38;width=800&#38;height=450&#38;seq=gdpr-fresh1&#38;orientation=landscape</image:loc>
+      <image:title>GDPR vs NDPR: Compliance for Africa &amp; EU</image:title>
+    </image:image>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/resources</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
-
+  <url>
+    <loc>https://verifyafrica.io/resources/fintech-payments-compliance-africa-2026</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-correspondent-banking-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-05-18</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-synthetic-identity-fraud-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-05-18</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-onboarding-revenue-gap-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-05-15</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-series-a-due-diligence-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-05-12</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-kyc-ghana-guide-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-kyc-kenya-guide-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-kyc-southafrica-guide-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-kyc-nigeria-guide-2026</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/verifyafrica-kyc-africa-2025</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-04-28</lastmod>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/african-kyc-compliance-checklist-2025</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/aml-risk-assessment-template</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/pep-screening-guide-africa</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/biometric-verification-playbook</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/cross-border-data-protection-checklist</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://verifyafrica.io/resources/fintech-onboarding-compliance-playbook</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-
-  <url>
-    <loc>https://verifyafrica.io/docs</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
   <url>
     <loc>https://verifyafrica.io/contact</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
   <url>
     <loc>https://verifyafrica.io/support</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-
 </urlset>

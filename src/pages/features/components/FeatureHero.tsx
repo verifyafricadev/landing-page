@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import type { FeatureDetail } from "@/mocks/featureDetails";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import SafeImage from "@/components/base/SafeImage";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
 import { cn } from "@/lib/utils";
 import { ArrowRightIcon } from "@phosphor-icons/react";
@@ -48,9 +49,12 @@ export default function FeatureHero({ feature }: FeatureHeroProps) {
 		<section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden">
 			<Fragment>
 				<div className="absolute inset-0">
-					<img
+					<SafeImage
 						src={feature.heroImage}
 						alt={feature.title}
+						title={feature.title}
+						width={1200}
+						height={600}
 						className="w-full h-full object-cover object-center scale-105 animate-[slow-zoom_20s_ease-in-out_infinite_alternate]"
 					/>
 					<div className="absolute inset-0 bg-gray-900/55" />

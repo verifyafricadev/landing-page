@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
 import FinalCTA from "@/pages/home/components/FinalCTA";
+import FeatureAnswerBlocks from "@/pages/features/components/FeatureAnswerBlocks";
+import { featuresHubAnswers } from "@/mocks/featureAnswers";
 import {
 	ArrowRightIcon,
 	ArrowUpRightIcon,
@@ -167,6 +169,7 @@ const featuresIndexSchema = [
 		type: "CollectionPage",
 		name: FEATURES_INDEX_SEO.title,
 		description: FEATURES_INDEX_SEO.description,
+		speakableCssSelectors: [".feature-answer"],
 	}),
 	createBreadcrumbList(featuresPath, [
 		{ name: "Home", path: "/" },
@@ -206,7 +209,7 @@ const featuresIndexSchema = [
 			{
 				"@type": "ListItem",
 				position: 5,
-				name: "Biometrics & Liveness",
+				name: "Biometric Verification & Liveness Detection",
 				url: `${featuresUrl}/biometrics-liveness`,
 			},
 			{
@@ -1052,12 +1055,13 @@ export default function FeaturesIndexPage() {
 						<span>Platform Capabilities</span>
 					</div>
 					<h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-secondary tracking-tighter leading-none mb-8">
-						Everything You Need to{" "}
-						<span className="text-teal-500">Verify Africa</span>
+						KYC, AML &amp; KYB{" "}
+						<span className="text-teal-500">Platform Features for Africa</span>
 					</h1>
 					<p className="text-lg sm:text-xl text-secondary max-w-3xl leading-relaxed mb-12">
 						A single compliance and identity platform covering every
-						verification need — from KYC to AML, biometrics to transaction risk.
+						verification need — from KYC and KYB to AML screening, biometrics to
+						transaction risk.
 					</p>
 					<div className="flex flex-col sm:flex-row gap-4 justify-center">
 						<Button
@@ -1179,6 +1183,40 @@ export default function FeaturesIndexPage() {
 					)}
 				</div>
 			</section>
+
+			{/* Quotable summary answers + link to the fintech compliance hub */}
+			<FeatureAnswerBlocks
+				blocks={featuresHubAnswers}
+				eyebrow="Platform in Short"
+				heading="What the platform does, in plain answers"
+				description="Four direct answers on coverage, registries, integration and risk-based checks."
+				footer={
+					<Link
+						to="/resources/fintech-payments-compliance-africa-2026"
+						className="group flex flex-col gap-3 rounded-2xl border border-teal-100 bg-teal-50/60 p-6 transition-colors duration-300 hover:border-teal-200 hover:bg-teal-50 sm:flex-row sm:items-center sm:justify-between cursor-pointer"
+					>
+						<div className="min-w-0">
+							<span className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+								Free guide
+							</span>
+							<p className="mt-1 text-base font-bold leading-snug text-secondary">
+								Fintech &amp; Payments Compliance in Africa: 2026 Guide
+							</p>
+							<p className="mt-1 text-sm text-gray-600">
+								Licensing, KYC and KYB duties, transaction monitoring and
+								cross-border rules, in one place.
+							</p>
+						</div>
+						<span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-teal-700">
+							Read the guide
+							<ArrowRightIcon
+								className="text-sm transition-transform duration-300 group-hover:translate-x-1"
+								aria-hidden
+							/>
+						</span>
+					</Link>
+				}
+			/>
 
 			{/* Bottom CTA */}
 			<FinalCTA onRequestDemo={openDemo} />

@@ -3,6 +3,12 @@ import {
 	SITE_NAME,
 	TWITTER_SITE,
 	OG_LOCALE,
+	OG_IMAGE_URL,
+	DEFAULT_OG_IMAGE_WIDTH,
+	DEFAULT_OG_IMAGE_HEIGHT,
+	SITE_DEFAULT_DESCRIPTION,
+	SITE_DEFAULT_KEYWORDS,
+	SITE_DEFAULT_TITLE,
 	resolveCanonicalUrl,
 	resolveImageUrl,
 } from "@/constants/seo";
@@ -41,6 +47,14 @@ function upsertMeta(attr: "name" | "property", key: string, content: string) {
 	el.setAttribute("content", content);
 }
 
+/** Remove a managed <meta> tag so a stale value cannot persist across routes. */
+function removeMeta(attr: "name" | "property", key: string) {
+	const el = document.head.querySelector<HTMLMetaElement>(
+		`meta[${attr}="${key}"]`,
+	);
+	if (el) el.remove();
+}
+
 /** Create or update a <link> tag identified by its rel attribute. */
 function upsertLink(rel: string, href: string) {
 	let el = document.head.querySelector<HTMLLinkElement>(
@@ -63,6 +77,10 @@ function upsertLink(rel: string, href: string) {
  * single-page app, the static index.html tags serve as the no-JS fallback;
  * this component overrides them per route so each page reports its own tags
  * to Google and social crawlers instead of the homepage's.
+ *
+ * Every managed tag is always replaced on mount (falling back to site-level
+ * defaults when a prop is omitted) so metadata from the previous route can
+ * never leak into the next route.
  */
 export default function SEOHead({
 	schema,
@@ -85,29 +103,27 @@ export default function SEOHead({
 	geoPlacename,
 }: SEOHeadProps) {
 	useEffect(() => {
-		if (title) {
-			document.title = title;
-		}
+		const resolvedTitle = title ?? SITE_DEFAULT_TITLE;
+		const resolvedDescription = description ?? SITE_DEFAULT_DESCRIPTION;
+		const resolvedKeywords = keywords ?? SITE_DEFAULT_KEYWORDS;
+		const resolvedImageAlt = imageAlt ?? SITE_NAME;
+
+		document.title = resolvedTitle;
 
 		if (canonical) {
 			upsertLink("canonical", resolveCanonicalUrl(canonical));
 		}
 
-		if (description) {
-			upsertMeta("name", "description", description);
-		}
-
-		if (keywords) {
-			upsertMeta(
-				"name",
-				"keywords",
-				Array.isArray(keywords) ? keywords.join(", ") : keywords,
-			);
-		}
-
-		if (author) {
-			upsertMeta("name", "author", author);
-		}
+		// Title, description, keywords, author — always written so nothing leaks
+		upsertMeta("name", "description", resolvedDescription);
+		upsertMeta(
+			"name",
+			"keywords",
+			Array.isArray(resolvedKeywords)
+				? resolvedKeywords.join(", ")
+				: resolvedKeywords,
+		);
+		upsertMeta("name", "author", author ?? SITE_NAME);
 
 		upsertMeta(
 			"name",
@@ -122,33 +138,52 @@ export default function SEOHead({
 		// Open Graph
 		upsertMeta("property", "og:type", ogType);
 		upsertMeta("property", "og:site_name", SITE_NAME);
-		if (title) upsertMeta("property", "og:title", title);
-		const ogDesc = ogDescription ?? description;
-		if (ogDesc) upsertMeta("property", "og:description", ogDesc);
+		upsertMeta("property", "og:title", resolvedTitle);
+		const ogDesc = ogDescription ?? resolvedDescription;
+		upsertMeta("property", "og:description", ogDesc);
 		if (canonical) {
 			upsertMeta("property", "og:url", resolveCanonicalUrl(canonical));
 		}
-		const imageUrl = resolveImageUrl(image);
-		if (imageUrl) upsertMeta("property", "og:image", imageUrl);
-		if (imageWidth) {
-			upsertMeta("property", "og:image:width", String(imageWidth));
+
+		// Image — use the page image when provided, otherwise the site default.
+		// Dimensions are only emitted when they match the image actually used.
+		const providedImageUrl = resolveImageUrl(image);
+		const imageUrl = providedImageUrl ?? OG_IMAGE_URL;
+		upsertMeta("property", "og:image", imageUrl);
+		if (providedImageUrl) {
+			if (imageWidth) {
+				upsertMeta("property", "og:image:width", String(imageWidth));
+			} else {
+				removeMeta("property", "og:image:width");
+			}
+			if (imageHeight) {
+				upsertMeta("property", "og:image:height", String(imageHeight));
+			} else {
+				removeMeta("property", "og:image:height");
+			}
+		} else {
+			upsertMeta(
+				"property",
+				"og:image:width",
+				String(DEFAULT_OG_IMAGE_WIDTH),
+			);
+			upsertMeta(
+				"property",
+				"og:image:height",
+				String(DEFAULT_OG_IMAGE_HEIGHT),
+			);
 		}
-		if (imageHeight) {
-			upsertMeta("property", "og:image:height", String(imageHeight));
-		}
-		if (imageAlt) upsertMeta("property", "og:image:alt", imageAlt);
+		upsertMeta("property", "og:image:alt", resolvedImageAlt);
 		upsertMeta("property", "og:locale", OG_LOCALE);
 
 		// Twitter Card
 		upsertMeta("name", "twitter:card", twitterCard);
 		upsertMeta("name", "twitter:site", TWITTER_SITE);
-		if (title) upsertMeta("name", "twitter:title", title);
-		const twitterDesc = twitterDescription ?? ogDescription ?? description;
-		if (twitterDesc) {
-			upsertMeta("name", "twitter:description", twitterDesc);
-		}
-		if (imageUrl) upsertMeta("name", "twitter:image", imageUrl);
-		if (imageAlt) upsertMeta("name", "twitter:image:alt", imageAlt);
+		upsertMeta("name", "twitter:title", resolvedTitle);
+		const twitterDesc = twitterDescription ?? ogDesc;
+		upsertMeta("name", "twitter:description", twitterDesc);
+		upsertMeta("name", "twitter:image", imageUrl);
+		upsertMeta("name", "twitter:image:alt", resolvedImageAlt);
 
 		// Schema.org JSON-LD
 		const existingScript = document.getElementById("schema-jsonld");

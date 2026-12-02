@@ -1,0 +1,28 @@
+# VerifyAfrica
+
+> VerifyAfrica is a compliance and identity platform for African markets, covering KYC, AML screening, KYB and address verification across all 54 African countries.
+
+## Product
+
+- [Platform features](https://verifyafrica.io/features): Every verification capability in one API, including identity, business and transaction checks with audit trails.
+- [Identity verification](https://verifyafrica.io/features/identity-verification): Government ID checks against national databases such as NIMC NIN, IPRS, NIA and Home Affairs.
+- [Business verification (KYB)](https://verifyafrica.io/features/business-verification-kyb): Company, director and beneficial owner checks against African business registries.
+- [Transaction risk scoring](https://verifyafrica.io/features/transaction-risk-scoring): Per-transaction risk scores with configurable rules and automated approve, review or decline decisions.
+- [AML & sanctions screening](https://verifyafrica.io/features/aml-sanctions-screening): Sanctions, PEP and adverse media screening with match confidence scoring and continuous monitoring.
+- [Pricing](https://verifyafrica.io/pricing): Growth and Enterprise plans with platform fees and usage-based verification pricing.
+
+## Guides
+
+- [KYC in Nigeria: The 2026 Compliance Guide](https://verifyafrica.io/resources/verifyafrica-kyc-nigeria-guide-2026): Nigeria's tiered KYC framework, BVN and NIN integration, accepted ID documents and agent banking obligations.
+- [KYC Registration in Ghana: The 2026 Compliance Guide](https://verifyafrica.io/resources/verifyafrica-kyc-ghana-guide-2026): Bank of Ghana tiered KYC, Ghana Card and NIA verification, the Data Protection Act and FIC reporting.
+- [KYC in Kenya: The 2026 Compliance Guide](https://verifyafrica.io/resources/verifyafrica-kyc-kenya-guide-2026): CBK tiered KYC, POCAMLA amendments, Huduma Namba and IPRS checks, and sector enforcement.
+- [KYC in South Africa: The 2026 Compliance Guide](https://verifyafrica.io/resources/verifyafrica-kyc-southafrica-guide-2026): FICA 2024 amendments, FIC guidance, POPIA obligations and DHA Smart ID verification.
+- [Fintech & Payments Compliance in Africa: 2026 Guide](https://verifyafrica.io/resources/fintech-payments-compliance-africa-2026): Licensing and regulators, KYC and KYB duties, transaction monitoring and cross-border payments compliance.
+
+## Learn
+
+- [Compliance resources](https://verifyafrica.io/resources): Free checklists, templates, playbooks and market guides for KYC, AML and payments compliance teams.
+- [Blog](https://verifyafrica.io/blog): Working notes on screening, regulators and compliance practice across African markets.
+- [South Africa FICA 2025: Compliance Guide](https://verifyafrica.io/blog/south-africa-fica-amendments-2025): What the FICA updates require and how to prepare compliance workflows.
+- [The Budget Isn't the Defense](https://verifyafrica.io/blog/the-budget-isnt-the-defense): Why rising security spend did not close the fraud gap at the point of entry.
+- [What Happens After You Press Verify](https://verifyafrica.io/blog/what-happens-inside-an-identity-verification-check): The six steps inside an identity verification check, where each one breaks, and what to ask a vendor.

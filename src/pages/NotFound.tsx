@@ -8,13 +8,17 @@ export default function NotFound() {
     <div className="relative flex flex-col items-center justify-center h-screen text-center px-4">
       <SEOHead
         title="404 – Page Not Found | VerifyAfrica"
-        description="The page you are looking for does not exist."
+        description="The page you requested could not be found on verifyafrica.io. Explore VerifyAfrica's KYC, AML and KYB compliance platform or return to the homepage."
+        canonical="/"
         noIndex
         imageAlt="VerifyAfrica – Page Not Found"
       />
-      <h1 className="absolute bottom-0 text-9xl md:text-[12rem] font-black text-gray-50 select-none pointer-events-none z-0">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 text-9xl md:text-[12rem] font-black text-gray-50 select-none pointer-events-none z-0"
+      >
         404
-      </h1>
+      </div>
       <div className="relative z-10">
         <h1 className="text-xl md:text-2xl font-semibold mt-6">This page has not been generated</h1>
         <p className="mt-2 text-base text-gray-400 font-mono">{location.pathname}</p>

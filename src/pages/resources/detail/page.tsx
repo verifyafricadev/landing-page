@@ -1,9 +1,22 @@
 import { useState, useEffect, lazy, Suspense } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useDemoModal } from "../../../hooks/useDemoModal";
 import Navbar from "@/pages/home/components/Navbar";
 import SEOHead from "../../../components/feature/SEOHead";
-import { DEFAULT_OG_IMAGE } from "@/constants/seo";
+import {
+	buildPageTitle,
+	clampDescription,
+	resolveRouteTitle,
+	DEFAULT_OG_IMAGE,
+	RESOURCE_PAGE_SEO,
+	BRAND_LOGO_URL,
+	BRAND_LOGO_WIDTH,
+	BRAND_LOGO_HEIGHT,
+	SITE_URL,
+} from "@/constants/seo";
+import { authorUrl, createAuthorPersonSchema, findAuthor } from "@/lib/authors";
+import { COUNTRY_GUIDE_IDS, guideBodies } from "@/mocks/guideBodies";
+import GuideBody from "../components/GuideBody";
 import {
 	createBreadcrumbList,
 	pageUrl,
@@ -14,6 +27,7 @@ import EmailGateModal from "../components/EmailGateModal";
 import { track } from "../../../lib/analytics";
 import { resources } from "../page";
 import {
+	ArrowRightIcon,
 	CheckCircleIcon,
 	CheckIcon,
 	ClockIcon,
@@ -31,6 +45,30 @@ import {
 } from "@phosphor-icons/react";
 
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
+
+/**
+ * Contextual onward links for the fintech & payments compliance hub, so the
+ * guide routes readers to the country-specific detail and the capabilities it
+ * describes.
+ */
+const HUB_COUNTRY_GUIDES = [
+	{ id: "verifyafrica-kyc-nigeria-guide-2026", label: "KYC in Nigeria" },
+	{ id: "verifyafrica-kyc-ghana-guide-2026", label: "KYC registration in Ghana" },
+	{ id: "verifyafrica-kyc-kenya-guide-2026", label: "KYC in Kenya" },
+	{ id: "verifyafrica-kyc-southafrica-guide-2026", label: "KYC in South Africa" },
+] as const;
+
+const HUB_CAPABILITY_LINKS = [
+	{ path: "/features/identity-verification", label: "Identity verification" },
+	{
+		path: "/features/business-verification-kyb",
+		label: "Business verification (KYB)",
+	},
+	{
+		path: "/features/transaction-risk-scoring",
+		label: "Transaction risk scoring",
+	},
+] as const;
 
 export default function ResourceDetailPage() {
 	const { id } = useParams<{ id: string }>();
@@ -62,6 +100,13 @@ export default function ResourceDetailPage() {
 	if (!resource) {
 		return (
 			<div className="min-h-screen bg-gray-50 flex items-center justify-center">
+				<SEOHead
+					title="Resource Not Found | VerifyAfrica"
+					description="This compliance resource could not be found. Browse VerifyAfrica's library of KYC, AML and KYB checklists, templates and market guides."
+					canonical="/resources"
+					noIndex
+					{...DEFAULT_OG_IMAGE}
+				/>
 				<div className="text-center">
 					<div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
 						<FileXIcon className="text-2xl text-gray-400" />
@@ -84,8 +129,47 @@ export default function ResourceDetailPage() {
 	}
 
 	const isPdfResource = !!resource.pdfUrl;
+	const isOpenAccess = !!resource.openAccess;
 	const resourcePath = `/resources/${resource.id}`;
 	const resourceUrl = pageUrl(resourcePath);
+
+	const seoOverride = RESOURCE_PAGE_SEO[resource.id];
+	const pageTitle =
+		seoOverride?.title ??
+		resolveRouteTitle(
+			resourcePath,
+			buildPageTitle(resource.title, " | VerifyAfrica"),
+		);
+	const pageDescription =
+		seoOverride?.description ?? clampDescription(resource.description);
+
+	const guideBody = guideBodies[resource.id];
+	const guideAuthor = findAuthor("Adaeze Okonkwo");
+	const relatedGuides = COUNTRY_GUIDE_IDS.filter((id) => id !== resource.id).map(
+		(id) => {
+			const guideLabels: Record<string, string> = {
+				"verifyafrica-kyc-nigeria-guide-2026": "KYC in Nigeria",
+				"verifyafrica-kyc-ghana-guide-2026": "KYC registration in Ghana",
+				"verifyafrica-kyc-kenya-guide-2026": "KYC in Kenya",
+				"verifyafrica-kyc-southafrica-guide-2026": "KYC in South Africa",
+			};
+			return { id, label: guideLabels[id] ?? "Country guide" };
+		},
+	);
+	const relatedFeatures = [
+		{
+			path: "/features/identity-verification",
+			label: "Identity verification",
+		},
+		{
+			path: "/features/business-verification-kyb",
+			label: "Business verification (KYB)",
+		},
+		{
+			path: "/features/aml-sanctions-screening",
+			label: "AML & sanctions screening",
+		},
+	];
 
 	const handleUnlock = (resourceId: string, email: string) => {
 		const domain = email.split("@")[1] || "unknown";
@@ -148,23 +232,59 @@ export default function ResourceDetailPage() {
 		}
 	};
 
-	const schema = [
-		{
-			"@context": "https://schema.org",
-			"@type": "Article",
-			"@id": `${resourceUrl}#article`,
-			headline: resource.title,
-			description: resource.description,
-			url: resourceUrl,
-			inLanguage: "en",
-			isPartOf: { "@id": SCHEMA_IDS.website },
-			about: { "@id": SCHEMA_IDS.organization },
-			dateModified:
-				resource.dateAdded || new Date().toISOString().split("T")[0],
-			publisher: { "@id": SCHEMA_IDS.organization },
-			author: { "@id": SCHEMA_IDS.organization },
-			mainEntityOfPage: { "@type": "WebPage", "@id": resourceUrl },
+	const publishedDate =
+		resource.dateAdded || new Date().toISOString().split("T")[0];
+	const coverImage = DEFAULT_OG_IMAGE.image.startsWith("http")
+		? DEFAULT_OG_IMAGE.image
+		: `${SITE_URL}${DEFAULT_OG_IMAGE.image}`;
+
+	const articleSchema: Record<string, unknown> = {
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"@id": `${resourceUrl}#article`,
+		headline: resource.title,
+		description: resource.description,
+		url: resourceUrl,
+		inLanguage: "en",
+		isPartOf: { "@id": SCHEMA_IDS.website },
+		about: { "@id": SCHEMA_IDS.organization },
+		image: {
+			"@type": "ImageObject",
+			url: coverImage,
+			width: DEFAULT_OG_IMAGE.imageWidth,
+			height: DEFAULT_OG_IMAGE.imageHeight,
 		},
+		datePublished: publishedDate,
+		dateModified: resource.dateUpdated || publishedDate,
+		author: createAuthorPersonSchema("Adaeze Okonkwo", "Head of Compliance"),
+		publisher: {
+			"@type": "Organization",
+			"@id": SCHEMA_IDS.organization,
+			name: "VerifyAfrica",
+			url: SITE_URL,
+			logo: {
+				"@type": "ImageObject",
+				url: BRAND_LOGO_URL,
+				width: BRAND_LOGO_WIDTH,
+				height: BRAND_LOGO_HEIGHT,
+			},
+		},
+		mainEntityOfPage: { "@type": "WebPage", "@id": resourceUrl },
+		articleSection: resource.category,
+	};
+
+	if (
+		(resource.answerBlocks && resource.answerBlocks.length > 0) ||
+		guideBody
+	) {
+		articleSchema.speakable = {
+			"@type": "SpeakableSpecification",
+			cssSelector: [".resource-answer"],
+		};
+	}
+
+	const schema = [
+		articleSchema,
 		createBreadcrumbList(resourcePath, [
 			{ name: "Home", path: "/" },
 			{ name: "Resources", path: "/resources" },
@@ -175,9 +295,9 @@ export default function ResourceDetailPage() {
 	return (
 		<div className="min-h-screen bg-gray-50">
 			<SEOHead
-				title={`${resource.title} | VerifyAfrica Resources`}
-				description={resource.description}
-				ogDescription={resource.description}
+				title={pageTitle}
+				description={pageDescription}
+				ogDescription={pageDescription}
 				keywords={`${resource.title.toLowerCase()}, compliance resource africa, ${resource.category.toLowerCase()}, african fintech compliance, verifyafrica`}
 				canonical={resourcePath}
 				imageAlt={`${resource.title} – VerifyAfrica Resources`}
@@ -221,6 +341,21 @@ export default function ResourceDetailPage() {
 						{resource.description}
 					</p>
 
+					{guideBody && guideAuthor && (
+						<p className="mb-4 text-sm text-gray-500">
+							By{" "}
+							<Link
+								to={authorUrl(guideAuthor.slug).replace(SITE_URL, "")}
+								className="font-semibold text-teal-700 hover:text-teal-800 cursor-pointer"
+							>
+								{guideAuthor.name}
+							</Link>
+							<span className="text-gray-400">
+								{" "}· {guideAuthor.role}, VerifyAfrica
+							</span>
+						</p>
+					)}
+
 					<div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-8">
 						<span className="flex items-center gap-1">
 							<ClockIcon />
@@ -234,6 +369,21 @@ export default function ResourceDetailPage() {
 							<span className="flex items-center gap-1 text-teal-600">
 								<FilePdfIcon />
 								PDF Download
+							</span>
+						)}
+						{resource.dateAdded && (
+							<span className="flex items-center gap-1">
+								Last updated:
+								<time
+									dateTime={resource.dateUpdated || resource.dateAdded}
+									className="font-medium text-gray-600"
+								>
+									{new Date(resource.dateUpdated || resource.dateAdded).toLocaleDateString("en-GB", {
+										day: "numeric",
+										month: "long",
+										year: "numeric",
+									})}
+								</time>
 							</span>
 						)}
 					</div>
@@ -271,7 +421,27 @@ export default function ResourceDetailPage() {
 					<div className="grid lg:grid-cols-[1fr_320px] gap-10">
 						{/* Main Content */}
 						<div>
+							{/* Self-contained answers — quotable, and marked for speakable schema */}
+							{!guideBody && resource.answerBlocks && resource.answerBlocks.length > 0 && (
+								<div className="mb-6 space-y-4">
+									{resource.answerBlocks.map((block) => (
+										<div
+											key={block.question}
+											className="bg-white rounded-xl border border-gray-100 p-6 md:p-8"
+										>
+											<h2 className="text-lg md:text-xl font-bold text-secondary leading-snug">
+												{block.question}
+											</h2>
+											<p className="resource-answer mt-3 text-gray-600 leading-relaxed">
+												{block.answer}
+											</p>
+										</div>
+									))}
+								</div>
+							)}
+
 							{/* Teaser Content */}
+							{!guideBody && (
 							<div className="bg-white rounded-xl border border-gray-100 p-6 md:p-8 mb-6">
 								<h2 className="text-lg font-bold text-secondary mb-4">
 									What You Will Learn
@@ -290,9 +460,39 @@ export default function ResourceDetailPage() {
 									))}
 								</ul>
 							</div>
+							)}
 
-							{/* Gated Content or Unlock CTA */}
-							{isUnlocked ? (
+							{/* Published guide body — table of contents, sections and mid-page lead form */}
+							{guideBody && (
+								<GuideBody
+									guideId={resource.id}
+									title={resource.title}
+									overview={resource.teaserContent}
+									sections={guideBody.sections}
+									leadAfter={guideBody.leadAfter}
+									isUnlocked={isUnlocked}
+									hasPdf={isPdfResource}
+									onOpenGate={() => setIsModalOpen(true)}
+									onDownload={handleDownload}
+									relatedGuides={relatedGuides}
+									relatedFeatures={relatedFeatures}
+								/>
+							)}
+
+							{/* Gated Content or Unlock CTA — open-access guides skip the gate */}
+							{!guideBody && (isOpenAccess ? (
+								<div className="rounded-xl border border-teal-100 bg-teal-50/60 p-6 md:p-8">
+									<p className="text-sm font-semibold text-teal-800">
+										Free to read — no email required.
+									</p>
+									<p className="mt-2 text-sm text-gray-600 leading-relaxed">
+										The answers above cover the core of this guide. For
+										market-by-market detail, read the country guides linked in the
+										sidebar, or talk to our compliance team about your specific
+										onboarding flow.
+									</p>
+								</div>
+							) : isUnlocked ? (
 								isPdfResource ? (
 									<div className="bg-emerald-50 rounded-xl border border-emerald-100 p-6 md:p-8">
 										<div className="flex items-center gap-3 mb-4">
@@ -394,6 +594,47 @@ export default function ResourceDetailPage() {
 											<CheckIcon className="text-teal-500" />
 											Instant access
 										</span>
+									</div>
+								</div>
+							))}
+							{/* Onward links for the compliance hub guide */}
+							{resource.id === "fintech-payments-compliance-africa-2026" && (
+								<div className="mt-6 grid gap-4 sm:grid-cols-2">
+									<div className="rounded-xl border border-gray-100 bg-white p-6">
+										<h2 className="text-sm font-bold text-secondary mb-3">
+											Country guides
+										</h2>
+										<ul className="space-y-2">
+											{HUB_COUNTRY_GUIDES.map((guide) => (
+												<li key={guide.id}>
+													<Link
+														to={`/resources/${guide.id}`}
+														className="inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-800 cursor-pointer"
+													>
+														<ArrowRightIcon className="text-xs" aria-hidden />
+														{guide.label}
+													</Link>
+												</li>
+											))}
+										</ul>
+									</div>
+									<div className="rounded-xl border border-gray-100 bg-white p-6">
+										<h2 className="text-sm font-bold text-secondary mb-3">
+											Capabilities referenced
+										</h2>
+										<ul className="space-y-2">
+											{HUB_CAPABILITY_LINKS.map((link) => (
+												<li key={link.path}>
+													<Link
+														to={link.path}
+														className="inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-800 cursor-pointer"
+													>
+														<ArrowRightIcon className="text-xs" aria-hidden />
+														{link.label}
+													</Link>
+												</li>
+											))}
+										</ul>
 									</div>
 								</div>
 							)}

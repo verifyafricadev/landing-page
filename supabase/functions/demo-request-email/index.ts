@@ -16,7 +16,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const body = await req.json();
-    const { first_name, last_name, email, company, company_size, industry, phone, message } = body;
+    const { first_name, last_name, email, company, company_size, industry, phone, message, plan_tier } = body;
 
     const resend = new Resend(RESEND_API_KEY);
 
@@ -32,6 +32,7 @@ Deno.serve(async (req: Request) => {
       `- Company: ${company || "Not provided"}`,
       `- Company Size: ${company_size || "Not provided"}`,
       `- Industry: ${industry || "Not specified"}`,
+      `- Plan Interest: ${plan_tier || "Not specified"}`,
       "",
       "Message:",
       message || "No additional message provided",

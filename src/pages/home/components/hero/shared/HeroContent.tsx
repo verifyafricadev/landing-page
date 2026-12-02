@@ -41,7 +41,7 @@ export default function HeroContent({
 			>
 				<span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-teal-400 rounded-full animate-ping-slow" />
 				<span className="text-[11px] sm:text-sm md:text-base font-medium tracking-wide">
-					Pan-African Compliance Infrastructure
+					KYC, AML &amp; KYB Compliance for Africa
 				</span>
 			</div>
 
@@ -51,7 +51,7 @@ export default function HeroContent({
 				} ${layout === "left" ? "max-w-xl" : ""}`}
 			>
 				<span className="inline-block animate-text-shimmer bg-clip-text drop-shadow-lg">
-					Identity &amp; Compliance
+					KYC, AML &amp; KYB Compliance
 				</span>
 				<br />
 				<span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-teal-300 bg-[length:200%_auto] animate-gradient-x drop-shadow-lg">
@@ -64,8 +64,8 @@ export default function HeroContent({
 					isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
 				} ${layout === "left" ? "max-w-lg px-0" : "mx-auto"}`}
 			>
-				Verify identities, screen for risk, and stay compliant across all 54
-				African countries through one unified platform.
+				VerifyAfrica delivers KYC, AML and KYB compliance for fintechs, banks and
+				marketplaces across all 54 African countries through one unified platform.
 			</p>
 
 			<div

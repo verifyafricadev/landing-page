@@ -5,6 +5,7 @@ import {
 	CalendarIcon,
 	CheckIcon,
 	LockIcon,
+	SparkleIcon,
 	XIcon,
 } from "@phosphor-icons/react";
 
@@ -15,11 +16,13 @@ const NOTIFY_URL = `${SUPABASE_URL}/functions/v1/demo-request-email`;
 
 interface DemoRequestFormProps {
 	isOpen: boolean;
+	tier?: string | null;
 	onClose: () => void;
 }
 
 export default function DemoRequestForm({
 	isOpen,
+	tier,
 	onClose,
 }: DemoRequestFormProps) {
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,14 +33,17 @@ export default function DemoRequestForm({
 	useEffect(() => {
 		if (isOpen) {
 			document.body.style.overflow = "hidden";
-			track("demo_modal_opened", { source: "demo_request_form" });
+			track("demo_modal_opened", {
+				source: "demo_request_form",
+				plan_tier: tier || "Not specified",
+			});
 		} else {
 			document.body.style.overflow = "";
 		}
 		return () => {
 			document.body.style.overflow = "";
 		};
-	}, [isOpen]);
+	}, [isOpen, tier]);
 
 	const validate = (form: HTMLFormElement) => {
 		const newErrors: Record<string, string> = {};
@@ -149,6 +155,7 @@ export default function DemoRequestForm({
 				track("demo_form_submitted", {
 					company_size: companySize,
 					industry: industry || "Not specified",
+					plan_tier: tier || "Not specified",
 				});
 
 				// Fire-and-forget: send email notification via Resend
@@ -168,6 +175,7 @@ export default function DemoRequestForm({
 						industry: industry,
 						phone: formData.get("phone"),
 						message: formData.get("message"),
+						plan_tier: tier || "Not specified",
 					}),
 				}).catch(() => {
 					// Silently ignore — email notification failure shouldn't block the user flow
@@ -253,6 +261,12 @@ export default function DemoRequestForm({
 									Get a personalized walkthrough of our identity verification
 									platform.
 								</p>
+								{tier && (
+									<div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-semibold text-secondary">
+										<SparkleIcon className="size-3.5 shrink-0" />
+										{`Plan interest: ${tier}`}
+									</div>
+								)}
 							</div>
 
 							<form
@@ -270,6 +284,15 @@ export default function DemoRequestForm({
 									aria-hidden="true"
 									className="demo-hp-field"
 								/>
+
+								{/* Selected pricing tier, carried through from the clicked plan */}
+								{tier && (
+									<input
+										type="hidden"
+										name="plan_tier"
+										value={tier}
+									/>
+								)}
 
 								{/* Name Row */}
 								<div className="grid grid-cols-2 gap-4">

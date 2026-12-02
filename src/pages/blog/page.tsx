@@ -6,6 +6,7 @@ import SEOHead from "../../components/feature/SEOHead";
 import BackToTop from "../../components/feature/BackToTop";
 import { blogArticles } from "../../mocks/blogArticles";
 import { OG_IMAGE_BLOG } from "@/constants/seo";
+import { AUTHOR_PERSON_SCHEMAS } from "@/lib/authors";
 import FinalCTA from "../home/components/FinalCTA";
 
 // Lazy-load everything below the hero
@@ -49,6 +50,7 @@ const blogSchema = [
 			image: article.image,
 		})),
 	},
+	...AUTHOR_PERSON_SCHEMAS,
 	{
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
@@ -106,8 +108,8 @@ export default function BlogPage() {
 	return (
 		<div className="min-h-screen bg-gray-50">
 			<SEOHead
-				title="Blog – KYC, AML & Compliance Insights for Africa | VerifyAfrica"
-				description="Explore VerifyAfrica's blog for expert articles on KYC compliance, AML screening, identity verification trends, and regulatory updates across African markets."
+				title="Compliance Blog – KYC & AML Insights | VerifyAfrica"
+				description="Expert articles on KYC, AML, identity verification, fraud and African regulation, with practical guides for compliance teams across the continent."
 				keywords="KYC blog Africa, AML compliance articles, identity verification insights, African fintech compliance news"
 				canonical="/blog"
 				image={OG_IMAGE_BLOG}

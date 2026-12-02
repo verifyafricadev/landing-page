@@ -1,4 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
+import SafeImage from "@/components/base/SafeImage";
+import { blogArticles } from "@/mocks/blogArticles";
 import { useDemoModal } from "../../hooks/useDemoModal";
 import Navbar from "@/pages/home/components/Navbar";
 import SEOHead from "../../components/feature/SEOHead";
@@ -11,6 +14,7 @@ import {
 import ResourcesHero from "./components/ResourcesHero";
 import ResourceCard, { Resource } from "./components/ResourceCard";
 import {
+	ArrowRightIcon,
 	BankIcon,
 	ChartBarHorizontalIcon,
 	ChartLineIcon,
@@ -27,6 +31,54 @@ import {
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
 
 export const resources: Resource[] = [
+	{
+		id: "fintech-payments-compliance-africa-2026",
+		title: "Fintech & Payments Compliance in Africa: 2026 Guide",
+		description:
+			"A working guide to fintech and payments compliance across Africa in 2026: who regulates what in Nigeria, Ghana, Kenya and South Africa, the licensing steps that come before onboarding, KYC and KYB obligations for fintechs, transaction monitoring and risk scoring, and the compliance reality of moving money across borders.",
+		icon: BankIcon,
+		category: "Guide",
+		readTime: "24 min read",
+		pages: "On-page guide",
+		isNew: true,
+		featured: true,
+		openAccess: true,
+		dateAdded: "2026-11-22",
+		teaserContent: [
+			"How the regulator landscape is split across the continent: CBN in Nigeria, the Bank of Ghana, the Central Bank of Kenya, and South Africa's Prudential Authority, FIC and FSCA, with the FIU layer that sits beside each of them",
+			"Why licensing comes before customer onboarding, and what the licensing gate actually requires in each market",
+			"The KYC and KYB obligations that attach to a fintech onboarding programme, including tiered KYC and beneficial ownership thresholds",
+			"How transaction monitoring and per-transaction risk scoring turn AML policy into an operating control rather than a document",
+			"What cross-border payments compliance adds: sanctions screening, travel rule obligations, and correspondent bank due diligence",
+		],
+		answerBlocks: [
+			{
+				question: "Who regulates fintechs and payments companies in Africa?",
+				answer:
+					"There is no single African fintech regulator. Nigeria's central bank, the Central Bank of Nigeria (CBN), sets the licensing and tiered KYC framework for banks, fintechs and mobile money operators, with the NFIU handling financial intelligence. Ghana's Bank of Ghana sets tiered KYC and prudential rules, alongside the Financial Intelligence Centre (FIC) and the Data Protection Commission. In Kenya the Central Bank of Kenya (CBK) licenses and supervises, with POCAMLA obligations and the Financial Reporting Centre (FRC) sitting beside it. South Africa splits supervision between the Prudential Authority, the Financial Sector Conduct Authority (FSCA) and the Financial Intelligence Centre under FICA and POPIA.",
+			},
+			{
+				question: "What licensing obligations apply before a fintech onboards customers?",
+				answer:
+					"Licensing comes before onboarding, and the compliance programme is part of the licence application rather than something added afterwards. In Nigeria, CBN's baseline standards set out the compliance requirements a licensed institution must demonstrate, including AML programme documentation and customer onboarding controls. Ghana requires BoG prudential guidelines compliance and FIC registration, with data controller registration under the Data Protection Act where biometric data is processed. Kenya requires CBK licensing - including for digital credit providers - plus POCAMLA reporting entity registration with the FRC. South Africa requires FICA accountable institution registration and a risk management and compliance programme before you take on a single client.",
+			},
+			{
+				question: "What KYC and KYB obligations apply to African fintechs?",
+				answer:
+					"KYC obligations are tiered rather than uniform: simplified, standard and enhanced due diligence carry different document requirements and transaction limits, so a low-risk customer is not asked for an enhanced file. Identity checks are expected to resolve against the national system where one exists - NIN and BVN in Nigeria, the Ghana Card through NIA in Ghana, IPRS in Kenya, Home Affairs in South Africa. KYB adds the company layer: registration status, directors, and ultimate beneficial owners above a threshold, with 25% the common default and configurable where local rules differ.",
+			},
+			{
+				question: "How should fintechs handle transaction monitoring and risk scoring?",
+				answer:
+					"Transaction monitoring should score each transaction at the moment it happens, not in a nightly reconciliation. A transaction data risk score combines identity signals, behavioural data and transaction patterns - velocity, amounts against the customer's own history and against anonymised peers, channel and device changes - into a single value that drives an approve, review or decline decision inside the payment flow. Higher-risk outcomes route to case management and, where required, to a suspicious transaction report filed with the relevant FIU: the NFIU in Nigeria, the FIC in Ghana and South Africa, the FRC in Kenya.",
+			},
+			{
+				question: "What does cross-border payments compliance require in Africa?",
+				answer:
+					"Cross-border payments compliance adds three layers on top of domestic KYC: sanctions screening on both sides of a transfer, travel rule handling of sender and receiver information, and correspondent banking due diligence. That last layer matters commercially as much as legally - correspondent banks assess respondent risk through SWIFT KYC Registry completeness and the Wolfsberg CBDDQ, and a weak AML programme is a derisking trigger. FATF grey-listing has been a live derisking factor for several African markets, which is why programme documentation and screening coverage are treated as access requirements, not paperwork.",
+			},
+		],
+	},
 	{
 		id: "verifyafrica-correspondent-banking-2026",
 		title:
@@ -157,7 +209,7 @@ export const resources: Resource[] = [
 	},
 	{
 		id: "verifyafrica-kyc-ghana-guide-2026",
-		title: "KYC in Ghana: The 2026 Compliance Guide",
+		title: "KYC Registration in Ghana: The 2026 Compliance Guide",
 		description:
 			"A comprehensive guide to navigating Ghana's Know Your Customer landscape in 2026. Covers Bank of Ghana tiered KYC mandates, Ghana Card / NIA integration, Ghana Data Protection Act compliance, FIC AML/CFT guidance, and enforcement actions affecting banks, fintechs, mobile money operators, and capital market intermediaries.",
 		icon: ShieldCheckIcon,
@@ -168,12 +220,21 @@ export const resources: Resource[] = [
 			"https://storage.readdy-site.link/project_files/e867a79c-6ad4-431f-b9b4-472c3bcdc336/34c82c06-a1c2-4710-bf4e-3558a97beca3_VerifyAfrica_KYC_Ghana_Guide_2026-main.pdf?v=0afece7e9da2a8d0e3d5c5a68edbe075",
 		isNew: false,
 		dateAdded: "2026-05-05",
+		dateUpdated: "2026-11-22",
 		teaserContent: [
 			"Bank of Ghana tiered KYC framework: how simplified, standard, and enhanced due diligence classifications drive document requirements and transaction limits for Ghanaian fintechs and rural banks",
 			"Ghana Card / NIA integration: real-time identity verification via the National Identification Authority, phased rollout of the Ghana Card as sole ID, and fallback procedures for legacy voter ID and NHIS card holders",
 			"Ghana Data Protection Act compliance in KYC: lawful processing grounds for biometric data, data controller registration with the Data Protection Commission, and cross-border transfer restrictions when verifying Ghanaian citizens",
 			"Financial Intelligence Centre (FIC) guidance: AML/CFT reporting obligations, suspicious transaction reporting workflows, and sector-specific compliance for banks, forex bureaus, and mobile money operators",
 			"Sector-specific enforcement snapshot: SEC Ghana capital markets KYC, NCA mobile money agent verification mandates, and GIPC foreign investment due diligence requirements shaping compliance in 2026",
+		],
+		answerBlocks: [
+			{
+				question:
+					"How KYC registration works in Ghana (tiered KYC at Bank of Ghana)",
+				answer:
+					"KYC registration in Ghana is tiered by the Bank of Ghana: simplified, standard and enhanced due diligence each carry their own document requirements and transaction limits, so the level of verification a customer goes through matches the risk and the size of the relationship. Identity is anchored on the Ghana Card through the National Identification Authority (NIA), which is being phased in as the primary ID, with fallback procedures for legacy voter ID and NHIS card holders. Alongside onboarding, Ghana's Financial Intelligence Centre (FIC) sets AML/CFT reporting obligations, and the Data Protection Act governs lawful processing of biometric data and cross-border transfers.",
+			},
 		],
 		gatedContent: [
 			"Complete Ghana KYC requirement matrix by customer risk tier with BoG-aligned document acceptance rules and transaction limit mapping",
@@ -198,12 +259,20 @@ export const resources: Resource[] = [
 		pdfUrl:
 			"https://storage.readdy-site.link/project_files/e867a79c-6ad4-431f-b9b4-472c3bcdc336/8ef122e5-96ba-4eed-966f-7aff3d90420e_VerifyAfrica_KYC_Kenya_Guide_2026-main.pdf?v=37e8871624e4c9886c3426d9d65fb32a",
 		dateAdded: "2026-05-05",
+		dateUpdated: "2026-11-22",
 		teaserContent: [
 			"CBK tiered KYC framework: how low-risk, medium-risk, and high-risk customer classifications drive document requirements, transaction limits, and ongoing monitoring frequency for Kenyan fintechs",
 			"POCAMLA 2024/2025 amendments: expanded reporting entity categories, strengthened beneficial ownership thresholds, and new proliferation financing risk assessment obligations under the FRC",
 			"Kenya Data Protection Act compliance in KYC: lawful processing grounds for biometric data, data minimisation principles, cross-border transfer restrictions, and ODPC registration requirements for financial institutions",
 			"Huduma Namba / NIIMS integration: real-time identity verification via the Integrated Population Registration System, phased rollout status for digital ID adoption, and fallback procedures for legacy ID holders",
 			"Sector-specific KYC enforcement: CBK prudential guidelines for digital credit providers, BCLB betting operator identity verification mandates, and Capital Markets Authority compliance for capital market intermediaries in 2026",
+		],
+		answerBlocks: [
+			{
+				question: "How KYC works in Kenya",
+				answer:
+					"KYC in Kenya is tiered by the Central Bank of Kenya: low-risk, medium-risk and high-risk classifications drive which documents are required, what transaction limits apply and how often the relationship is reviewed. Identity is verified through the Integrated Population Registration System (IPRS) via Huduma Namba / NIIMS, with fallback procedures for legacy ID holders. On top of CBK supervision sit POCAMLA amendments - expanded reporting entity categories, strengthened beneficial ownership thresholds and proliferation financing risk assessment obligations under the FRC - plus the Data Protection Act's rules on biometric processing, data minimisation and cross-border transfer.",
+			},
 		],
 		gatedContent: [
 			"Complete Kenya KYC requirement matrix by customer risk tier with CBK-aligned document acceptance rules and transaction limit mapping",
@@ -228,6 +297,7 @@ export const resources: Resource[] = [
 		pdfUrl:
 			"https://storage.readdy-site.link/project_files/e867a79c-6ad4-431f-b9b4-472c3bcdc336/f4c8fc2e-822a-40dd-8750-29973c9baca9_VerifyAfrica_KYC_SouthAfrica_Guide_2026-main.pdf?v=92a0e6293b58a35291079e85ca5d0641",
 		dateAdded: "2026-05-04",
+		dateUpdated: "2026-11-22",
 		teaserContent: [
 			"FICA 2024 amendments: new accountable institution categories, expanded KYC obligations, and updated risk management programme requirements for South African fintechs",
 			"FIC guidance updates: targeted financial sanctions alignment, proliferation financing risk assessment, and Customer Due Diligence remediation timelines for existing relationships",
@@ -258,6 +328,7 @@ export const resources: Resource[] = [
 		pdfUrl:
 			"https://storage.readdy-site.link/project_files/e867a79c-6ad4-431f-b9b4-472c3bcdc336/922d7ee9-d4a8-4a9c-aa75-28f30e9e9807_VerifyAfrica_KYC_Nigeria_Guide_2026-main.pdf?v=61e929957ad5cafcace658337bf955e7",
 		dateAdded: "2026-05-04",
+		dateUpdated: "2026-11-22",
 		teaserContent: [
 			"Nigeria's tiered KYC framework: how BVN, NIN, and NIMC integration requirements differ across Tier 1, Tier 2, and Tier 3 customer classifications",
 			"CBN's 2026 digital identity mandates and updated compliance deadlines for fintechs, MMOs, and agent banking networks",
@@ -460,6 +531,20 @@ export const resources: Resource[] = [
 	},
 ];
 
+/**
+ * Blog posts surfaced on the resources hub. These three pieces are the ones
+ * that most directly explain the controls the guides implement, so the hub
+ * gives them a stable internal link.
+ */
+const RESOURCE_ARTICLE_IDS = [
+	"what-happens-inside-an-identity-verification-check",
+	"south-africa-fica-amendments-2025",
+	"the-budget-isnt-the-defense",
+] as const;
+
+/** Year-end review sits in the featured row so guide readers find the checklist. */
+const FEATURED_REVIEW_ID = "the-year-end-review-is-coming";
+
 const resourcesSchema = [
 	createWebPageSchema({
 		path: RESOURCES_SEO.canonical,
@@ -476,6 +561,9 @@ const resourcesSchema = [
 export default function ResourcesPage() {
 	const { openDemo } = useDemoModal();
 	const [unlockedResources, setUnlockedResources] = useState<string[]>([]);
+
+	const featuredReview =
+		blogArticles.find((a) => a.id === FEATURED_REVIEW_ID) ?? blogArticles[0];
 
 	useEffect(() => {
 		const stored = localStorage.getItem("verifyafrica_unlocked");
@@ -533,8 +621,72 @@ export default function ResourcesPage() {
 
 			<ResourcesHero />
 
+			{/* Featured row — the compliance hub plus the year-end checklist */}
+			<section className="pt-12">
+				<div className="mx-auto max-w-7xl px-6 lg:px-12">
+					<div className="grid gap-5 lg:grid-cols-3">
+						<Link
+							to="/resources/fintech-payments-compliance-africa-2026"
+							className="group flex flex-col gap-5 rounded-2xl border border-teal-100 bg-teal-50/60 p-6 transition-colors duration-300 hover:border-teal-200 hover:bg-teal-50 md:p-8 lg:col-span-2 lg:justify-between cursor-pointer"
+						>
+							<div className="min-w-0">
+								<span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-teal-700 ring-1 ring-teal-100">
+									Featured guide
+								</span>
+								<h2 className="mt-3 text-xl font-bold leading-snug text-secondary sm:text-2xl">
+									Fintech &amp; Payments Compliance in Africa: 2026 Guide
+								</h2>
+								<p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600">
+									Licensing and the regulator landscape, KYC and KYB duties,
+									transaction monitoring and risk scoring, and cross-border payments
+									compliance, across Nigeria, Ghana, Kenya and South Africa.
+								</p>
+							</div>
+							<span className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 group-hover:bg-teal-700">
+								Read the guide
+								<ArrowRightIcon
+									className="text-sm transition-transform duration-300 group-hover:translate-x-1"
+									aria-hidden
+								/>
+							</span>
+						</Link>
+
+						<Link
+							to={`/blog/${featuredReview.id}`}
+							className="group flex h-full flex-col overflow-hidden rounded-2xl border border-amber-100 bg-white transition-all duration-300 hover:border-amber-200 hover:shadow-md cursor-pointer"
+						>
+							<div className="h-36 w-full overflow-hidden bg-gray-100">
+								<SafeImage
+									src={featuredReview.image}
+									alt={`${featuredReview.title} — illustration`}
+									title={`${featuredReview.title} — VerifyAfrica blog`}
+									width={400}
+									height={225}
+									decoding="async"
+									className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+								/>
+							</div>
+							<div className="flex flex-1 flex-col p-6">
+								<span className="inline-flex w-fit items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-700 ring-1 ring-amber-100">
+									Year-end checklist
+								</span>
+								<h2 className="mt-3 text-base font-bold leading-snug text-secondary transition-colors duration-300 group-hover:text-teal-700">
+									{featuredReview.title}
+								</h2>
+								<p className="mt-2 text-xs leading-relaxed text-gray-500">
+									{featuredReview.excerpt}
+								</p>
+								<p className="mt-auto pt-4 text-xs text-gray-400">
+									{featuredReview.author} · {featuredReview.readTime}
+								</p>
+							</div>
+						</Link>
+					</div>
+				</div>
+			</section>
+
 			{/* Resources Grid */}
-			<section className="py-24">
+			<section className="py-16 md:py-24">
 				<div className="max-w-7xl mx-auto px-6 lg:px-12">
 					<div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 						{resources.map((resource) => (
@@ -545,6 +697,76 @@ export default function ResourcesPage() {
 								onUnlock={handleUnlock}
 							/>
 						))}
+					</div>
+				</div>
+			</section>
+
+			{/* From the blog — contextual reading for the guide library */}
+			<section className="border-t border-gray-100 bg-white py-16 md:py-20">
+				<div className="mx-auto max-w-7xl px-6 lg:px-12">
+					<div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+						<div className="max-w-2xl">
+							<span className="inline-block rounded-full bg-teal-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-teal-700">
+								From the blog
+							</span>
+							<h2 className="mt-3 text-2xl font-bold text-secondary md:text-3xl">
+								Reading that pairs with these guides
+							</h2>
+							<p className="mt-2 text-sm text-gray-600">
+								Short pieces on why these controls exist, and what happens without
+								them.
+							</p>
+						</div>
+						<Link
+							to="/blog"
+							className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-teal-700 hover:text-teal-800 cursor-pointer"
+						>
+							All articles
+							<ArrowRightIcon
+								className="text-sm"
+								aria-hidden
+							/>
+						</Link>
+					</div>
+
+					<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+						{[...RESOURCE_ARTICLE_IDS].map((articleId) => {
+							const article = blogArticles.find((a) => a.id === articleId);
+							if (!article) return null;
+							return (
+								<Link
+									key={article.id}
+									to={`/blog/${article.id}`}
+									className="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:border-teal-200 hover:shadow-md cursor-pointer"
+								>
+									<div className="h-40 w-full overflow-hidden bg-gray-100">
+										<SafeImage
+											src={article.image}
+											alt={`${article.title} — illustration`}
+											title={`${article.title} — VerifyAfrica blog`}
+											width={400}
+											height={225}
+											decoding="async"
+											className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+										/>
+									</div>
+									<div className="flex flex-1 flex-col p-5">
+										<span className="text-xs font-semibold text-teal-600">
+											{article.category}
+										</span>
+										<h3 className="mt-1 text-sm font-bold leading-snug text-secondary transition-colors duration-300 group-hover:text-teal-700">
+											{article.title}
+										</h3>
+										<p className="mt-2 line-clamp-2 text-xs leading-relaxed text-gray-500">
+											{article.excerpt}
+										</p>
+										<p className="mt-auto pt-4 text-xs text-gray-400">
+											{article.date} · {article.readTime}
+										</p>
+									</div>
+								</Link>
+							);
+						})}
 					</div>
 				</div>
 			</section>

@@ -4,10 +4,20 @@ import SafeImage from "@/components/base/SafeImage";
 import Navbar from "@/pages/home/components/Navbar";
 import SEOHead from "../../../components/feature/SEOHead";
 import ArticleHero from "../components/ArticleHero";
+import RoundtableBanner from "../components/RoundtableBanner";
 import { blogArticles } from "../../../mocks/blogArticles";
 import { useDemoModal } from "../../../hooks/useDemoModal";
 import { detectCountryFromText } from "@/utils/countryGeo";
 import { track } from "@/lib/analytics";
+import { createAuthorPersonSchema, findAuthor } from "@/lib/authors";
+import {
+	BRAND_LOGO_URL,
+	BRAND_LOGO_WIDTH,
+	BRAND_LOGO_HEIGHT,
+	buildPageTitle,
+	clampDescription,
+	resolveRouteTitle,
+} from "@/constants/seo";
 import {
 	ArrowRightIcon,
 	CheckIcon,
@@ -22,6 +32,54 @@ import {
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
 
 const SITE_URL = import.meta.env.VITE_SITE_URL || "https://verifyafrica.io";
+
+/**
+ * Read the intrinsic width/height carried on an image URL's query params.
+ * Readdy image URLs embed explicit `width`/`height`; fall back when absent.
+ */
+function imageDimensionsFromUrl(
+	url: string,
+	fallbackWidth: number,
+	fallbackHeight: number,
+): { width: number; height: number } {
+	try {
+		const parsed = new URL(url);
+		const w = Number(parsed.searchParams.get("width"));
+		const h = Number(parsed.searchParams.get("height"));
+		return {
+			width: Number.isFinite(w) && w > 0 ? w : fallbackWidth,
+			height: Number.isFinite(h) && h > 0 ? h : fallbackHeight,
+		};
+	} catch {
+		return { width: fallbackWidth, height: fallbackHeight };
+	}
+}
+
+/**
+ * Build a Schema.org ImageObject for an article image. Google's Article rich
+ * result needs the image as an object with width/height (a bare URL string is
+ * ignored), so we surface the real dimensions instead of a fixed guess.
+ */
+function buildArticleImageObject(
+	url: string,
+	fallbackWidth = 1200,
+	fallbackHeight = 630,
+) {
+	const absoluteUrl = url.startsWith("http")
+		? url
+		: `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+	const { width, height } = imageDimensionsFromUrl(
+		absoluteUrl,
+		fallbackWidth,
+		fallbackHeight,
+	);
+	return {
+		"@type": "ImageObject",
+		url: absoluteUrl,
+		width,
+		height,
+	};
+}
 
 // Stable skeleton row widths — defined outside component to avoid recreating on every render
 const SKELETON_WIDTHS = [
@@ -52,9 +110,19 @@ function formatLastUpdated(isoDate: string): string {
 async function getArticleBody(
 	category: string,
 	id?: string,
-): Promise<{ paragraphs: string[]; takeaways: string[]; faqs: { question: string; answer: string }[] }> {
-	const { articleBodyById, articleBodyByCategory, articleTakeawaysById, articleFAQsById } =
-		await import("../../../mocks/articleBodies");
+): Promise<{
+	paragraphs: string[];
+	takeaways: string[];
+	faqs: { question: string; answer: string }[];
+	images: { url: string; caption: string }[];
+}> {
+	const {
+		articleBodyById,
+		articleBodyByCategory,
+		articleTakeawaysById,
+		articleFAQsById,
+		articleImagesById,
+	} = await import("../../../mocks/articleBodies");
 	const paragraphs =
 		id && articleBodyById[id]
 			? articleBodyById[id]
@@ -73,7 +141,8 @@ async function getArticleBody(
 		id && articleFAQsById?.[id]
 			? articleFAQsById[id]
 			: [];
-	return { paragraphs, takeaways, faqs };
+	const images = id && articleImagesById?.[id] ? articleImagesById[id] : [];
+	return { paragraphs, takeaways, faqs, images };
 }
 
 // Memoized share button bar — never needs to re-render
@@ -138,6 +207,9 @@ export default function ArticlePage() {
 	const [bodyParagraphs, setBodyParagraphs] = useState<string[]>([]);
 	const [takeaways, setTakeaways] = useState<string[]>([]);
 	const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>([]);
+	const [articleImages, setArticleImages] = useState<
+		{ url: string; caption: string }[]
+	>([]);
 	const [bodyLoading, setBodyLoading] = useState(true);
 
 	const article = useMemo(() => blogArticles.find((a) => a.id === id), [id]);
@@ -168,11 +240,12 @@ export default function ArticlePage() {
 		let cancelled = false;
 		setBodyLoading(true);
 		getArticleBody(article.category, article.id).then(
-			({ paragraphs, takeaways: t, faqs: f }) => {
+			({ paragraphs, takeaways: t, faqs: f, images: imgs }) => {
 				if (!cancelled) {
 					setBodyParagraphs(paragraphs);
 					setTakeaways(t);
 					setFaqs(f);
+					setArticleImages(imgs);
 					setBodyLoading(false);
 				}
 			},
@@ -224,40 +297,57 @@ export default function ArticlePage() {
 				}
 			: null;
 
+		const articleImageUrls = Array.from(
+			new Set(
+				[article.heroImage, article.image].filter(Boolean) as string[],
+			),
+		);
+		const articleImages = articleImageUrls.map((url) =>
+			buildArticleImageObject(url),
+		);
+
 		const schema: object[] = [
 			{
 				"@context": "https://schema.org",
 				"@type": "Article",
 				headline: article.title,
 				description: article.excerpt,
-				image: article.heroImage || article.image,
+				image:
+					articleImages.length === 1 ? articleImages[0] : articleImages,
 				datePublished: iso,
 				dateModified: iso,
-				author: {
-					"@type": "Person",
-					name: article.author,
-					jobTitle: article.authorRole,
-				},
+				author: createAuthorPersonSchema(article.author, article.authorRole),
 				publisher: {
 					"@type": "Organization",
 					name: "VerifyAfrica",
 					url: SITE_URL,
-					logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
+					logo: {
+						"@type": "ImageObject",
+						url: BRAND_LOGO_URL,
+						width: BRAND_LOGO_WIDTH,
+						height: BRAND_LOGO_HEIGHT,
+					},
 				},
 				mainEntityOfPage: {
 					"@type": "WebPage",
 					"@id": `${SITE_URL}/blog/${article.id}`,
 				},
 				articleSection: article.category,
-				keywords: `${article.category}, KYC Africa, AML compliance, identity verification Africa`,
+				keywords:
+					(article as typeof article & { keywords?: string }).keywords ??
+					`${article.category}, KYC Africa, AML compliance, identity verification Africa`,
 				wordCount:
 					bodyParagraphs.length > 0
-						? bodyParagraphs.join(" ").split(" ").length
+						? bodyParagraphs.join(" ").replace(/## /g, "").split(" ").length
 						: 800,
 				url: `${SITE_URL}/blog/${article.id}`,
 				isPartOf: { "@id": `${SITE_URL}/blog#webpage` },
 				about: { "@id": `${SITE_URL}/#organization` },
 				inLanguage: "en",
+			},
+			{
+				"@context": "https://schema.org",
+				...createAuthorPersonSchema(article.author, article.authorRole),
 			},
 			{
 				"@context": "https://schema.org",
@@ -305,13 +395,31 @@ export default function ArticlePage() {
 	if (!article) return null;
 
 	const { isoDate, articleSchema, geoData } = seoData;
+	const authorProfile = findAuthor(article.author);
+
+	// Long headlines stay in the H1; the <title> uses a shorter variant so it
+	// does not get truncated in search results.
+	const seoTitle =
+		(article as typeof article & { seoTitle?: string }).seoTitle ??
+		article.title;
+
+	// Keep every article title unique and inside the 60-character cap. Routes
+	// with a deliberate override use that literal title verbatim.
+	const pageTitle = resolveRouteTitle(
+		`/blog/${article.id}`,
+		buildPageTitle(seoTitle),
+	);
+	const pageDescription = clampDescription(article.excerpt);
 
 	return (
 		<div className="min-h-screen bg-white">
 			<SEOHead
-				title={`${article.title} – VerifyAfrica`}
-				description={article.excerpt}
-				keywords={`${article.category}, KYC Africa, AML compliance, identity verification, ${article.author}`}
+				title={pageTitle}
+				description={pageDescription}
+				keywords={
+					(article as typeof article & { keywords?: string }).keywords ??
+					`${article.category}, KYC Africa, AML compliance, identity verification, ${article.author}`
+				}
 				canonical={`/blog/${article.id}`}
 				ogType="article"
 				image={article.heroImage || article.image}
@@ -372,14 +480,67 @@ export default function ArticlePage() {
 							))}
 						</div>
 					) : (
-						bodyParagraphs.map((para, i) => (
-							<p
-								key={i}
-								className="text-gray-700 leading-relaxed text-base mb-6"
-							>
-								{para}
-							</p>
-						))
+						bodyParagraphs.map((para, i) => {
+							// Inline body image token: [[img:N]] (1-based index into the article's images)
+							const decodedPara =
+								para.startsWith("[[") || para.startsWith("%5B%5B")
+									? (() => {
+											try {
+												return decodeURIComponent(para);
+											} catch {
+												return para;
+											}
+										})()
+									: para;
+							const imgToken = decodedPara.match(/^\[\[img:(\d+)\]\]$/);
+							if (imgToken) {
+								const img = articleImages[Number(imgToken[1]) - 1];
+								if (!img) return null;
+								return (
+									<figure key={i} className="my-10">
+										<div className="w-full h-60 lg:h-80 rounded-2xl overflow-hidden bg-gray-100">
+											<SafeImage
+												src={img.url}
+												alt={img.caption}
+												title={img.caption}
+												width={896}
+												height={420}
+												loading="lazy"
+												decoding="async"
+												className="w-full h-full object-cover object-top"
+											/>
+										</div>
+										<figcaption className="mt-3 text-center text-xs text-gray-400 italic">
+											{img.caption}
+										</figcaption>
+									</figure>
+								);
+							}
+							// Safety net: never print a legacy/raw image marker as literal text
+							if (
+								para.startsWith("[[image|") ||
+								para.startsWith("%5B%5Bimage")
+							)
+								return null;
+							if (para.startsWith("## ")) {
+								return (
+									<h2
+										key={i}
+										className="text-xl font-bold text-secondary mt-10 mb-4"
+									>
+										{para.slice(3)}
+									</h2>
+								);
+							}
+							return (
+								<p
+									key={i}
+									className="text-gray-700 leading-relaxed text-base mb-6"
+								>
+									{para}
+								</p>
+							);
+						})
 					)}
 				</div>
 
@@ -401,6 +562,14 @@ export default function ArticlePage() {
 						</div>
 					</Link>
 				))}
+
+				{/* Inline roundtable CTA — only on the regulatory piece */}
+				{!bodyLoading && (article.id === "regulators-mandate-registry-integration-vs-ai-matching" ||
+					article.id === "compliance-was-never-about-your-size" ||
+					article.id === "the-budget-isnt-the-defense" ||
+					article.id === "what-happens-inside-an-identity-verification-check") && (
+					<RoundtableBanner source={article.id} />
+				)}
 
 				{/* Key takeaways */}
 				<div className="mt-10 p-6 bg-teal-50 rounded-xl border border-teal-100">
@@ -447,18 +616,46 @@ export default function ArticlePage() {
 
 				{/* Author card */}
 				<div className="mt-10 p-6 bg-gray-50 rounded-xl border border-gray-100 flex items-start gap-4">
-					<div className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
-						<span className="text-base font-bold text-teal-700">
-							{article.author
-								.trim()
-								.split(" ")
-								.filter(Boolean)
-								.map((n) => n[0])
-								.join("")}
-						</span>
-					</div>
+					{authorProfile ? (
+						<Link
+							to={`/authors/${authorProfile.slug}`}
+							className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center shrink-0 cursor-pointer"
+							aria-label={`${article.author} author profile`}
+						>
+							<span className="text-base font-bold text-teal-700">
+								{article.author
+									.trim()
+									.split(" ")
+									.filter(Boolean)
+									.map((n) => n[0])
+									.join("")}
+							</span>
+						</Link>
+					) : (
+						<div className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
+							<span className="text-base font-bold text-teal-700">
+								{article.author
+									.trim()
+									.split(" ")
+									.filter(Boolean)
+									.map((n) => n[0])
+									.join("")}
+							</span>
+						</div>
+					)}
 					<div>
-						<p className="text-sm font-bold text-secondary">{article.author}</p>
+						<p className="text-sm font-bold text-secondary">
+							{authorProfile ? (
+								<Link
+									to={`/authors/${authorProfile.slug}`}
+									className="hover:text-teal-700 transition-colors cursor-pointer"
+								>
+									{article.author}
+								</Link>
+							) : (
+								article.author
+							)}
+						</p>
 						<p className="text-xs text-teal-600 mb-2">
 							{article.authorRole} · VerifyAfrica
 						</p>

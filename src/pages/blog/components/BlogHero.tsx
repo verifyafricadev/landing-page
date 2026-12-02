@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useScrollAnimation } from "../../../hooks/useScrollAnimation";
 import { blogArticles } from "../../../mocks/blogArticles";
 import SafeImage from "@/components/base/SafeImage";
+import { findAuthor } from "@/lib/authors";
 import {
 	ClockIcon,
 } from "@phosphor-icons/react";
@@ -15,6 +16,7 @@ export default function BlogHero() {
 	});
 
 	const featured = blogArticles.find((a) => a.featured);
+	const featuredAuthor = featured ? findAuthor(featured.author) : undefined;
 
 	return (
 		<section className="pt-28 pb-16 bg-gradient-to-b from-teal-50/60 to-white">
@@ -55,13 +57,14 @@ export default function BlogHero() {
 								: "opacity-0 translate-y-10"
 						}`}
 					>
-						<Link
-							to={`/blog/${featured.id}`}
-							className="group block bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300"
-						>
+						<div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
 							<div className="grid lg:grid-cols-2">
 								{/* bg-gray-100 = placeholder colour while image loads */}
-								<div className="relative w-full h-full overflow-hidden bg-gray-100">
+								<Link
+									to={`/blog/${featured.id}`}
+									className="relative block w-full h-full overflow-hidden bg-gray-100 cursor-pointer"
+									aria-label={featured.title}
+								>
 									<SafeImage
 										src={featured.image}
 										alt={featured.title}
@@ -78,33 +81,65 @@ export default function BlogHero() {
 											Featured
 										</span>
 									</div>
-								</div>
+								</Link>
 								<div className="p-8 lg:p-10 flex flex-col justify-center">
 									<span className="text-xs font-semibold text-teal-600 uppercase tracking-wider mb-3">
 										{featured.category}
 									</span>
-									<h2 className="text-2xl lg:text-3xl font-bold text-secondary mb-4 group-hover:text-teal-700 transition-colors leading-snug">
-										{featured.title}
-									</h2>
+									<Link
+										to={`/blog/${featured.id}`}
+										className="block cursor-pointer"
+									>
+										<h2 className="text-2xl lg:text-3xl font-bold text-secondary mb-4 group-hover:text-teal-700 transition-colors leading-snug">
+											{featured.title}
+										</h2>
+									</Link>
 									<p className="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-3">
 										{featured.excerpt}
 									</p>
 									<div className="flex items-center justify-between">
 										<div className="flex items-center gap-3">
-											<div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
-												<span className="text-sm font-semibold text-teal-700">
-													{featured.author
-														.split(" ")
-														.map((n) => n[0])
-														.join("")}
-												</span>
-											</div>
-											<div>
-												<p className="text-sm font-medium text-gray-800">
-													{featured.author}
-												</p>
-												<p className="text-xs text-gray-400">{featured.date}</p>
-											</div>
+											{featuredAuthor ? (
+												<Link
+													to={`/authors/${featuredAuthor.slug}`}
+													className="flex items-center gap-3 cursor-pointer"
+													aria-label={`${featured.author} author profile`}
+												>
+													<div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
+														<span className="text-sm font-semibold text-teal-700">
+															{featured.author
+																.split(" ")
+																.map((n) => n[0])
+																.join("")}
+														</span>
+													</div>
+													<div>
+														<p className="text-sm font-medium text-gray-800">
+															{featured.author}
+														</p>
+														<p className="text-xs text-gray-400">
+															{featured.date}
+														</p>
+													</div>
+												</Link>
+											) : (
+												<div className="flex items-center gap-3">
+													<div className="w-9 h-9 rounded-full bg-teal-100 flex items-center justify-center">
+														<span className="text-sm font-semibold text-teal-700">
+															{featured.author
+																.split(" ")
+																.map((n) => n[0])
+																.join("")}
+														</span>
+													</div>
+													<div>
+														<p className="text-sm font-medium text-gray-800">
+															{featured.author}
+														</p>
+														<p className="text-xs text-gray-400">{featured.date}</p>
+													</div>
+												</div>
+											)}
 										</div>
 										<div className="flex items-center gap-1 text-sm text-gray-400">
 											<ClockIcon className="w-4 h-4 flex items-center justify-center" />
@@ -113,7 +148,7 @@ export default function BlogHero() {
 									</div>
 								</div>
 							</div>
-						</Link>
+						</div>
 					</div>
 				)}
 			</div>
