@@ -9,3 +9,7 @@ export const ROUNDTABLE = {
 	endIso: "2026-10-17T14:15:00+01:00",
 	path: "/roundtable",
 } as const;
+
+/** True once the event has finished; hides promotion and closes registration. */
+export const isRoundtableOver = () =>
+	Date.now() > Date.parse(ROUNDTABLE.endIso);

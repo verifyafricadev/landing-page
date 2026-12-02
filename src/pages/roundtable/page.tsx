@@ -4,7 +4,7 @@ import Navbar from "@/pages/home/components/Navbar";
 import RoundtableHero from "./components/RoundtableHero";
 import SEOHead from "../../components/feature/SEOHead";
 import { ROUNDTABLE_SEO, SITE_URL } from "@/constants/seo";
-import { ROUNDTABLE } from "@/constants/roundtable";
+import { isRoundtableOver, ROUNDTABLE } from "@/constants/roundtable";
 import {
 	createBreadcrumbList,
 	createWebPageSchema,
@@ -21,7 +21,9 @@ const roundtableSchema = [
 		path: ROUNDTABLE_SEO.canonical,
 		name: ROUNDTABLE_SEO.title,
 		description: ROUNDTABLE_SEO.description,
-		speakableCssSelectors: ["#why-attend", "#register"],
+		speakableCssSelectors: isRoundtableOver()
+			? ["#why-attend"]
+			: ["#why-attend", "#register"],
 	}),
 	createBreadcrumbList(ROUNDTABLE_SEO.canonical, [
 		{ name: "Home", path: "/" },
@@ -44,7 +46,7 @@ const roundtableSchema = [
 		isAccessibleForFree: true,
 		inLanguage: "en",
 		url: `${SITE_URL}${ROUNDTABLE.path}`,
-		offers: {
+		offers: isRoundtableOver() ? undefined : {
 			"@type": "Offer",
 			price: 0,
 			priceCurrency: "NGN",
@@ -83,9 +85,11 @@ export default function RoundtablePage() {
 			<Suspense fallback={<div className="h-96 bg-white" />}>
 				<WhyAttend />
 			</Suspense>
-			<Suspense fallback={<div className="h-96 bg-gray-50" />}>
-				<RoundtableForm />
-			</Suspense>
+			{!isRoundtableOver() && (
+				<Suspense fallback={<div className="h-96 bg-gray-50" />}>
+					<RoundtableForm />
+				</Suspense>
+			)}
 			<Suspense fallback={null}>
 				<Footer />
 			</Suspense>

@@ -5,6 +5,7 @@ import Navbar from "@/pages/home/components/Navbar";
 import SEOHead from "../../../components/feature/SEOHead";
 import ArticleHero from "../components/ArticleHero";
 import RoundtableBanner from "../components/RoundtableBanner";
+import { isRoundtableOver } from "@/constants/roundtable";
 import { blogArticles } from "../../../mocks/blogArticles";
 import { useDemoModal } from "../../../hooks/useDemoModal";
 import { detectCountryFromText } from "@/utils/countryGeo";
@@ -564,7 +565,7 @@ export default function ArticlePage() {
 				))}
 
 				{/* Inline roundtable CTA — only on the regulatory piece */}
-				{!bodyLoading && (article.id === "regulators-mandate-registry-integration-vs-ai-matching" ||
+				{!bodyLoading && !isRoundtableOver() && (article.id === "regulators-mandate-registry-integration-vs-ai-matching" ||
 					article.id === "compliance-was-never-about-your-size" ||
 					article.id === "the-budget-isnt-the-defense" ||
 					article.id === "what-happens-inside-an-identity-verification-check") && (

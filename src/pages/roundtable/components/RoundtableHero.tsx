@@ -2,9 +2,11 @@ import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
 import { ArrowRightIcon, BroadcastIcon } from "@phosphor-icons/react";
-import { ROUNDTABLE } from "@/constants/roundtable";
+import { isRoundtableOver, ROUNDTABLE } from "@/constants/roundtable";
 
 export default function RoundtableHero() {
+	const isOver = isRoundtableOver();
+
 	return (
 		<section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden">
 			<Fragment>
@@ -23,8 +25,8 @@ export default function RoundtableHero() {
 					<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-secondary/15 bg-secondary/5 backdrop-blur-sm text-secondary text-sm font-medium mb-8">
 						<BroadcastIcon />
 						<span className="text-xs sm:text-sm">
-							Free virtual roundtable · {ROUNDTABLE.dateLabel} ·{" "}
-							{ROUNDTABLE.timeLabel}
+							{isOver ? "This roundtable has ended" : "Free virtual roundtable"} ·{" "}
+							{ROUNDTABLE.dateLabel} · {ROUNDTABLE.timeLabel}
 						</span>
 					</div>
 
@@ -47,26 +49,28 @@ export default function RoundtableHero() {
 						that gap.
 					</p>
 
-					<div className="flex flex-col sm:flex-row gap-4 justify-center">
-						<Button
-							size="lg"
-							asChild
-							className="h-auto px-7 py-3.5 bg-teal-500 text-white font-semibold hover:bg-teal-400 cursor-pointer active:scale-[0.96]"
-						>
-							<a href="#register">
-								Reserve My Seat
-								<ArrowRightIcon />
-							</a>
-						</Button>
-						<Button
-							variant="outline"
-							size="lg"
-							asChild
-							className="h-auto px-7 py-3.5 border-secondary/30 bg-transparent text-secondary font-semibold hover:border-secondary/60 hover:bg-secondary/10 hover:text-secondary cursor-pointer active:scale-[0.96]"
-						>
-							<a href="#why-attend">Why you should attend</a>
-						</Button>
-					</div>
+					{!isOver && (
+						<div className="flex flex-col sm:flex-row gap-4 justify-center">
+							<Button
+								size="lg"
+								asChild
+								className="h-auto px-7 py-3.5 bg-teal-500 text-white font-semibold hover:bg-teal-400 cursor-pointer active:scale-[0.96]"
+							>
+								<a href="#register">
+									Reserve My Seat
+									<ArrowRightIcon />
+								</a>
+							</Button>
+							<Button
+								variant="outline"
+								size="lg"
+								asChild
+								className="h-auto px-7 py-3.5 border-secondary/30 bg-transparent text-secondary font-semibold hover:border-secondary/60 hover:bg-secondary/10 hover:text-secondary cursor-pointer active:scale-[0.96]"
+							>
+								<a href="#why-attend">Why you should attend</a>
+							</Button>
+						</div>
+					)}
 				</Fragment>
 			</div>
 
