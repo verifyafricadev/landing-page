@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { FeatureDetail } from "@/mocks/featureDetails";
 import { Link } from "react-router-dom";
+import { SIGN_UP_URL } from "@/constants/links";
 import { Button } from "@/components/ui/button";
 import SafeImage from "@/components/base/SafeImage";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
@@ -31,11 +32,11 @@ function HeroCTAs({ className }: { className?: string }) {
 				className="h-auto px-7 py-3.5 border-white/30 bg-transparent text-white font-semibold hover:border-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
 			>
 				<a
-					href="https://dashboard.verifyafrica.io/login"
+					href={SIGN_UP_URL}
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Explore Dashboard
+					Create Account
 				</a>
 			</Button>
 		</div>

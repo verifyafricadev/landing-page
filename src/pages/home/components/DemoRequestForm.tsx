@@ -1,5 +1,6 @@
 import { useState, FormEvent, useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { SIGN_UP_URL } from "@/constants/links";
 import {
 	ArrowRightIcon,
 	CalendarIcon,
@@ -260,6 +261,17 @@ export default function DemoRequestForm({
 								<p className="text-sm text-gray-500">
 									Get a personalized walkthrough of our identity verification
 									platform.
+								</p>
+								<p className="mt-2 text-sm text-gray-500">
+									Requesting a demo doesn&apos;t create an account. Ready to
+									start now?{" "}
+									<a
+										href={SIGN_UP_URL}
+										className="font-semibold text-teal-600 underline underline-offset-2 hover:text-teal-700"
+									>
+										Create an account
+									</a>
+									.
 								</p>
 								{tier && (
 									<div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-semibold text-secondary">

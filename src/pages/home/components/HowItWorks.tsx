@@ -5,6 +5,7 @@ import {
 	type Icon,
 } from "@phosphor-icons/react";
 import { useScrollAnimation } from "../../../hooks/useScrollAnimation";
+import { SIGN_UP_URL } from "@/constants/links";
 
 const options = [
 	{
@@ -13,8 +14,8 @@ const options = [
 		title: "VerifyAfrica Dashboard",
 		description:
 			"Manage onboarding, monitor risk, and review cases through our compliance interface. Perfect for teams who need a visual workflow and case management system.",
-		href: "https://dashboard.verifyafrica.io/login",
-		linkLabel: "Explore Dashboard",
+		href: SIGN_UP_URL,
+		linkLabel: "Create an Account",
 	},
 	{
 		variant: "dark" as const,

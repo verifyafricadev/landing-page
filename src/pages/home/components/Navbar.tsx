@@ -7,6 +7,7 @@ import { LOGO_TEXT_COLOR, Logo } from "@/components/icons/brand/logo";
 import { cn } from "@/lib/utils";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { isRoundtableOver } from "@/constants/roundtable";
+import { SIGN_IN_URL, SIGN_UP_URL } from "@/constants/links";
 
 interface NavbarProps {
 	onRequestDemo: () => void;
@@ -254,40 +255,42 @@ export default function HomeNavbar({
 								transition: "all 0.4s ease-out 500ms",
 							}}
 						>
-							<Button
-								variant="outline"
-								asChild
+							<a
+								href={SIGN_IN_URL}
 								className={cn(
-									"h-auto px-5 py-2.5 whitespace-nowrap transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer",
-									isTransparentNav
-										? " bg-transparent text-white hover:border-white/60 hover:bg-white/10 hover:text-white"
-										: "t",
+									"text-sm font-medium whitespace-nowrap transition-colors hover:text-teal-500",
+									isTransparentNav ? "text-white" : "text-gray-700",
 								)}
 							>
-								<a
-									href="https://dashboard.verifyafrica.io/login"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Explore Dashboard
-								</a>
-							</Button>
+								Sign In
+							</a>
 							<Button
+								variant="outline"
 								onClick={onRequestDemo}
-								className="h-auto px-5 py-2.5 bg-teal-500 text-white font-medium hover:bg-teal-600 cursor-pointer"
+								className={cn(
+									"hidden xl:inline-flex h-auto px-4 py-2.5 whitespace-nowrap cursor-pointer",
+									isTransparentNav &&
+										"bg-transparent text-white hover:border-white/60 hover:bg-white/10 hover:text-white",
+								)}
 							>
 								Request Demo
+							</Button>
+							<Button
+								asChild
+								className="h-auto px-4 py-2.5 whitespace-nowrap bg-teal-500 text-white font-medium hover:bg-teal-600 cursor-pointer"
+							>
+								<a href={SIGN_UP_URL}>Create Account</a>
 							</Button>
 						</div>
 
 						{/* Mobile right-side controls */}
 						<div className="flex lg:hidden items-center gap-2">
 							<Button
-								onClick={onRequestDemo}
+								asChild
 								size="sm"
 								className="h-auto px-3 py-1.5 sm:px-4 sm:py-2 bg-teal-500 text-white hover:bg-teal-600 text-xs sm:text-sm cursor-pointer"
 							>
-								Demo
+								<a href={SIGN_UP_URL}>Sign Up</a>
 							</Button>
 							<Button
 								variant="outline"
@@ -379,20 +382,14 @@ export default function HomeNavbar({
 
 					<div className="pt-6 mt-4 border-t border-gray-200 space-y-4">
 						<Button
-							variant="outline"
 							asChild
-							className="w-full h-auto py-3 px-6 text-base font-medium text-gray-700 border-gray-300 hover:border-teal-400 hover:text-teal-600 cursor-pointer"
+							className="w-full h-auto py-3 px-6 bg-teal-500 text-white text-base font-medium hover:bg-teal-600 cursor-pointer"
 						>
-							<a
-								href="https://dashboard.verifyafrica.io/login"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Login
-							</a>
+							<a href={SIGN_UP_URL}>Create Account</a>
 						</Button>
 						<Button
-							className="w-full h-auto py-3 px-6 bg-teal-500 text-white text-base font-medium hover:bg-teal-600 cursor-pointer"
+							variant="outline"
+							className="w-full h-auto py-3 px-6 text-base font-medium text-gray-700 border-gray-300 hover:border-teal-400 hover:text-teal-600 cursor-pointer"
 							onClick={() => {
 								setIsMobileMenuOpen(false);
 								onRequestDemo();
@@ -400,6 +397,12 @@ export default function HomeNavbar({
 						>
 							Request Demo
 						</Button>
+						<p className="text-center text-sm text-gray-600">
+							Already have an account?{" "}
+							<a href={SIGN_IN_URL} className="font-semibold text-teal-600">
+								Sign In
+							</a>
+						</p>
 					</div>
 				</div>
 			</div>
