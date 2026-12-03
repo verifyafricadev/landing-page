@@ -164,6 +164,16 @@ export default function Footer() {
 									API Docs
 								</a>
 							</li>
+							<li>
+								<a
+									href="https://status.verifyafrica.io"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="text-xs sm:text-sm hover:font-semibold duration-200 ease-in-out cursor-pointer"
+								>
+									System Status
+								</a>
+							</li>
 						</ul>
 					</div>
 
