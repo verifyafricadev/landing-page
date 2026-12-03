@@ -4,7 +4,6 @@ import HeroOrbitalRings from "./hero/shared/HeroOrbitalRings";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
 
 interface HeroProps {
-	onRequestDemo: () => void;
 	id?: string;
 }
 
@@ -23,7 +22,7 @@ function getHeroImageSrc(width: number) {
 	return HERO_IMAGES.desktop;
 }
 
-export default function Hero({ onRequestDemo, id = "hero" }: HeroProps) {
+export default function Hero({ id = "hero" }: HeroProps) {
 	const [isLoaded, setIsLoaded] = useState(false);
 	const [isDesktop, setIsDesktop] = useState(false);
 	const [imageLoaded, setImageLoaded] = useState(false);
@@ -144,10 +143,7 @@ export default function Hero({ onRequestDemo, id = "hero" }: HeroProps) {
 				</div>
 			</div>
 
-			<HeroContent
-				onRequestDemo={onRequestDemo}
-				isLoaded={isLoaded}
-			/>
+			<HeroContent isLoaded={isLoaded} />
 
 			<div className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 md:block">
 				<ScrollIndicator className="pb-0 text-white/40" />

@@ -1,17 +1,13 @@
 import { useEffect, useState, useRef } from "react";
-import { track } from "@/lib/analytics";
-import { SIGN_UP_URL } from "@/constants/links";
-import { ArrowRightIcon, CodeIcon } from "@phosphor-icons/react";
+import { CodeIcon } from "@phosphor-icons/react";
 
 interface HeroContentProps {
-	onRequestDemo: () => void;
 	isLoaded?: boolean;
 	layout?: "centered" | "left";
 	className?: string;
 }
 
 export default function HeroContent({
-	onRequestDemo,
 	isLoaded: isLoadedProp,
 	layout = "centered",
 	className = "",
@@ -75,30 +71,6 @@ export default function HeroContent({
 				} ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
 				style={{ transitionDelay: "450ms" }}
 			>
-				<a
-					href={SIGN_UP_URL}
-					className="group relative px-6 sm:px-8 py-3.5 sm:py-4 bg-teal-500 text-white text-sm sm:text-base font-semibold rounded-lg overflow-hidden transition-all hover:shadow-teal-500/50 hover:shadow-2xl whitespace-nowrap flex items-center justify-center space-x-2"
-					style={{ textShadow: "0 1px 3px rgba(0, 0, 0, 0.3)" }}
-				>
-					<span className="absolute inset-0 bg-gradient-to-r from-teal-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-					<span className="relative z-10 flex items-center space-x-2">
-						<span>Create Account</span>
-						<ArrowRightIcon className="text-lg transition-transform group-hover:translate-x-2" />
-					</span>
-				</a>
-				<button
-					onClick={() => {
-						track("demo_cta_clicked", {
-							source: "hero",
-							location: "hero_secondary_button",
-						});
-						onRequestDemo();
-					}}
-					className="px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 backdrop-blur-sm text-white text-sm sm:text-base font-semibold rounded-lg border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all whitespace-nowrap flex items-center justify-center cursor-pointer"
-					style={{ textShadow: "0 1px 3px rgba(0, 0, 0, 0.4)" }}
-				>
-					Request a Demo
-				</button>
 				<a
 					href="https://docs.verifyafrica.io"
 					target="_blank"

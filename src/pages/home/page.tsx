@@ -305,7 +305,7 @@ export default function HomePage() {
 			/>
 			<Navbar onRequestDemo={openDemo} />
 			{/* Above-fold — always eager */}
-			<Hero onRequestDemo={openDemo} />
+			<Hero />
 			<TrustStrip />
 			{/* Below-fold — lazy loaded + content-visibility deferred with accurate height hints */}
 			<Suspense fallback={<SectionSkeleton />}>
