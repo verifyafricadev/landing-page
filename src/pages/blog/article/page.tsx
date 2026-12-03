@@ -28,6 +28,7 @@ import {
 	LinkIcon,
 	XLogoIcon,
 } from "@phosphor-icons/react";
+import { getArticleBody, prerenderStore } from "./articleBody";
 
 // Below-fold — lazy loaded
 const Footer = lazy(() => import("@/pages/home/components/Footer"));
@@ -107,45 +108,6 @@ function formatLastUpdated(isoDate: string): string {
 	}
 }
 
-// Lazy load the article bodies — only fetched when needed, not parsed on initial load
-async function getArticleBody(
-	category: string,
-	id?: string,
-): Promise<{
-	paragraphs: string[];
-	takeaways: string[];
-	faqs: { question: string; answer: string }[];
-	images: { url: string; caption: string }[];
-}> {
-	const {
-		articleBodyById,
-		articleBodyByCategory,
-		articleTakeawaysById,
-		articleFAQsById,
-		articleImagesById,
-	} = await import("../../../mocks/articleBodies");
-	const paragraphs =
-		id && articleBodyById[id]
-			? articleBodyById[id]
-			: (articleBodyByCategory[category] ??
-				articleBodyByCategory["Best Practices"]);
-	const takeaways =
-		id && articleTakeawaysById[id]
-			? articleTakeawaysById[id]
-			: [
-					"Stay ahead of regulatory changes with automated monitoring tools.",
-					"A risk-based approach maximises compliance efficiency without sacrificing coverage.",
-					"Technology and human expertise must work together for optimal outcomes.",
-					"Documentation and audit trails are as important as the decisions themselves.",
-				];
-	const faqs =
-		id && articleFAQsById?.[id]
-			? articleFAQsById[id]
-			: [];
-	const images = id && articleImagesById?.[id] ? articleImagesById[id] : [];
-	return { paragraphs, takeaways, faqs, images };
-}
-
 // Memoized share button bar — never needs to re-render
 const ShareBar = memo(function ShareBar({
 	articleId,
@@ -205,13 +167,18 @@ export default function ArticlePage() {
 	const { id } = useParams<{ id: string }>();
 	const navigate = useNavigate();
 	const { openDemo } = useDemoModal();
-	const [bodyParagraphs, setBodyParagraphs] = useState<string[]>([]);
-	const [takeaways, setTakeaways] = useState<string[]>([]);
-	const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>([]);
+	const initial = prerenderStore.__articleBody;
+	const [bodyParagraphs, setBodyParagraphs] = useState<string[]>(
+		initial?.paragraphs ?? [],
+	);
+	const [takeaways, setTakeaways] = useState<string[]>(initial?.takeaways ?? []);
+	const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>(
+		initial?.faqs ?? [],
+	);
 	const [articleImages, setArticleImages] = useState<
 		{ url: string; caption: string }[]
-	>([]);
-	const [bodyLoading, setBodyLoading] = useState(true);
+	>(initial?.images ?? []);
+	const [bodyLoading, setBodyLoading] = useState(!initial);
 
 	const article = useMemo(() => blogArticles.find((a) => a.id === id), [id]);
 

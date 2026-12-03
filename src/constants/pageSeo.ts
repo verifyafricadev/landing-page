@@ -1,0 +1,442 @@
+/**
+ * One entry per indexable page. SEOHead applies it by canonical path, so each
+ * page and article reports its own title, description and keywords.
+ *
+ * When adding a page or article, add an entry here with a primary keyword no
+ * other page uses; the build fails if an entry is missing or duplicated.
+ */
+export interface PageSeo {
+	primaryKeyword: string;
+	keywords: string[];
+	title: string;
+	description: string;
+}
+
+export const PAGE_SEO: Record<string, PageSeo> = {
+	"/": {
+		primaryKeyword: "KYC verification tools for African fintechs",
+		keywords: ["KYC verification tools for African fintechs", "KYC verification tools in Africa", "KYC AML and KYB platform", "African fintech compliance API"],
+		title: "VerifyAfrica: KYC & AML Tools for African Fintechs",
+		description: "KYC verification tools for African fintechs, banks and marketplaces: AML screening, KYB and address checks across all 54 African countries.",
+	},
+	"/about": {
+		primaryKeyword: "African regtech company",
+		keywords: ["African regtech company", "about VerifyAfrica", "compliance technology company Africa"],
+		title: "About VerifyAfrica: An African RegTech Company",
+		description: "Meet VerifyAfrica, the regtech company building identity and compliance infrastructure for businesses operating in African markets.",
+	},
+	"/features": {
+		primaryKeyword: "identity verification infrastructure in Africa",
+		keywords: ["identity verification infrastructure in Africa", "compliance API platform", "KYC and KYB in one API"],
+		title: "Identity Verification Infrastructure for Africa",
+		description: "Identity, business, AML, fraud, biometric, address and monitoring checks for African markets in one API, with audit trails.",
+	},
+	"/features/identity-verification": {
+		primaryKeyword: "identity verification Africa",
+		keywords: ["identity verification Africa", "NIN verification Nigeria", "Ghana Card verification", "South Africa ID verification API"],
+		title: "Identity Verification in Africa: National ID Checks",
+		description: "Verify national IDs, passports, driver's licences and voter cards across African countries to meet KYC obligations and onboard customers faster.",
+	},
+	"/features/business-verification-kyb": {
+		primaryKeyword: "KYB business verification Africa",
+		keywords: ["KYB business verification Africa", "UBO verification", "CAC company search", "director checks"],
+		title: "KYB Business Verification in Africa: UBO Checks",
+		description: "Verify African companies with registry integrations, corporate structure analysis, and director and beneficial owner checks.",
+	},
+	"/features/aml-sanctions-screening": {
+		primaryKeyword: "AML and sanctions screening Africa",
+		keywords: ["AML and sanctions screening Africa", "PEP database screening", "adverse media screening", "sanctions screening API"],
+		title: "AML & Sanctions Screening for African Businesses",
+		description: "Screen customers in real time against global sanctions lists, PEP databases and adverse media, at onboarding and throughout the relationship.",
+	},
+	"/features/fraud-detection": {
+		primaryKeyword: "fraud detection tools in Africa",
+		keywords: ["fraud detection tools in Africa", "onboarding fraud prevention", "device intelligence", "fraud and KYC tools"],
+		title: "Fraud Detection Tools for African Onboarding",
+		description: "Catch fraud at onboarding and beyond using behavioural signals, device intelligence and identity patterns without adding friction for real users.",
+	},
+	"/features/biometrics-liveness": {
+		primaryKeyword: "biometric liveness detection Africa",
+		keywords: ["biometric liveness detection Africa", "face verification", "deepfake detection", "liveness check API"],
+		title: "Biometric Liveness Detection & Face Verification",
+		description: "Confirm a real person is present and block printed photos, video replays, 3D masks and AI deepfakes during identity verification.",
+	},
+	"/features/address-verification-geolocation": {
+		primaryKeyword: "address verification Africa",
+		keywords: ["address verification Africa", "address verification South Africa", "geolocation verification", "proof of address"],
+		title: "Address Verification & Geolocation Across Africa",
+		description: "Validate customer addresses and use location signals to assess risk, designed for African address formats where postal checks fall short.",
+	},
+	"/features/transaction-risk-scoring": {
+		primaryKeyword: "transaction risk scoring API",
+		keywords: ["transaction risk scoring API", "real-time transaction scoring", "automated risk decisions"],
+		title: "Transaction Risk Scoring API & Decisioning",
+		description: "Score every transaction in real time using identity signals, behaviour and transaction patterns, then automate the decision.",
+	},
+	"/features/ongoing-monitoring": {
+		primaryKeyword: "continuous KYC monitoring",
+		keywords: ["continuous KYC monitoring", "ongoing AML monitoring", "customer re-screening alerts"],
+		title: "Continuous KYC Monitoring & Re-Screening",
+		description: "Re-screen your customer base against updated sanctions, PEP and adverse media data, with alerts when a risk profile changes.",
+	},
+	"/case-studies": {
+		primaryKeyword: "KYC use cases by industry",
+		keywords: ["KYC use cases by industry", "compliance use cases Africa", "fintech banking iGaming KYC"],
+		title: "KYC Use Cases by Industry in Africa",
+		description: "See how banks, fintechs, iGaming operators, marketplaces and other regulated businesses use KYC and AML checks in Africa.",
+	},
+	"/blog": {
+		primaryKeyword: "African compliance blog",
+		keywords: ["African compliance blog", "KYC articles", "AML insights Africa"],
+		title: "African Compliance Blog: KYC & AML Insights",
+		description: "Articles on KYC, AML, identity verification, fraud and African regulation, with practical guidance for compliance teams.",
+	},
+	"/resources": {
+		primaryKeyword: "free KYC compliance guides for Africa",
+		keywords: ["free KYC compliance guides for Africa", "AML templates", "compliance checklists"],
+		title: "Free KYC & AML Compliance Guides for Africa",
+		description: "Download free checklists, templates, playbooks and country guides for KYC, AML and payments compliance teams working in Africa.",
+	},
+	"/roundtable": {
+		primaryKeyword: "Nigeria compliance roundtable",
+		keywords: ["Nigeria compliance roundtable", "Verify Once Trust Everywhere", "KYC panel Lagos"],
+		title: "Nigeria Compliance Roundtable: Verify Once",
+		description: "Verify Once, Trust Everywhere: VerifyAfrica's roundtable on identity verification and Nigeria's compliance bottleneck.",
+	},
+	"/contact": {
+		primaryKeyword: "contact VerifyAfrica",
+		keywords: ["contact VerifyAfrica", "KYC provider demo request", "talk to sales"],
+		title: "Contact VerifyAfrica: Talk to Sales or Book a Demo",
+		description: "Contact the VerifyAfrica team to request a demo, ask about pricing or discuss KYC, AML and KYB requirements.",
+	},
+	"/support": {
+		primaryKeyword: "VerifyAfrica support",
+		keywords: ["VerifyAfrica support", "verification API help", "help centre"],
+		title: "VerifyAfrica Support & Help Centre",
+		description: "Get help with your VerifyAfrica account, integration and verification checks, or send the support team a request.",
+	},
+	"/authors/adaeze-okonkwo": {
+		primaryKeyword: "Adaeze Okonkwo compliance articles",
+		keywords: ["Adaeze Okonkwo compliance articles", "Head of Compliance VerifyAfrica"],
+		title: "Adaeze Okonkwo, Head of Compliance: Articles",
+		description: "Read articles by Adaeze Okonkwo, Head of Compliance at VerifyAfrica, on KYC, AML and African regulation.",
+	},
+	"/authors/kwame-mensah": {
+		primaryKeyword: "Kwame Mensah analyst articles",
+		keywords: ["Kwame Mensah analyst articles", "Senior Analyst VerifyAfrica"],
+		title: "Kwame Mensah, Senior Analyst: Articles",
+		description: "Read articles by Kwame Mensah, Senior Analyst at VerifyAfrica, on identity verification and compliance in Africa.",
+	},
+	"/authors/fatima-al-hassan": {
+		primaryKeyword: "Fatima Al-Hassan product articles",
+		keywords: ["Fatima Al-Hassan product articles", "Product Manager VerifyAfrica"],
+		title: "Fatima Al-Hassan, Product Manager: Articles",
+		description: "Read articles by Fatima Al-Hassan, Product Manager at VerifyAfrica, on verification products and onboarding.",
+	},
+	"/authors/thabo-ndlovu": {
+		primaryKeyword: "Thabo Ndlovu regulatory articles",
+		keywords: ["Thabo Ndlovu regulatory articles", "Regulatory Affairs VerifyAfrica"],
+		title: "Thabo Ndlovu, Regulatory Affairs: Articles",
+		description: "Read articles by Thabo Ndlovu of Regulatory Affairs at VerifyAfrica on African compliance rules.",
+	},
+	"/resources/verifyafrica-kyc-nigeria-guide-2026": {
+		primaryKeyword: "KYC requirements in Nigeria",
+		keywords: ["KYC requirements in Nigeria", "BVN NIN verification", "CBN tiered KYC", "KYC Nigeria 2026"],
+		title: "KYC Requirements in Nigeria: 2026 Guide",
+		description: "Nigeria's 2026 KYC rules: BVN and NIN integration, CBN tiered KYC, accepted documents and timelines for fintechs and banks.",
+	},
+	"/resources/verifyafrica-kyc-ghana-guide-2026": {
+		primaryKeyword: "KYC registration in Ghana",
+		keywords: ["KYC registration in Ghana", "Bank of Ghana tiered KYC", "Ghana Card NIA verification", "eKYC Ghana"],
+		title: "KYC Registration in Ghana: 2026 Guide",
+		description: "How KYC registration works in Ghana in 2026: Bank of Ghana tiers, Ghana Card and NIA checks, data protection and FIC guidance.",
+	},
+	"/resources/verifyafrica-kyc-kenya-guide-2026": {
+		primaryKeyword: "KYC documents in Kenya",
+		keywords: ["KYC documents in Kenya", "CBK tiered KYC", "eKYC Kenya", "IPRS ID verification"],
+		title: "KYC Documents in Kenya: 2026 Compliance Guide",
+		description: "What KYC in Kenya requires in 2026: documents, CBK tiered KYC, POCAMLA amendments, data protection and ID checks.",
+	},
+	"/resources/verifyafrica-kyc-southafrica-guide-2026": {
+		primaryKeyword: "KYC in South Africa FICA guide",
+		keywords: ["KYC in South Africa FICA guide", "POPIA KYC", "DHA Smart ID verification"],
+		title: "South Africa KYC & FICA Guide 2026",
+		description: "South Africa KYC in 2026: FICA amendments, FIC guidance, POPIA duties and Department of Home Affairs Smart ID checks.",
+	},
+	"/resources/fintech-payments-compliance-africa-2026": {
+		primaryKeyword: "fintech payments compliance Africa",
+		keywords: ["fintech payments compliance Africa", "fintech licensing Africa", "payments regulators"],
+		title: "Fintech & Payments Compliance in Africa 2026",
+		description: "Who regulates fintech and payments in Nigeria, Ghana, Kenya and South Africa, plus licensing, KYC, KYB and monitoring duties.",
+	},
+	"/resources/verifyafrica-correspondent-banking-2026": {
+		primaryKeyword: "correspondent banking for African fintechs",
+		keywords: ["correspondent banking for African fintechs", "de-risking", "banking access compliance"],
+		title: "Correspondent Banking for African Fintechs",
+		description: "Why African fintechs lose correspondent banking access, and the compliance infrastructure needed to open and keep banking lines.",
+	},
+	"/resources/verifyafrica-synthetic-identity-fraud-2026": {
+		primaryKeyword: "synthetic identity fraud in Africa",
+		keywords: ["synthetic identity fraud in Africa", "BVN NIN spoofing", "AI document fraud"],
+		title: "Synthetic Identity Fraud in Africa: 2026 Guide",
+		description: "Detect and prevent synthetic identity fraud in Africa: registry gaps, ID spoofing, AI-generated documents and liveness bypass.",
+	},
+	"/resources/verifyafrica-onboarding-revenue-gap-2026": {
+		primaryKeyword: "cost of KYC friction for African fintechs",
+		keywords: ["cost of KYC friction for African fintechs", "onboarding revenue loss", "customer lifetime value"],
+		title: "The Cost of KYC Friction for African Fintechs",
+		description: "A revenue analysis of how slow, high-friction KYC costs African fintechs customers during onboarding.",
+	},
+	"/resources/verifyafrica-series-a-due-diligence-2026": {
+		primaryKeyword: "Series A due diligence in Africa",
+		keywords: ["Series A due diligence in Africa", "investor compliance", "data room checklist"],
+		title: "Series A Due Diligence in Africa: 2026 Guide",
+		description: "Prepare for Series A due diligence in Africa: KYC and AML duties, regulatory readiness and data room compliance.",
+	},
+	"/resources/verifyafrica-kyc-africa-2025": {
+		primaryKeyword: "KYC compliance landscape in Africa",
+		keywords: ["KYC compliance landscape in Africa", "national identity systems Africa", "multi-market KYC"],
+		title: "The KYC Compliance Landscape in Africa (2025)",
+		description: "Why global KYC tools struggle in Africa, how fragmented ID systems create liability, and what multi-market infrastructure needs.",
+	},
+	"/resources/african-kyc-compliance-checklist-2025": {
+		primaryKeyword: "African KYC compliance checklist",
+		keywords: ["African KYC compliance checklist", "multi-country KYC requirements"],
+		title: "African KYC Compliance Checklist (2025)",
+		description: "A checklist of Know Your Customer requirements across African countries for compliance teams working in several jurisdictions.",
+	},
+	"/resources/aml-risk-assessment-template": {
+		primaryKeyword: "AML risk assessment template",
+		keywords: ["AML risk assessment template", "fintech risk assessment framework"],
+		title: "AML Risk Assessment Template for Fintechs",
+		description: "A ready-to-use AML risk assessment framework designed for fintech companies operating across African markets.",
+	},
+	"/resources/pep-screening-guide-africa": {
+		primaryKeyword: "PEP screening guide Africa",
+		keywords: ["PEP screening guide Africa", "politically exposed persons Africa", "African PEPs"],
+		title: "PEP Screening Guide for Africa",
+		description: "How to screen politically exposed persons in African markets, covering domestic, foreign and international organisation PEPs.",
+	},
+	"/resources/biometric-verification-playbook": {
+		primaryKeyword: "biometric verification implementation playbook",
+		keywords: ["biometric verification implementation playbook", "vendor selection", "biometric go-live"],
+		title: "Biometric Verification Implementation Playbook",
+		description: "A step-by-step guide to deploying biometric identity verification in African markets, from vendor selection to go-live.",
+	},
+	"/resources/cross-border-data-protection-checklist": {
+		primaryKeyword: "cross-border data protection checklist",
+		keywords: ["cross-border data protection checklist", "Africa Europe data protection"],
+		title: "Cross-Border Data Protection Checklist",
+		description: "Compare data protection rules across African and European markets and follow practical compliance steps.",
+	},
+	"/resources/fintech-onboarding-compliance-playbook": {
+		primaryKeyword: "fintech customer onboarding compliance process",
+		keywords: ["fintech customer onboarding compliance process", "compliant onboarding playbook"],
+		title: "Fintech Onboarding Compliance Playbook",
+		description: "Build a compliant, low-friction fintech customer onboarding process that satisfies regulators and converts users.",
+	},
+	"/blog/november-compliance-lesson-show-the-record": {
+		primaryKeyword: "November 2026 African compliance updates",
+		keywords: ["November 2026 African compliance updates", "CBN virtual asset rules", "Kenya VASP licensing", "crypto travel rule"],
+		title: "African Compliance Updates, November 2026",
+		description: "Four African markets tightened KYC and wallet rules in November. What changed, and the evidence record regulators ask to see.",
+	},
+	"/blog/the-year-end-review-is-coming": {
+		primaryKeyword: "year-end KYC review checklist",
+		keywords: ["year-end KYC review checklist", "expired ID review", "sanctions re-screening"],
+		title: "Year-End KYC Review Checklist: 7 Checks",
+		description: "Seven year-end checks for beneficial owner records, expired IDs, screening, transaction monitoring and audit trails.",
+	},
+	"/blog/business-verification-resets-at-every-border": {
+		primaryKeyword: "cross-border business verification",
+		keywords: ["cross-border business verification", "verify a company in Kenya and Nigeria", "reusable KYC"],
+		title: "Cross-Border Business Verification: Why It Resets",
+		description: "Why a business cleared in Nigeria must be verified again in Kenya, and how registry checks help.",
+	},
+	"/blog/the-director-who-was-flagged": {
+		primaryKeyword: "what is a PEP match",
+		keywords: ["what is a PEP match", "PEP vs sanctions", "adverse media hit", "KYC false positive"],
+		title: "PEP Match Meaning: The Director Who Was Flagged",
+		description: "A PEP match is not a rejection. What PEP, sanctions and adverse media flags mean, and six steps to clear a good customer.",
+	},
+	"/blog/who-are-you-really-hiring-identity-checks-in-hr": {
+		primaryKeyword: "identity verification in hiring",
+		keywords: ["identity verification in hiring", "HR identity checks", "candidate identity verification"],
+		title: "Identity Verification in Hiring: Why HR Needs It",
+		description: "New hires get access to systems, money and data from day one. Why identity checks belong in HR and what to ask first.",
+	},
+	"/blog/live-registry-checks-reduce-onboarding-drop-off": {
+		primaryKeyword: "live registry checks to reduce onboarding drop-off",
+		keywords: ["live registry checks to reduce onboarding drop-off", "NIN verification", "instant business verification"],
+		title: "Live Registry Checks That Cut Onboarding Drop-Off",
+		description: "How live registry checks verify people and businesses in one step with no uploads or queue, and what our panel said.",
+	},
+	"/blog/closing-nigerias-compliance-bottleneck-roundtable-recap": {
+		primaryKeyword: "Nigeria KYC onboarding bottleneck",
+		keywords: ["Nigeria KYC onboarding bottleneck", "identity verification Nigeria", "BVN NIN handoffs"],
+		title: "Nigeria's KYC Onboarding Bottleneck: Panel Recap",
+		description: "Four Nigerian compliance leaders on where KYC onboarding breaks: the handoffs between people, documents and registries.",
+	},
+	"/blog/what-happens-inside-an-identity-verification-check": {
+		primaryKeyword: "how identity verification works",
+		keywords: ["how identity verification works", "ID verification steps", "why verification fails"],
+		title: "How Identity Verification Works: Six Steps",
+		description: "From ID number to answer: the six steps inside an identity check, where each can break, and what to ask your vendor.",
+	},
+	"/blog/the-budget-isnt-the-defense": {
+		primaryKeyword: "fraud prevention budget vs infrastructure",
+		keywords: ["fraud prevention budget vs infrastructure", "Absa fraud losses", "startup fraud prevention"],
+		title: "Fraud Prevention: The Budget Isn't the Defence",
+		description: "Absa's fraud losses rose as IT spend grew. What that says about budgets, and when a startup should build identity checks in.",
+	},
+	"/blog/compliance-was-never-about-your-size": {
+		primaryKeyword: "AML compliance for small fintechs",
+		keywords: ["AML compliance for small fintechs", "risk-based KYC", "over-collecting KYC data"],
+		title: "AML Compliance for Small Fintechs",
+		description: "AML cannot wait until you scale, and collecting more KYC is not safer. What a small fintech needs, in proportion to risk.",
+	},
+	"/blog/regulators-mandate-registry-integration-vs-ai-matching": {
+		primaryKeyword: "registry integration vs AI name matching",
+		keywords: ["registry integration vs AI name matching", "fuzzy matching sanctions failure", "Citibank OFSI fine"],
+		title: "Registry Integration vs AI Name Matching",
+		description: "What a £4.7 million OFSI fine against Citibank's London branch says about fuzzy matching and registry integration.",
+	},
+	"/blog/liveness-detection-skin-tone-bias": {
+		primaryKeyword: "liveness detection skin tone bias",
+		keywords: ["liveness detection skin tone bias", "facial recognition fairness", "Gender Shades"],
+		title: "Liveness Detection and Skin Tone Bias",
+		description: "Why liveness checks are not equally reliable across skin tones, and how to tell whether a system was built to see every face.",
+	},
+	"/blog/translation-isnt-localization-kyc-africa": {
+		primaryKeyword: "localised KYC for African users",
+		keywords: ["localised KYC for African users", "local ID document support", "KYC localization"],
+		title: "Localised KYC: Translation Isn't Enough",
+		description: "A translated interface is not localised identity verification. What decides whether a KYC product works for African users.",
+	},
+	"/blog/friction-isnt-security-risk-based-verification": {
+		primaryKeyword: "risk-based identity verification",
+		keywords: ["risk-based identity verification", "onboarding friction", "step-up verification"],
+		title: "Risk-Based Verification Beats Onboarding Friction",
+		description: "More onboarding steps do not stop fraud, they stop honest customers. Why risk-based verification works better.",
+	},
+	"/blog/logo-isnt-due-diligence": {
+		primaryKeyword: "compliance vendor due diligence",
+		keywords: ["compliance vendor due diligence", "KYC vendor evaluation", "vendor reference checks"],
+		title: "Compliance Vendor Due Diligence Beyond Logos",
+		description: "A client logo is a claim, not proof. How to evaluate a compliance vendor before your regulator does it for you.",
+	},
+	"/blog/university-identity-risk-not-at-enrollment": {
+		primaryKeyword: "university student identity verification",
+		keywords: ["university student identity verification", "ghost students", "exam impersonation"],
+		title: "Student Identity Verification Beyond Enrolment",
+		description: "Why one check at enrolment is not enough, and how biometric re-verification at exams and graduation closes the gap.",
+	},
+	"/blog/enterprise-buyers-aml-policy-product-demo": {
+		primaryKeyword: "AML policy for enterprise sales",
+		keywords: ["AML policy for enterprise sales", "AML policy template risk", "vendor due diligence by banks"],
+		title: "Why Enterprise Buyers Read Your AML Policy First",
+		description: "A great demo opens the door, but a generic AML policy loses the deal. What the document needs to pass due diligence.",
+	},
+	"/blog/kyc-pricing-trap-verification-bill-3x-budgeted": {
+		primaryKeyword: "KYC verification pricing",
+		keywords: ["KYC verification pricing", "cost per identity check", "KYC retry costs"],
+		title: "KYC Verification Pricing: Why Bills Triple",
+		description: "Why an identity check budgeted at $0.50 can cost far more once retries add up, and how to control the bill.",
+	},
+	"/blog/founders-fear-hiring-ghosts-hr-blind-spot-africa": {
+		primaryKeyword: "executive background screening in Africa",
+		keywords: ["executive background screening in Africa", "ghost employees", "deep-tier HR screening"],
+		title: "Executive Screening in Africa: Hiring Ghosts",
+		description: "Founders fear onboarding a fraudster as an executive. How deeper HR screening closes the verification gap.",
+	},
+	"/blog/kenya-gra-igaming-vendor-compliance-2026": {
+		primaryKeyword: "Kenya iGaming vendor compliance",
+		keywords: ["Kenya iGaming vendor compliance", "Gambling Regulatory Authority Kenya", "Gambling Control Act 2025"],
+		title: "Kenya iGaming Vendor Compliance Rules 2026",
+		description: "Kenya's Gambling Regulatory Authority now looks at vendors too. What the Gambling Control Act 2025 means for operators.",
+	},
+	"/blog/beyond-primary-user-aml-screening-close-associates": {
+		primaryKeyword: "relatives and close associates screening",
+		keywords: ["relatives and close associates screening", "RCA AML screening", "proxy laundering"],
+		title: "RCA Screening: Check Relatives & Close Associates",
+		description: "Why standard AML checks miss proxy laundering, and how screening relatives and close associates helps stop it.",
+	},
+	"/blog/why-fintech-doesnt-need-enterprise-compliance-plan": {
+		primaryKeyword: "pay-per-call KYC pricing for startups",
+		keywords: ["pay-per-call KYC pricing for startups", "modular verification", "startup compliance plan"],
+		title: "Do Fintech Startups Need Enterprise KYC Plans?",
+		description: "How per-call pricing, modular verification and growth plans protect a fintech's unit economics while staying audit-ready.",
+	},
+	"/blog/grv-vs-ocr-government-registry-verification": {
+		primaryKeyword: "government registry verification vs OCR",
+		keywords: ["government registry verification vs OCR", "GRV", "OCR document checks"],
+		title: "Government Registry Verification vs OCR",
+		description: "Why scaling platforms are moving from OCR to direct government registry queries for audit-ready onboarding in Africa.",
+	},
+	"/blog/understanding-kyc-regulations-west-africa-2025": {
+		primaryKeyword: "KYC regulations in West Africa",
+		keywords: ["KYC regulations in West Africa", "ECOWAS KYC requirements"],
+		title: "KYC Regulations in West Africa: 2025 Guide",
+		description: "How Know Your Customer requirements are changing across ECOWAS states, including Nigeria and Ghana.",
+	},
+	"/blog/aml-screening-best-practices-african-fintechs": {
+		primaryKeyword: "AML screening best practices for fintechs",
+		keywords: ["AML screening best practices for fintechs", "screening workflow", "onboarding experience"],
+		title: "AML Screening Best Practices for African Fintechs",
+		description: "How African fintechs run strong anti-money laundering screening while keeping onboarding smooth.",
+	},
+	"/blog/case-study-paystack-identity-verification": {
+		primaryKeyword: "AI identity verification case study",
+		keywords: ["AI identity verification case study", "payment fraud reduction", "approval rates"],
+		title: "Case Study: AI Identity Checks vs Payment Fraud",
+		description: "How a large African payment processor used AI-powered identity checks to cut fraud while improving approval rates.",
+	},
+	"/blog/south-africa-fica-amendments-2025": {
+		primaryKeyword: "South Africa FICA amendments 2025",
+		keywords: ["South Africa FICA amendments 2025", "Financial Intelligence Centre Act changes"],
+		title: "South Africa FICA Amendments 2025 Explained",
+		description: "What changed in the Financial Intelligence Centre Act and how to prepare your compliance workflows.",
+	},
+	"/blog/biometric-verification-guide-africa": {
+		primaryKeyword: "biometric technologies for identity in Africa",
+		keywords: ["biometric technologies for identity in Africa", "facial recognition", "fingerprint matching"],
+		title: "Biometric Technologies in Africa: 2025 Guide",
+		description: "From facial recognition to fingerprint matching: the biometric technologies changing identity checks across Africa.",
+	},
+	"/blog/igaming-compliance-east-africa": {
+		primaryKeyword: "iGaming compliance in East Africa",
+		keywords: ["iGaming compliance in East Africa", "Tanzania Gaming Board", "Uganda NLGRB", "BCLB"],
+		title: "iGaming Compliance in East Africa 2025",
+		description: "KYC, AML and responsible gambling requirements for operators in Kenya, Tanzania and Uganda.",
+	},
+	"/blog/building-risk-based-approach-customer-due-diligence": {
+		primaryKeyword: "risk-based customer due diligence framework",
+		keywords: ["risk-based customer due diligence framework", "CDD process", "enhanced due diligence"],
+		title: "Risk-Based Customer Due Diligence Framework",
+		description: "A step-by-step way to build risk-based CDD that satisfies regulators and keeps friction low for legitimate customers.",
+	},
+	"/blog/case-study-fx-broker-compliance-automation": {
+		primaryKeyword: "FX broker compliance automation",
+		keywords: ["FX broker compliance automation", "forex KYC case study"],
+		title: "Case Study: FX Broker Compliance Automation",
+		description: "How a forex brokerage serving 12 African markets automated manual compliance review.",
+	},
+	"/blog/gdpr-vs-ndpr-comparison-guide": {
+		primaryKeyword: "GDPR vs NDPR",
+		keywords: ["GDPR vs NDPR", "NDPR meaning", "Nigeria data protection"],
+		title: "GDPR vs NDPR: Key Differences Explained",
+		description: "The differences and overlaps between GDPR and Nigeria's NDPR, for businesses working across Europe and Nigeria.",
+	},
+	"/blog/unmasking-ubo-live-registry-verification-vs-scraped-databases": {
+		primaryKeyword: "UBO verification with live registry data",
+		keywords: ["UBO verification with live registry data", "CAC CIPC registry checks", "scraped company data"],
+		title: "UBO Verification: Live Registry vs Scraped Data",
+		description: "Why live CAC and CIPC registry verification beats outdated, scraped company data for finding beneficial owners.",
+	},
+	"/blog/scaling-africa-1-trillion-digital-economy-trust-tax": {
+		primaryKeyword: "pan-African fintech scaling compliance",
+		keywords: ["pan-African fintech scaling compliance", "cross-border KYC", "digital economy trust"],
+		title: "Scaling a Pan-African Fintech: The Trust Tax",
+		description: "How scaling fintechs can reduce the trust tax, avoid cross-border KYC bottlenecks and build compliance into infrastructure.",
+	},
+};

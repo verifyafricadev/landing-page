@@ -11,7 +11,9 @@ import {
 	SITE_DEFAULT_TITLE,
 	resolveCanonicalUrl,
 	resolveImageUrl,
+	PRICING_ROUTE_SEO,
 } from "@/constants/seo";
+import { PAGE_SEO } from "@/constants/pageSeo";
 
 interface SEOHeadProps {
 	schema?: object | object[];
@@ -82,7 +84,36 @@ function upsertLink(rel: string, href: string) {
  * defaults when a prop is omitted) so metadata from the previous route can
  * never leak into the next route.
  */
-export default function SEOHead({
+/**
+ * Fill in a page's own title, description and keywords from PAGE_SEO. Skipped
+ * for noindex pages and for /pricing, which shares the homepage canonical.
+ */
+function withPageSeo(props: SEOHeadProps): SEOHeadProps {
+	const { canonical, noIndex, title } = props;
+	if (noIndex || !canonical || title === PRICING_ROUTE_SEO.title) return props;
+	const entry = PAGE_SEO[canonical];
+	if (!entry) return props;
+	return {
+		...props,
+		title: entry.title,
+		description: entry.description,
+		ogDescription: entry.description,
+		twitterDescription: entry.description,
+		keywords: entry.keywords,
+	};
+}
+
+export default function SEOHead(props: SEOHeadProps) {
+	const resolved = withPageSeo(props);
+	// During the build-time prerender effects never run, so hand the resolved
+	// props to the prerender script instead.
+	if (typeof window === "undefined") {
+		(globalThis as { __seoProps?: SEOHeadProps }).__seoProps = resolved;
+	}
+	return <SEOHeadEffects {...resolved} />;
+}
+
+function SEOHeadEffects({
 	schema,
 	title,
 	description,
