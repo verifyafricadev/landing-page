@@ -3,19 +3,20 @@ import { Link } from "react-router-dom";
 import {
 	CookieIcon,
 } from "@phosphor-icons/react";
-
-type ConsentStatus = "accepted" | "declined" | null;
-
-const STORAGE_KEY = "va_cookie_consent";
+import {
+	getConsent,
+	recordConsent,
+	type ConsentDecision,
+} from "@/lib/consent";
 
 export default function CookieConsentBanner() {
-	const [status, setStatus] = useState<ConsentStatus>(null);
+	const [status, setStatus] = useState<ConsentDecision | null>(null);
 	const [visible, setVisible] = useState(false);
 	const [isExiting, setIsExiting] = useState(false);
 
 	useEffect(() => {
-		const stored = localStorage.getItem(STORAGE_KEY) as ConsentStatus | null;
-		if (stored === "accepted" || stored === "declined") {
+		const stored = getConsent();
+		if (stored) {
 			setStatus(stored);
 			return;
 		}
@@ -24,10 +25,10 @@ export default function CookieConsentBanner() {
 		return () => clearTimeout(t);
 	}, []);
 
-	const handleDecision = (decision: "accepted" | "declined") => {
+	const handleDecision = (decision: ConsentDecision) => {
 		setIsExiting(true);
 		setTimeout(() => {
-			localStorage.setItem(STORAGE_KEY, decision);
+			recordConsent(decision);
 			setStatus(decision);
 			setVisible(false);
 			setIsExiting(false);
