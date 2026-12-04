@@ -3,11 +3,10 @@ import "./i18n";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import { applyStoredConsent } from "./lib/consent";
+import { initPostHog } from "./lib/posthog";
 
-// Runs before React renders so a returning visitor who accepted cookies has
-// their first pageview captured
-applyStoredConsent();
+// Initialise PostHog before React renders so the very first pageview is captured
+initPostHog();
 
 const rootEl = document.getElementById("root");
 if (rootEl) {

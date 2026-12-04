@@ -18,7 +18,6 @@ function ScrollToTop() {
     // Fire a PostHog pageview on every SPA route change.
     // PostHog's built-in capture_pageview is disabled so we control this manually,
     // ensuring the full URL (including search params) is always captured.
-    if (!posthog.__loaded) return;
     posthog.capture('$pageview', {
       $current_url: window.location.href,
     });

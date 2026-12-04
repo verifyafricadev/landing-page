@@ -1,11 +1,12 @@
 /**
  * PostHog analytics
  *
- * Initialised only after the visitor accepts cookies (see consent.ts). The heavy
- * session-recording SDK is NOT loaded until after the page is interactive,
- * keeping it off the critical path.
+ * PostHog is initialised immediately but with a minimal config so its init
+ * overhead is tiny. The heavy session-recording SDK is NOT loaded until after
+ * the page is interactive, keeping it off the critical path.
  *
- * Check posthog.__loaded before calling posthog.capture().
+ * Safe to call posthog.capture() anywhere — posthog-js queues events
+ * internally if called before init completes.
  */
 import posthog from 'posthog-js';
 
@@ -13,10 +14,10 @@ const POSTHOG_KEY = import.meta.env.VITE_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST = 'https://us.i.posthog.com';
 
 /**
- * Call only once consent is given. Repeat calls do nothing.
+ * Call once at the top of main.tsx before React renders.
  */
 export function initPostHog(): void {
-  if (typeof window === 'undefined' || posthog.__loaded) return;
+  if (typeof window === 'undefined') return;
 
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,

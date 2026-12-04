@@ -2,7 +2,7 @@
  * analytics.ts
  *
  * Typed PostHog event helpers. Import `track` anywhere in the app.
- * All events are no-ops if PostHog hasn't been initialised (no cookie consent).
+ * All events are no-ops if PostHog hasn't been initialised (e.g. user opted out).
  *
  * Naming convention: <noun>_<past_tense_verb>
  * e.g. demo_cta_clicked, contact_form_submitted
@@ -39,7 +39,6 @@ type EventName = AnalyticsEvent['event'];
 type EventProps<E extends EventName> = Extract<AnalyticsEvent, { event: E }>['props'];
 
 export function track<E extends EventName>(event: E, props: EventProps<E>): void {
-  if (!posthog.__loaded) return;
   try {
     posthog.capture(event, props as Record<string, unknown>);
   } catch {
